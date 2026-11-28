@@ -1293,6 +1293,40 @@
       "visuels": [
         "rhum"
       ]
+    },
+    {
+      "id": "2026-11-29-soir-0830",
+      "at": "2026-11-29T08:30+01:00",
+      "type": "feed",
+      "caption": "⚽ Exploit de Lannion en Coupe de France !\nSamedi 28 novembre, le club de National 2 a éliminé Laval (Ligue 2) aux tirs au but (1-1, 5-4 t.a.b.), au 8e tour.\nAprès Guingamp le 14 novembre, c'est le deuxième club de Ligue 2 que Lannion sort de la compétition : direction les 32es de finale.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #CoupeDeFrance #Lannion #FootBreton",
+      "cards": [
+        {
+          "kicker": "Exploit · football",
+          "title": "Lannion sort Laval",
+          "lines": [
+            "Samedi 28 novembre, Lannion (National 2) a éliminé Laval (Ligue 2) aux tirs au but : 1-1, puis 5-4.",
+            "Les Lannionnais sont qualifiés pour les 32es de finale de la Coupe de France."
+          ],
+          "color": "foot"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29-soir-0845",
+      "at": "2026-11-29T08:45+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Info · football",
+          "title": "En 32es de finale",
+          "lines": [
+            "Coupe de France, samedi 28 novembre : Concarneau remporte le derby à Vannes (4-1).",
+            "Saint-Pierre Milizac bat le Stade Pontivyen (3-2) et se qualifie aussi.",
+            "Tirage des 32es de finale lundi 30 novembre à 19h."
+          ],
+          "color": "foot"
+        }
+      ]
     }
   ]
 }

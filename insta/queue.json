@@ -1422,6 +1422,22 @@
         "link": "https://breizh.tribuneouest.fr/sport/foot-amateur",
         "image": "first"
       }
+    },
+    {
+      "id": "2026-11-29-actu-1719",
+      "at": "2026-11-29T17:35+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Route du Rhum",
+          "title": "Rémy Gérin est arrivé",
+          "lines": [
+            "Le skipper de La Trinité-sur-Mer a franchi la ligne à Pointe-à-Pitre dimanche 29 novembre à 0h43 (heure de Paris), soit samedi 28 à 19h43 en Guadeloupe.",
+            "Il termine 11e en Vintage mono sur Faiaoahé, en 27 jours, 11 heures et 41 minutes."
+          ],
+          "color": "voile"
+        }
+      ]
     }
   ]
 }

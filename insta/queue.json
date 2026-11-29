@@ -1438,6 +1438,77 @@
           "color": "voile"
         }
       ]
+    },
+    {
+      "id": "2026-11-29-amateur",
+      "at": "2026-11-29T20:40+01:00",
+      "type": "carousel",
+      "caption": "⚽ Plouvorn prend le large en Régional 1 : victoire 2-0 à Saint-Renan ce dimanche 29 novembre et 4 points d'avance dans le groupe A.\nSamedi 28 novembre, en Coupe de France, Lannion, Saint-Pierre Milizac et Concarneau @usconcarneau se sont qualifiés pour les 32es de finale.\nQuel club de National 2, Lannion ou Milizac, ira le plus loin ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootAmateur #CoupeDeFrance #FootBreton",
+      "cards": [
+        {
+          "kicker": "Foot amateur · le bilan du week-end",
+          "title": "Plouvorn, 4 points d'avance en R1",
+          "lines": [
+            "Les 28 et 29 novembre : Régional 1 et 8e tour de la Coupe de France."
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "R1 · groupe A · 10e journée",
+          "title": "Plouvorn creuse l'écart",
+          "lines": [
+            "Dimanche 29 novembre, l'AG Plouvorn a gagné 2-0 à Saint-Renan et compte 25 points.",
+            "Les Kériolets Pluvigner (21 points) ont fait match nul 1-1 contre Plabennec."
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "R1 · groupe B · 10e journée",
+          "title": "Bains-sur-Oust reste devant",
+          "lines": [
+            "Dimanche 29 novembre, les Cadets Bains-sur-Oust ont fait match nul 1-1 contre Bréquigny et comptent 21 points.",
+            "Séné, vainqueur 4-1 à Dinard, rejoint son adversaire du jour à 19 points."
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Coupe de France · 8e tour",
+          "title": "3 clubs bretons qualifiés",
+          "lines": [
+            "Samedi 28 novembre."
+          ],
+          "rows": [
+            [
+              "Lannion – Laval",
+              "1-1 (5-4 t.a.b.)"
+            ],
+            [
+              "Vannes OC – Concarneau",
+              "1-4"
+            ],
+            [
+              "St-P. Milizac – Pontivyen",
+              "3-2"
+            ]
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Petits poucets",
+          "title": "Lannion et Milizac toujours là",
+          "lines": [
+            "Lannion (N2) a éliminé deux clubs de Ligue 2 : Guingamp le 14 novembre, puis Laval le 28 novembre.",
+            "Saint-Pierre Milizac (N2) a sorti Vitré, puis le Stade Pontivyen.",
+            "Tirage des 32es de finale lundi 30 novembre à 19h ; matchs les 19 et 20 décembre."
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
     }
   ]
 }

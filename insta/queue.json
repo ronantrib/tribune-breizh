@@ -1327,6 +1327,16 @@
           "color": "foot"
         }
       ]
+    },
+    {
+      "id": "2026-11-29-fb-rhum-hebdo",
+      "at": "2026-11-29T11:19+01:00",
+      "type": "facebook",
+      "facebook": {
+        "message": "Route du Rhum : le point du dimanche\n\nAu pointage du samedi 28 novembre à 19h (heure de Paris), Rémy Gérin (La Trinité-sur-Mer) était à 26 milles de l'arrivée, 11e en Vintage mono.\nDans cette classe, Kieran Le Borgne (Brest) s'est imposé, Tanguy Caradec a terminé 3e et Patrick Isoard 4e.\nLes autres victoires bretonnes : Tom Laperche en Ultim, avec le record de l'épreuve, Basile Bourgnon en Ocean Fifty et Corentin Horeau en Imoca.\n\nQuelle performance bretonne retiendrez-vous ?\n\nLe suivi complet : https://breizh.tribuneouest.fr/evenement/route-du-rhum-2026\n\n#TribuneBreizh #RouteDuRhum2026",
+        "link": "https://breizh.tribuneouest.fr/evenement/route-du-rhum-2026",
+        "image": "none"
+      }
     }
   ]
 }

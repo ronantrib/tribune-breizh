@@ -1,101 +1,6 @@
 {
   "posts": [
     {
-      "id": "2026-11-21-story-rhum-matin",
-      "at": "2026-11-21T10:12+01:00",
-      "type": "story",
-      "cards": [
-        {
-          "kicker": "Route du Rhum",
-          "title": "Le pointage du matin",
-          "lines": [
-            "Pointage du samedi 21 novembre à 4h35 (heure de Paris)."
-          ],
-          "rows": [
-            [
-              "6e",
-              "Jean Le Cam",
-              "Vintage mono · à 240 milles de l'arrivée"
-            ],
-            [
-              "7e",
-              "Christophe Bachmann",
-              "Vintage mono · à 245 milles de l'arrivée"
-            ],
-            [
-              "9e",
-              "Gilles Colubi",
-              "Vintage mono · à 680 milles de l'arrivée"
-            ],
-            [
-              "37e",
-              "Goulven Marie",
-              "Class40 · à 260 milles de l'arrivée"
-            ],
-            [
-              "40e",
-              "Yohan Bertrand",
-              "Class40 · à 636 milles de l'arrivée"
-            ]
-          ],
-          "color": "voile",
-          "foot": "breizh.tribuneouest.fr"
-        }
-      ]
-    },
-    {
-      "id": "2026-11-22-fb-face",
-      "at": "2026-11-21T12:48+01:00",
-      "type": "facebook",
-      "visuels": [
-        "face"
-      ],
-      "facebook": {
-        "message": "Derby breton : Lorient – Rennes\nDimanche 22 novembre à 17h15, sur Ligue 1+, pour la 11e journée de Ligue 1.\nQui l'emporte ? Dites-le en commentaire !\nForme récente et classement : https://breizh.tribuneouest.fr/sport/football\n#TribuneBreizh #SportBreton",
-        "link": "https://breizh.tribuneouest.fr/sport/football",
-        "image": "first"
-      }
-    },
-    {
-      "id": "2026-11-22-face",
-      "at": "2026-11-21T18:37+01:00",
-      "type": "feed",
-      "visuels": [
-        "face"
-      ],
-      "caption": "Derby breton demain : le FC Lorient (@fclorient) reçoit le Stade Rennais (@staderennaisfc) au Moustoir, pour la 11e journée de Ligue 1.\nCoup d'envoi dimanche 22 novembre à 17h15, sur Ligue 1+. Qui l'emporte ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootballBretagne #Ligue1 #StadeRennais"
-    },
-    {
-      "id": "2026-11-21-fb-pronostic",
-      "at": "2026-11-21T19:23+01:00",
-      "type": "facebook",
-      "cards": [
-        {
-          "kicker": "Pronostic du week-end",
-          "title": "Lorient – Rennes",
-          "lines": [
-            "Dimanche 22 novembre · 17h15 · Ligue 1 · Ligue 1+ · derby breton"
-          ],
-          "color": "foot",
-          "foot": "breizh.tribuneouest.fr"
-        }
-      ],
-      "facebook": {
-        "message": "Pronostic du week-end : Lorient – Rennes\nDimanche 22 novembre à 17h15, en Ligue 1 (11e journée), sur Ligue 1+, pour un derby breton.\nVotre score pour ce derby ? Donnez-le en commentaire !\nLe programme complet : https://breizh.tribuneouest.fr/sport/football\n#TribuneBreizh #SportBreton",
-        "link": "https://breizh.tribuneouest.fr/sport/football",
-        "image": "first"
-      }
-    },
-    {
-      "id": "2026-11-21-rhum",
-      "at": "2026-11-21T20:15+01:00",
-      "type": "feed",
-      "caption": "⛵ Route du Rhum : le final approche pour les Bretons !\nPointage du samedi 21 novembre à 19h : Christophe Bachmann (6e des Vintage mono) est à 111 milles de l'arrivée, Jean Le Cam (7e) à 120 milles.\nArrivées estimées dimanche 22 novembre : vers 14h30 pour Bachmann, vers 15h45 pour Le Cam. Goulven Marie (37e en Class40), à 141 milles, est attendu vers 16h.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #VoileBretagne #RouteDuRhum2026 #Skipper",
-      "visuels": [
-        "rhum"
-      ]
-    },
-    {
       "id": "2026-11-22-story-resultats",
       "at": "2026-11-22T08:30+01:00",
       "type": "story",
@@ -1295,6 +1200,64 @@
       ]
     },
     {
+      "id": "2026-11-29-story-resultats",
+      "at": "2026-11-29T08:15+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Week-end du 28 novembre",
+          "title": "Les résultats",
+          "lines": [
+            "Vendredi 27 et samedi 28 novembre."
+          ],
+          "rows": [
+            [
+              "Ligue 1",
+              "Brest – Paris FC",
+              "1-0"
+            ],
+            [
+              "Coupe de France",
+              "Lannion – Laval",
+              "1-1 (5-4 t.a.b.)"
+            ],
+            [
+              "Coupe de France",
+              "Vannes OC – Concarneau",
+              "1-4"
+            ],
+            [
+              "Top 14",
+              "Stade Français – Vannes",
+              "28-28"
+            ],
+            [
+              "StarLigue",
+              "Montpellier – Cesson-Rennes",
+              "32-27"
+            ],
+            [
+              "LFB",
+              "Landerneau – Toulouse",
+              "60-69"
+            ],
+            [
+              "Ligue B volley",
+              "Chalon – Rennes",
+              "3-2"
+            ],
+            [
+              "Ligue 1",
+              "Paris SG – Lorient",
+              "2-0"
+            ]
+          ],
+          "color": "accent",
+          "foot": "Source : breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
       "id": "2026-11-29-soir-0830",
       "at": "2026-11-29T08:30+01:00",
       "type": "feed",
@@ -1336,6 +1299,85 @@
         "message": "Route du Rhum : le point du dimanche\n\nAu pointage du samedi 28 novembre à 19h (heure de Paris), Rémy Gérin (La Trinité-sur-Mer) était à 26 milles de l'arrivée, 11e en Vintage mono.\nDans cette classe, Kieran Le Borgne (Brest) s'est imposé, Tanguy Caradec a terminé 3e et Patrick Isoard 4e.\nLes autres victoires bretonnes : Tom Laperche en Ultim, avec le record de l'épreuve, Basile Bourgnon en Ocean Fifty et Corentin Horeau en Imoca.\n\nQuelle performance bretonne retiendrez-vous ?\n\nLe suivi complet : https://breizh.tribuneouest.fr/evenement/route-du-rhum-2026\n\n#TribuneBreizh #RouteDuRhum2026",
         "link": "https://breizh.tribuneouest.fr/evenement/route-du-rhum-2026",
         "image": "none"
+      }
+    },
+    {
+      "id": "2026-11-29-libre",
+      "at": "2026-11-29T12:46+01:00",
+      "type": "carousel",
+      "caption": "🏉 28-28 : Vannes (@rugbyclubvannes) arrache le match nul au Stade Français !\nSamedi 28 novembre, en Top 14, un essai d'Alemanno à la 78e minute, transformé par Cotarmanac'h, a permis aux Vannetais de revenir avec le nul.\nCe sont leurs premiers points de la saison à l'extérieur.\nProchain rendez-vous : Bayonne, samedi 5 décembre à 16h35, au stade de la Rabine.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #Breizh #RugbyBretagne #Rugby #Bretagne",
+      "cards": [
+        {
+          "kicker": "Top 14 · 10e journée",
+          "title": "28-28 au Stade Français",
+          "lines": [
+            "Samedi 28 novembre, Vannes a arraché le match nul."
+          ],
+          "color": "rugby",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "78e minute",
+          "title": "L'essai d'Alemanno",
+          "lines": [
+            "Cotarmanac'h a réussi la transformation."
+          ],
+          "color": "rugby",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "À l'extérieur",
+          "title": "Les premiers points",
+          "lines": [
+            "Les Vannetais prennent leurs premiers points de la saison loin de leurs bases."
+          ],
+          "color": "rugby",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Prochain rendez-vous",
+          "title": "Vannes – Bayonne",
+          "lines": [
+            "Samedi 5 décembre à 16h35, au stade de la Rabine (Canal+ Live)."
+          ],
+          "color": "rugby",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29-fb-coupe",
+      "at": "2026-11-29T14:37+01:00",
+      "type": "facebook",
+      "cards": [
+        {
+          "kicker": "Coupe de France · 8e tour",
+          "title": "3 clubs bretons qualifiés",
+          "lines": [
+            "Samedi 28 novembre : direction les 32es de finale."
+          ],
+          "rows": [
+            [
+              "Lannion – Laval",
+              "1-1 (5-4 t.a.b.)"
+            ],
+            [
+              "Vannes OC – Concarneau",
+              "1-4"
+            ],
+            [
+              "St-P. Milizac – Pontivyen",
+              "3-2"
+            ]
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ],
+      "facebook": {
+        "message": "⚽ 3 clubs bretons en 32es de finale de la Coupe de France !\nConcarneau a remporté le derby à Vannes OC (1-4) et Saint-Pierre Milizac a battu le Stade Pontivyen (3-2), samedi 28 novembre.\nLannion a éliminé Laval, club de Ligue 2, aux tirs au but (1-1, 5-4).\nTirage au sort le lundi 30 novembre à 19h, avec l'entrée de Rennes, Brest et Lorient.\n#TribuneBreizh #FootBreton",
+        "link": "https://breizh.tribuneouest.fr/sport/foot-amateur",
+        "image": "first"
       }
     }
   ]

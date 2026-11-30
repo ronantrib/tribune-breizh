@@ -261,7 +261,7 @@ function tb_newsletter_send_now(int $campaignId, array $cfg): array {
 function tb_newsletter_banner(): string {
   return <<<'HTML'
 <div style="background:var(--ink,#121417);color:#fff">
-  <div style="max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:.82rem">
+  <div style="max-width:1080px;margin:0 auto;padding:13px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:.82rem">
     <span style="flex:1 1 220px">📬 <strong>La lettre du lundi</strong> : résultats, classements et le programme de la semaine, par e-mail.</span>
     <form id="tb-nl-top-form" style="display:flex;flex-wrap:wrap;gap:6px;flex:1 1 260px;max-width:360px" novalidate>
       <label for="tb-nl-top-email" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Adresse e-mail</label>

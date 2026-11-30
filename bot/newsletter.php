@@ -90,13 +90,15 @@ const TB_NEWSLETTER_SPORTS = [
 function tb_newsletter_esc(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 
 /** Coupe un texte à $max caractères, à la fin d'une phrase si possible (sinon d'un mot), et ajoute « … ». */
-function tb_newsletter_trim(string $s, int $max): string {
+function tb_newsletter_trim(string $s, int $max, int $hardMax = 0): string {
   $s = trim($s);
-  if (mb_strlen($s) <= $max) return $s;
-  $cut = mb_substr($s, 0, $max);
-  $end = max(mb_strrpos($cut, '. '), mb_strrpos($cut, ' : '));   // fin de phrase si on en trouve une dans la fenêtre
-  if ($end !== false && $end > $max * 0.4) return mb_substr($cut, 0, $end + 1);
-  $sp = mb_strrpos($cut, ' ');   // sinon, coupe au dernier mot entier
+  if ($hardMax <= 0) $hardMax = (int)round($max * 1.6);   // fenêtre élargie pour chercher une fin de phrase propre
+  if (mb_strlen($s) <= $hardMax) return $s;
+  $window = mb_substr($s, 0, $hardMax);
+  $end = max(mb_strrpos($window, '. '), mb_strrpos($window, ' : '));   // on cherche la fin de phrase la plus proche de $hardMax, pas de $max
+  if ($end !== false && $end > $max * 0.4) return mb_substr($window, 0, $end + 1);
+  $cut = mb_substr($s, 0, $max);   // pas de phrase complète trouvée : repli sur une coupe au mot entier, au plus près de $max
+  $sp = mb_strrpos($cut, ' ');
   return rtrim($sp !== false ? mb_substr($cut, 0, $sp) : $cut, '.,;: ') . '…';
 }
 

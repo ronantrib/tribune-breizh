@@ -1,187 +1,6 @@
 {
   "posts": [
     {
-      "id": "2026-11-22-story-resultats",
-      "at": "2026-11-22T08:30+01:00",
-      "type": "story",
-      "cards": [
-        {
-          "kicker": "Week-end du 21 novembre",
-          "title": "Les résultats",
-          "lines": [
-            "Vendredi 20 et samedi 21 novembre."
-          ],
-          "rows": [
-            [
-              "Ligue 1",
-              "Strasbourg – Brest",
-              "0-1"
-            ],
-            [
-              "Ligue 2",
-              "Guingamp – Rodez",
-              "1-3"
-            ],
-            [
-              "Ligue 3",
-              "La Roche-sur-Yon – Concarneau",
-              "2-1"
-            ],
-            [
-              "Rugby Nationale",
-              "Massy – Rennes",
-              "45-13"
-            ],
-            [
-              "NM1 basket",
-              "Bordeaux – Rennes (basket)",
-              "77-87"
-            ],
-            [
-              "NM1 basket",
-              "Fougères – Chartres",
-              "66-60"
-            ],
-            [
-              "NM1 basket",
-              "Angers – Lorient (basket)",
-              "76-71"
-            ],
-            [
-              "Ligue B volley",
-              "Rennes – Cambrai",
-              "2-3"
-            ]
-          ],
-          "color": "accent",
-          "foot": "Source : breizh.tribuneouest.fr"
-        }
-      ]
-    },
-    {
-      "id": "2026-11-22-story-rhum-matin",
-      "at": "2026-11-22T10:07+01:00",
-      "type": "story",
-      "cards": [
-        {
-          "kicker": "Route du Rhum",
-          "title": "Le pointage du matin",
-          "lines": [
-            "Pointage du samedi 21 novembre à 19h (heure de Paris)."
-          ],
-          "rows": [
-            [
-              "6e",
-              "Christophe Bachmann",
-              "Vintage mono · à 111 milles de l'arrivée"
-            ],
-            [
-              "7e",
-              "Jean Le Cam",
-              "Vintage mono · à 120 milles de l'arrivée"
-            ],
-            [
-              "9e",
-              "Gilles Colubi",
-              "Vintage mono · à 593 milles de l'arrivée"
-            ],
-            [
-              "37e",
-              "Goulven Marie",
-              "Class40 · à 141 milles de l'arrivée"
-            ],
-            [
-              "40e",
-              "Yohan Bertrand",
-              "Class40 · à 530 milles de l'arrivée"
-            ]
-          ],
-          "color": "voile",
-          "foot": "breizh.tribuneouest.fr"
-        }
-      ]
-    },
-    {
-      "id": "2026-11-22-fb-rhum-hebdo",
-      "at": "2026-11-22T11:37+01:00",
-      "type": "facebook",
-      "facebook": {
-        "message": "Route du Rhum : le point du dimanche\n\nLes têtes de course ont déjà touché la Guadeloupe : Tom Laperche (Loudéac) a gagné en Ultim, Basile Bourgnon en Ocean Fifty, Corentin Horeau en Imoca et Kieran Le Borgne en Vintage mono.\nEncore en mer, pointage du samedi 21 novembre à 19h : Goulven Marie (Class40, 37e) à 141 milles de l'arrivée, estimée dimanche vers 16h ; Christophe Bachmann (Vintage mono, 6e) à 111 milles, estimée vers 14h30 ; Jean Le Cam (Vintage mono, 7e) à 120 milles, estimée vers 15h45.\nYohan Bertrand (Class40, 40e) est à 530 milles, arrivée estimée mardi 24 novembre vers 6h30.\n\nQuel skipper breton soutenez-vous ?\n\nLe suivi complet : https://breizh.tribuneouest.fr/evenement/route-du-rhum-2026\n\n#TribuneBreizh #RouteDuRhum2026",
-        "link": "https://breizh.tribuneouest.fr/evenement/route-du-rhum-2026",
-        "image": "none"
-      }
-    },
-    {
-      "id": "2026-11-22-tdf",
-      "at": "2026-11-22T11:47+01:00",
-      "type": "carousel",
-      "caption": "🚴 2 étapes du Tour de France 2027 en Bretagne !\nLe parcours dévoilé le 22 octobre passe par Plumelec le mercredi 7 juillet 2027, avec une arrivée au sommet de la côte de Cadoudal, gravie deux fois. Le lendemain, jeudi 8 juillet, le peloton repart de Vannes vers Angers.\nQuelle étape irez-vous voir au bord de la route ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #Bretagne #Cyclisme #CyclismeBreton #TourDeFrance",
-      "cards": [
-        {
-          "kicker": "Tour de France 2027",
-          "title": "2 étapes en Bretagne",
-          "lines": [
-            "Le parcours dévoilé le 22 octobre offre deux étapes à la Bretagne."
-          ],
-          "color": "velo",
-          "foot": "breizh.tribuneouest.fr"
-        },
-        {
-          "kicker": "Étape 5 · mercredi 7 juillet 2027",
-          "title": "Pontorson → Plumelec",
-          "lines": [
-            "178 km : baie du Mont-Saint-Michel, Combourg, Bécherel, puis Ploërmel et Sérent."
-          ],
-          "color": "velo",
-          "foot": "breizh.tribuneouest.fr"
-        },
-        {
-          "kicker": "Étape 5 · l'arrivée",
-          "title": "Plumelec : la côte de Cadoudal",
-          "lines": [
-            "Arrivée au sommet de la côte, gravie deux fois dans une boucle finale de 13 km."
-          ],
-          "color": "velo",
-          "foot": "breizh.tribuneouest.fr"
-        },
-        {
-          "kicker": "Étape 6 · jeudi 8 juillet 2027",
-          "title": "Vannes → Angers",
-          "lines": [
-            "193 km : départ du parc Chorus, Questembert, Rochefort-en-Terre et Redon. Une étape pour les sprinteurs."
-          ],
-          "color": "velo",
-          "foot": "breizh.tribuneouest.fr"
-        }
-      ]
-    },
-    {
-      "id": "2026-11-22-feminin",
-      "at": "2026-11-22T13:23+01:00",
-      "type": "carousel",
-      "visuels": [
-        "feminin",
-        "femininb"
-      ],
-      "caption": "Les Bretonnes en vue : Brest BH (@bbh_officiel) s'est imposé 35-20 contre Saint-Amand le mercredi 18 novembre en Ligue Butagaz Énergie. 🤾\nCe dimanche 22 novembre à 15h30, Landerneau (@lbb_hn) affronte Lattes-Montpellier en LFB. Le Stade Rennais Rugby (@staderennaisrugby), vainqueur 20-19 des Valkyries Normandie, joue à Brive le dimanche 29 novembre à 15h. 🏉\nSwipez pour toutes les Bretonnes.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #SportFeminin #HandballBretagne #Bretagne"
-    },
-    {
-      "id": "2026-11-22-story-score",
-      "at": "2026-11-22T21:45+01:00",
-      "type": "story",
-      "cards": [
-        {
-          "kicker": "Derby breton · Ligue 1",
-          "title": "Lorient 1-1 Rennes",
-          "lines": [
-            "Dimanche 22 novembre, au Stade du Moustoir."
-          ],
-          "color": "foot",
-          "foot": "breizh.tribuneouest.fr"
-        }
-      ]
-    },
-    {
       "id": "2026-11-23-story-rhum-matin",
       "at": "2026-11-23T09:12+01:00",
       "type": "story",
@@ -1511,6 +1330,22 @@
       ]
     },
     {
+      "id": "2026-11-30-story-saviez",
+      "at": "2026-11-30T09:26+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Le saviez-vous ?",
+          "title": "Brest, 4-0 à Rennes",
+          "lines": [
+            "Le 20 septembre 1985, en Division 1, le Stade Brestois s'est imposé 4-0 sur la pelouse du Stade Rennais."
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
       "id": "2026-11-30-fb-amateur",
       "at": "2026-11-30T12:24+01:00",
       "type": "facebook",
@@ -1519,6 +1354,22 @@
         "link": "https://breizh.tribuneouest.fr/sport/foot-amateur"
       },
       "image": "none"
+    },
+    {
+      "id": "2026-11-30-weekend",
+      "at": "2026-11-30T12:48+01:00",
+      "type": "carousel",
+      "caption": "⚽ 4 victoires de suite en Ligue 1 pour Brest (@stadebrestois29) : vainqueur du Paris FC (1-0), le voilà 4e avec 21 points.\nRennes (@staderennaisfc) s'incline à Toulouse (3-2) et Lorient (@fclorient) au Paris SG (2-0).\nEn Coupe de France, Lannion élimine Laval aux tirs au but et Concarneau (@usconcarneau) remporte le derby à Vannes OC (1-4).\n🏉 En Top 14, Vannes arrache le nul au Stade Français (28-28).\nLes résultats du vendredi 27 au dimanche 29 novembre et le classement en images.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBretagne #FootballBretagne #Ligue1 #StadeBrestois",
+      "visuels": [
+        "resultats",
+        "classement"
+      ],
+      "facebook": {
+        "at": "2026-11-30T08:19+01:00",
+        "message": "⚽ 4 victoires de suite en Ligue 1 pour Brest : vainqueur du Paris FC (1-0), le voilà 4e avec 21 points.\nRennes s'incline à Toulouse (3-2) et Lorient au Paris SG (2-0). En Coupe de France, Lannion élimine Laval aux tirs au but.\n🏉 En Top 14, Vannes arrache le nul au Stade Français (28-28).\nLes résultats du 27 au 29 novembre et le classement en images.\n#TribuneBreizh #SportBretagne #FootballBretagne",
+        "link": "https://breizh.tribuneouest.fr/",
+        "image": "all"
+      }
     }
   ]
 }

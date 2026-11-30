@@ -1420,6 +1420,14 @@
       }
     },
     {
+      "id": "2026-12-07-reel-newsletter",
+      "at": "2026-12-07T12:00+01:00",
+      "type": "reel",
+      "video": "insta/reels/2026-12-07-reel-newsletter.mp4",
+      "cover": "insta/reels/2026-12-07-reel-newsletter.jpg",
+      "caption": "📬 La lettre du lundi est arrivée !\n\nChaque lundi, recevez par e-mail le résumé du week-end sportif breton : résultats, classements et le programme de la semaine, club par club — foot, hand, rugby, basket, volley, voile, vélo.\n\nC'est gratuit : lien en bio, ou directement sur breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBretagne #Newsletter"
+    },
+    {
       "id": "2026-12-14-story-newsletter",
       "at": "2026-12-14T18:30+01:00",
       "type": "story",
@@ -1461,6 +1469,14 @@
         "image": "first",
         "at": "2026-12-21T11:00+01:00"
       }
+    },
+    {
+      "id": "2026-12-28-reel-newsletter",
+      "at": "2026-12-28T12:00+01:00",
+      "type": "reel",
+      "video": "insta/reels/2026-12-28-reel-newsletter.mp4",
+      "cover": "insta/reels/2026-12-28-reel-newsletter.jpg",
+      "caption": "📬 Toujours pas abonné·e à la lettre du lundi ?\n\nChaque semaine, le résumé du sport breton directement dans votre boîte mail : résultats, classements et le programme à venir, sport par sport — foot, hand, rugby, basket, volley, voile, vélo.\n\nL'inscription prend 10 secondes : lien en bio, ou sur breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBretagne"
     }
   ]
 }

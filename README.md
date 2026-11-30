@@ -2,7 +2,7 @@
 
 Site autonome de Tribune Breizh, servi sur https://breizh.tribuneouest.fr (hébergement o2switch), avec la publication automatique sur Instagram et Facebook.
 
-Sommaire : [Site et mise à jour](#site-et-mise-à-jour) · [Pages par club, par sport et sitemap](#pages-par-club-par-sport-et-sitemap) · [Liens vers les pages de club](#liens-vers-les-pages-de-club-sur-la-page-daccueil) · [Instagram et Facebook](#instagram-et-facebook) · [Page d'attente (terminée)](#page-dattente-terminée)
+Sommaire : [Site et mise à jour](#site-et-mise-à-jour) · [Pages par club, par sport et sitemap](#pages-par-club-par-sport-et-sitemap) · [Liens vers les pages de club](#liens-vers-les-pages-de-club-sur-la-page-daccueil) · [Instagram et Facebook](#instagram-et-facebook) · [Newsletter](#newsletter) · [Page d'attente (terminée)](#page-dattente-terminée)
 
 ## Site et mise à jour
 
@@ -100,6 +100,21 @@ Les cartes dessinées par le serveur (`insta/gen/ID-N-….jpg`) partent avec leu
 Pour voir ce qui serait supprimé sans rien supprimer : `php ~/repositories/tribune-breizh/bot/publish.php nettoyage` (terminal cPanel).
 Côté dépôt GitHub, rien n'est supprimé automatiquement : `python3 bot/queue.py prune` retire les posts de plus de 7 jours
 et leurs fichiers (img et reels). Sur le serveur, un fichier supprimé qui est encore suivi par Git ne gêne pas le `git pull`.
+
+## Newsletter
+
+La lettre du lundi : un résumé hebdomadaire envoyé par e-mail via Brevo, inscriptions et envoi, jamais automatique.
+
+- **Secret, hors du dépôt** (même principe que `~/insta/facebook.json`) : `~/newsletter/brevo.json` sur le serveur —
+  `{"api_key":"…","list_id":N,"sender_name":"Tribune Breizh","sender_email":"…"}`. Sans ce fichier, le formulaire d'inscription échoue proprement et la tâche cron ne fait rien.
+- **Inscription** : `bot/newsletter.php` (`tb_newsletter_form()`) ajoute un bloc d'inscription à la page d'accueil au moment de la fabriquer (comme les liens SEO ci-dessus, jamais dans `src/index.html`, réécrit chaque nuit).
+  Le formulaire envoie à `abonnement.php` (racine, seul point d'entrée public de la newsletter : `bot/` n'est jamais servi), qui ajoute le contact à la liste Brevo.
+- **Numéro hebdomadaire** : `bot/newsletter.php` relit les données du site (`DATA`, `AFFICHE`, mêmes constantes que `bot/seo.php`, via `cache/seo-data.json`), condense le récit et les résultats de chaque sport suivi (foot, hand, rugby, basket, volley) et compose le HTML de l'e-mail.
+- **Jamais d'envoi automatique** : la tâche crée un **brouillon** de campagne dans Brevo (`POST /v3/emailCampaigns`, sans date de programmation) ; quelqu'un doit se connecter à Brevo pour relire et cliquer sur Envoyer.
+- Commandes (terminal cPanel, dans le dossier du dépôt) :
+  - `php bot/newsletter.php apercu` : écrit `cache/newsletter-apercu.html` (le numéro du jour), sans rien envoyer à Brevo.
+  - `php bot/newsletter.php cron` : crée le brouillon de la semaine dans Brevo. À brancher sur une tâche cron hebdomadaire (cPanel → Tâches Cron), par exemple le lundi matin.
+  - `php bot/newsletter.php abonnes` : affiche le nombre d'abonnés de la liste (vérifie que la clé et la liste sont bonnes).
 
 ## Page d'attente (terminée)
 

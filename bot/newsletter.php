@@ -114,16 +114,30 @@ function tb_newsletter_nextlines(array $sport, int $limit): array {
   return $out;
 }
 
+/*
+ * Les fonctions ci-dessous fabriquent du HTML d'e-mail « à l'ancienne » (tableaux, styles en attribut) :
+ * beaucoup de messageries (Gmail, Outlook…) ignorent les balises <style> et les variables CSS, et ne
+ * comprennent pas flexbox/grid. Un tableau avec des styles en ligne reste le plus fiable partout.
+ */
+const TB_NL_BORDER = 'border-bottom:1px solid #dfe2e0';
+
 function tb_newsletter_scoreline_html(array $g): string {
   [$h, $sh, $sa, $a] = [$g[0] ?? '', $g[1] ?? null, $g[2] ?? null, $g[3] ?? ''];
   $e = 'tb_newsletter_esc';
-  return '<div class="sl"><span>' . $e($h) . '</span><b>' . (int)$sh . '–' . (int)$sa . '</b><span>' . $e($a) . '</span></div>';
+  return '<tr>'
+    . '<td style="padding:6px 0;' . TB_NL_BORDER . ';font-size:14px;text-align:right;width:42%">' . $e($h) . '</td>'
+    . '<td style="padding:6px 8px;' . TB_NL_BORDER . ';text-align:center;white-space:nowrap"><span style="background:#eef0ee;border-radius:5px;padding:2px 8px;font-weight:700;font-size:15px">' . (int)$sh . '–' . (int)$sa . '</span></td>'
+    . '<td style="padding:6px 0;' . TB_NL_BORDER . ';font-size:14px;text-align:left;width:42%">' . $e($a) . '</td>'
+    . '</tr>';
 }
 
 function tb_newsletter_next_html(array $g): string {
   $e = 'tb_newsletter_esc';
   $when = $g[2] ?? '';
-  return '<li><span>' . $e(($g[0] ?? '') . ' – ' . ($g[1] ?? '')) . '</span><span class="w">' . $e($when) . '</span></li>';
+  return '<tr>'
+    . '<td style="padding:6px 0;' . TB_NL_BORDER . ';font-size:14px">' . $e(($g[0] ?? '') . ' – ' . ($g[1] ?? '')) . '</td>'
+    . '<td style="padding:6px 0;' . TB_NL_BORDER . ';font-size:13px;color:#5d636b;text-align:right;white-space:nowrap">' . $e($when) . '</td>'
+    . '</tr>';
 }
 
 /**
@@ -137,63 +151,60 @@ function tb_newsletter_build(string $raw, array $seo): array {
   $affiche = TbJs::constant($raw, 'AFFICHE');
   $dateLbl = (new DateTime('now', new DateTimeZone('Europe/Paris')))->format('d/m/Y');
 
+  $e = 'tb_newsletter_esc';
+  $cellPad = 'padding:0 24px';
+
   $hero = '';
   if (is_array($affiche) && !empty($affiche['a']) && !empty($affiche['b'])) {
-    $e = 'tb_newsletter_esc';
-    $hero = '<section class="hero"><p class="tag">' . $e((string)($affiche['kicker'] ?? 'Le rendez-vous de la semaine')) . '</p>'
-      . '<div class="derby"><b>' . $e($affiche['a']) . '</b><span class="vs">' . $e((string)($affiche['l1'] ?? '')) . '<br><small>' . $e((string)($affiche['l2'] ?? '')) . '</small></span><b>' . $e($affiche['b']) . '</b></div></section>';
+    $hero = '<tr><td style="' . $cellPad . '">'
+      . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border:1px solid #dfe2e0;border-top:5px solid #121417;border-radius:10px;margin:18px 0"><tr><td style="padding:18px 20px">'
+      . '<p style="margin:0 0 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#c8102e">' . $e((string)($affiche['kicker'] ?? 'Le rendez-vous de la semaine')) . '</p>'
+      . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
+      . '<td style="font-size:20px;font-weight:900;text-transform:uppercase;text-align:right;width:36%">' . $e($affiche['a']) . '</td>'
+      . '<td style="font-size:12px;font-weight:700;color:#5d636b;text-align:center;padding:0 10px">' . $e((string)($affiche['l1'] ?? '')) . '<br><span style="font-weight:400">' . $e((string)($affiche['l2'] ?? '')) . '</span></td>'
+      . '<td style="font-size:20px;font-weight:900;text-transform:uppercase;text-align:left;width:36%">' . $e($affiche['b']) . '</td>'
+      . '</tr></table>'
+      . '</td></tr></table>'
+      . '</td></tr>';
   }
 
   $sections = '';
   foreach (TB_NEWSLETTER_SPORTS as $k => [$label, $color]) {
     $sport = $data[$k] ?? null;
     if (!is_array($sport) || empty($sport['recit']['t'])) continue;
-    $e = 'tb_newsletter_esc';
     $title = (string)$sport['recit']['t'];
     $paras = array_slice((array)($sport['recit']['p'] ?? []), 0, 2);   // 2 premiers paragraphes : assez pour un e-mail, pas tout l'article
-    $scores = array_map('tb_newsletter_scoreline_html', tb_newsletter_scorelines($sport, 4));
-    $next = array_map('tb_newsletter_next_html', tb_newsletter_nextlines($sport, 3));
-    $sections .= '<section class="sec"><div class="sec-head" style="--c:' . $e($color) . '"><h2>' . $e($label) . '</h2></div>'
-      . '<div class="card"><p><b>' . $e($title) . '</b> ' . implode(' ', array_map(fn($p) => $e((string)$p), $paras)) . '</p></div>'
-      . ($scores ? '<div class="card">' . implode('', $scores) . '</div>' : '')
-      . ($next ? '<ul class="next">' . implode('', $next) . '</ul>' : '')
-      . '</section>';
+    $scoreRows = implode('', array_map('tb_newsletter_scoreline_html', tb_newsletter_scorelines($sport, 4)));
+    $nextRows = implode('', array_map('tb_newsletter_next_html', tb_newsletter_nextlines($sport, 3)));
+    $sections .= '<tr><td style="' . $cellPad . ';padding-top:22px">'
+      . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="border-left:5px solid ' . $e($color) . ';padding:2px 0 2px 10px">'
+      . '<h2 style="margin:0;font-size:18px;text-transform:uppercase">' . $e($label) . '</h2></td></tr></table>'
+      . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border:1px solid #dfe2e0;border-radius:8px;margin-top:8px"><tr><td style="padding:14px 16px;font-size:14px;line-height:1.5">'
+      . '<b>' . $e($title) . '</b> ' . implode(' ', array_map(fn($p) => $e((string)$p), $paras))
+      . '</td></tr></table>'
+      . ($scoreRows ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border:1px solid #dfe2e0;border-radius:8px;margin-top:8px"><tr><td style="padding:4px 16px">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $scoreRows . '</table></td></tr></table>' : '')
+      . ($nextRows ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:6px"><tr><td style="padding:0 2px">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $nextRows . '</table></td></tr></table>' : '')
+      . '</td></tr>';
   }
 
-  $html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-    . '<style>'
-    . 'body{margin:0;background:#e8eae7;font-family:Arial,Helvetica,sans-serif;color:#121417}'
-    . '.email{max-width:640px;margin:0 auto;background:#f5f6f4}'
-    . 'header{background:#121417;padding:22px 24px}'
-    . '.brand{font-weight:900;font-size:1.6rem;color:#fff;text-transform:uppercase;margin:0 0 4px}'
-    . '.brand em{font-style:normal;color:#ff5a6e}'
-    . 'header p{color:#9aa1ab;font-size:.78rem;margin:0;text-transform:uppercase;letter-spacing:.06em}'
-    . 'main{padding:4px 24px 8px}'
-    . '.hero{background:#fff;border:1px solid #dfe2e0;border-top:5px solid #121417;border-radius:10px;padding:18px;margin:18px 0}'
-    . '.tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#c8102e;margin:0 0 8px}'
-    . '.derby{display:flex;align-items:center;justify-content:center;gap:16px}'
-    . '.derby b{font-size:1.3rem;text-transform:uppercase}'
-    . '.derby .vs{font-size:.78rem;color:#5d636b;text-align:center;font-weight:700}'
-    . '.sec{margin:22px 0}'
-    . '.sec-head{border-left:5px solid var(--c,#121417);padding-left:10px;margin-bottom:8px}'
-    . '.sec-head h2{font-size:1.15rem;text-transform:uppercase;margin:0}'
-    . '.card{background:#fff;border:1px solid #dfe2e0;border-radius:8px;padding:14px 16px;margin-bottom:8px}'
-    . '.card p{margin:0;font-size:.9rem;line-height:1.5}'
-    . '.sl{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #dfe2e0;font-size:.86rem}'
-    . '.sl:last-child{border-bottom:0}'
-    . '.sl b{background:#eef0ee;border-radius:5px;padding:1px 7px}'
-    . '.next{list-style:none;margin:0;padding:0;font-size:.86rem}'
-    . '.next li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #dfe2e0;gap:10px}'
-    . '.next li:last-child{border-bottom:0}'
-    . '.next .w{color:#5d636b;font-size:.78rem;white-space:nowrap}'
-    . 'footer{padding:18px 24px 26px;text-align:center;font-size:.76rem;color:#5d636b}'
-    . 'footer a{color:#0b6e8a}'
-    . '</style></head><body><div class="email">'
-    . '<header><p class="brand">Tribune <em>Breizh</em></p><p>La lettre du lundi · ' . tb_newsletter_esc($dateLbl) . '</p></header>'
-    . '<main>' . $hero . $sections . '</main>'
-    . '<footer>Tout le sport breton sur <a href="https://breizh.tribuneouest.fr">breizh.tribuneouest.fr</a>.<br>'
-    . 'Vous recevez cet e-mail parce que vous êtes abonné à la newsletter de Tribune Breizh.<br><a href="{{ unsubscribe }}">Se désabonner</a></footer>'
-    . '</div></body></html>';
+  $html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tribune Breizh</title></head>'
+    . '<body style="margin:0;padding:0;background:#e8eae7;font-family:Arial,Helvetica,sans-serif;color:#121417">'
+    . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e8eae7"><tr><td align="center">'
+    . '<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="width:640px;max-width:640px;background:#f5f6f4">'
+    . '<tr><td style="background:#121417;padding:22px 24px">'
+    . '<p style="margin:0 0 4px;font-weight:900;font-size:24px;color:#ffffff;text-transform:uppercase">Tribune <span style="color:#ff5a6e">Breizh</span></p>'
+    . '<p style="margin:0;color:#9aa1ab;font-size:12px;text-transform:uppercase;letter-spacing:1px">La lettre du lundi &middot; ' . tb_newsletter_esc($dateLbl) . '</p>'
+    . '</td></tr>'
+    . $hero . $sections
+    . '<tr><td style="padding:22px 24px 28px;text-align:center;font-size:12px;color:#5d636b">'
+    . 'Tout le sport breton sur <a href="https://breizh.tribuneouest.fr" style="color:#0b6e8a">breizh.tribuneouest.fr</a>.<br>'
+    . 'Vous recevez cet e-mail parce que vous êtes abonné à la newsletter de Tribune Breizh.<br>'
+    . '<a href="{{ unsubscribe }}" style="color:#0b6e8a">Se désabonner</a>'
+    . '</td></tr>'
+    . '</table></td></tr></table>'
+    . '</body></html>';
 
   return ['subject' => 'Tribune Breizh · la semaine du ' . $dateLbl, 'html' => $html];
 }

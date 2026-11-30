@@ -118,6 +118,64 @@ La lettre du lundi : un résumé hebdomadaire envoyé par e-mail via Brevo, insc
   - `php bot/newsletter.php cron` : crée la campagne de la semaine dans Brevo, et l'envoie directement si `auto_send:true`. À brancher sur une tâche cron hebdomadaire (cPanel → Tâches Cron), par exemple le lundi matin.
   - `php bot/newsletter.php abonnes` : affiche le nombre d'abonnés de la liste (vérifie que la clé et la liste sont bonnes).
 
+## Données structurées enrichies (SportsEvent)
+
+Les pages club (`bot/seo.php`, `tb_seo_club_page()`) publient, en plus du `SportsTeam` existant, un bloc JSON-LD `schema.org/SportsEvent`
+par prochain match (`$c['nxt']`) dont la date est lisible de façon fiable dans son libellé « quand ».
+
+- **Lecture de la date** : `tb_next_iso_date()` (juste après `tb_day_date()`) lit le libellé (ex. `"dim. 6 déc., 17h15 · Ligue 1, 13e journée…"`),
+  renvoie une date-heure ISO 8601 (heure de Paris) si une heure est trouvée, une simple date sinon.
+- **Dates incertaines omises** : un libellé du type `"18 ou 19 déc."` (deux dates possibles, source pas encore confirmée) renvoie `null` :
+  l'événement est alors entièrement omis plutôt que de publier un `startDate` approximatif ou invalide.
+- **Lieu** : si le club lui-même reçoit (son nom est l'équipe à domicile), l'événement reprend le `location` (stade/salle, coordonnées) de sa fiche.
+
+## Dashboard de suivi du contenu
+
+Page interne protégée par mot de passe (`dashboard.php`, racine), qui historise `BILAN_NUIT` (le compte rendu interne de chaque mise à jour :
+ce qui a été fait, ce qui manque, l'affiche de la semaine, les points à décider) pour suivre la qualité des mises à jour dans le temps.
+
+- **Secret, hors du dépôt** (même principe que `~/newsletter/brevo.json`) : `~/dashboard/auth.json` sur le serveur — `{"password_hash":"…"}`,
+  fabriqué une fois avec `php -r "echo password_hash('...', PASSWORD_DEFAULT), \"\n\";"`. Sans ce fichier, `/dashboard.php` affiche un message et ne montre rien.
+- **Historisation** : `tb_dashboard_record()` (`bot/dashboard.php`) est appelée depuis `tb_seo_data()` à chaque fois que le contenu du site change réellement
+  (même logique que l'archivage de la Route du Rhum) ; elle ajoute une entrée à `cache/bilan-history.json` (hors Git), sans doublon si rien n'a changé.
+- **Page** : identification par mot de passe (session PHP, cookie `httponly`), puis liste de l'historique (plus récent en premier), 300 entrées au plus.
+  Jamais liée depuis le site public ; `noindex, nofollow` dans les en-têtes.
+
+## PWA (installation sur l'écran d'accueil)
+
+Le site peut s'installer comme une application (icône sur l'écran d'accueil, plein écran, sans barre d'adresse) sur mobile comme sur ordinateur.
+
+- **`manifest.json`** (racine) : nom, couleurs, icônes (`icons/icon-192.png`, `icons/icon-512.png`, générées depuis `icons/icon.svg` — le drapeau de la marque
+  sur fond `#121417`, via `rsvg-convert`). `icons/apple-touch-icon.png` (180×180) pour iOS.
+- **`sw.js`** (racine, portée sur tout le site) : service worker minimal. Ne met en cache que les ressources statiques (polices, icônes) ; les pages
+  (contenu réécrit chaque nuit) passent toujours par le réseau d'abord, jamais servies périmées depuis le cache. Gère aussi `push` et `notificationclick`
+  (voir notifications push ci-dessous).
+- **Déclaration** : `<link rel="manifest">`, `apple-touch-icon` et l'enregistrement du service worker sont ajoutés à chaque page (`bot/build.php` : `TB_PWA_HEAD`,
+  repris par `bot/seo.php` : `tb_seo_layout()`), jamais dans `src/index.html` (réécrit chaque nuit).
+
+## Notifications push (clubs favoris)
+
+Une personne qui a mis un club en favori (« Mon club », stocké dans `localStorage` sous `tb-fav`) peut activer des notifications
+envoyées dès qu'un nouveau résultat de ce club est publié.
+
+- **Secret, hors du dépôt** (même principe que `~/newsletter/brevo.json`) : `~/push/vapid.json` — paire de clés VAPID (identité du
+  serveur, RFC 8292), fabriquée une seule fois avec `php bot/push.php vapid-init`. Sans ce fichier, la fonctionnalité est
+  silencieusement désactivée : pas de clé publique exposée aux pages, pas d'erreur.
+- **Chiffrement sans dépendance externe** : `bot/push.php` implémente à la main le chiffrement Web Push (`aes128gcm`, RFC 8291 + RFC 8188)
+  et la signature VAPID (ES256, RFC 8292) avec `ext-openssl` uniquement (même philosophie que `bot/newsletter.php`, qui n'utilise pas
+  non plus de SDK). Validé par comparaison croisée avec la bibliothèque Python `http_ece` (déchiffrement indépendant du chiffrement PHP).
+- **Abonnement** : la page (voir le service worker `sw.js`) demande la permission, s'abonne via `pushManager.subscribe()` avec la clé
+  publique VAPID (exposée en `<meta name="tb-vapid-key">` sur chaque page, uniquement si configurée), et envoie l'abonnement à
+  `push-abonnement.php` (racine, seul point d'entrée public : `bot/` n'est jamais servi) avec la liste des clubs favoris du moment.
+- **Stockage** : `cache/push-subscriptions.json` (hors Git) — un enregistrement par abonnement (`endpoint`, clés, clubs suivis).
+- **Détection et envoi** : `tb_push_check_results()` (appelée depuis `tb_seo_data()`, à chaque fois que le contenu du site change
+  réellement) compare le dernier résultat de chaque club avant/après ; en cas de nouveau résultat, notifie les abonnés de ce club.
+  Les abonnements morts (404/410, ex. désinstallation du navigateur) sont retirés automatiquement à l'envoi.
+- Commandes (terminal cPanel, dans le dossier du dépôt) :
+  - `php bot/push.php vapid-init` : fabrique la paire de clés VAPID si elle n'existe pas encore (affiche la clé publique).
+  - `php bot/push.php subs` : nombre d'abonnements, et d'abonnés par club.
+  - `php bot/push.php test <id-club>` : envoie une notification d'essai aux abonnés d'un club (id de `ALLCLUBS`).
+
 ## Page d'attente (terminée)
 
 Du lancement jusqu'au vendredi 30 octobre 2026 à 12h00 (Paris), `gate.php` affiche `attente.html` (compte à rebours) à la place du site ;

@@ -42,6 +42,34 @@ const TB_HEAD = <<<'HTML'
 
 HTML;
 
+/* PWA : manifest + icônes (installation sur l'écran d'accueil) et enregistrement du service worker (sw.js, à la
+   racine pour une portée sur tout le site). Même bloc sur la page d'accueil (ici) et les pages club/sport/événement
+   (bot/seo.php : tb_seo_layout()), pour que l'installation soit proposée depuis n'importe quelle page. */
+const TB_PWA_HEAD = <<<'HTML'
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tribune Breizh">
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+HTML;
+
+/**
+ * TB_PWA_HEAD, plus la clé publique VAPID (notifications push) si elle est configurée (~/push/vapid.json) : jamais
+ * d'exception si elle ne l'est pas, le bloc PWA reste alors identique à TB_PWA_HEAD. La clé n'entre pas dans
+ * l'empreinte utilisée par tb_refresh() pour décider de reconstruire la page : son apparition (premier réglage de
+ * ~/push/vapid.json) sera prise en compte à la prochaine reconstruction réelle du contenu (chaque nuit), pas besoin
+ * de forcer une reconstruction immédiate pour une fonctionnalité que personne n'a encore activée côté navigateur.
+ */
+function tb_pwa_head(): string {
+  if (is_file(__DIR__ . '/push.php')) {
+    require_once __DIR__ . '/push.php';
+    $k = tb_push_public_key();
+    if ($k) return TB_PWA_HEAD . '<meta name="tb-vapid-key" content="' . htmlspecialchars($k, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . "\">\n";
+  }
+  return TB_PWA_HEAD;
+}
+
 /* Mesure d'audience Matomo (stats.tribuneouest.fr, site n° 2) : sans cookie, ajoutée ici et non dans la page,
    car la page est réécrite chaque nuit. Pour la retirer : vider cette constante. */
 const TB_STATS = <<<'HTML'
@@ -94,7 +122,7 @@ function tb_build(string $src): ?string {
     if ($hpos !== false) { $hpos += strlen('</header>'); $body = substr($body, 0, $hpos) . $slidein . substr($body, $hpos); }
     else { tb_alerte('Bandeau newsletter NON ajouté : balise </header> introuvable'); }
   }
-  $out = TB_HEAD . implode("\n", $head) . "\n" . trim(TB_STATS) . "\n</head>\n<body>\n" . trim($body) . ($seo !== '' ? "\n" . $seo : '') . "\n</body>\n</html>\n";
+  $out = TB_HEAD . implode("\n", $head) . "\n" . trim(TB_STATS) . "\n" . trim(tb_pwa_head()) . "\n</head>\n<body>\n" . trim($body) . ($seo !== '' ? "\n" . $seo : '') . "\n</body>\n</html>\n";
   if (strpos($out, 'WXvNyWF5ypo7PuAsgFRJp6') === false || strpos($out, 'const DATA=') === false) return null;
   return $out;
 }
@@ -103,7 +131,7 @@ function tb_build(string $src): ?string {
 function tb_refresh(string $src, string $dst): ?string {
   if (!is_file($src)) return is_file($dst) ? $dst : null;
   $raw = (string)file_get_contents($src);
-  $sum = md5($raw . TB_HEAD . TB_STATS . (is_file(__DIR__ . '/seo.php') ? md5_file(__DIR__ . '/seo.php') : '') . (is_file(__DIR__ . '/clublinks.php') ? md5_file(__DIR__ . '/clublinks.php') : '') . (is_file(__DIR__ . '/newsletter.php') ? md5_file(__DIR__ . '/newsletter.php') : ''));   // empreinte de la source : on ne reconstruit que si elle a changé
+  $sum = md5($raw . TB_HEAD . TB_STATS . TB_PWA_HEAD . (is_file(__DIR__ . '/seo.php') ? md5_file(__DIR__ . '/seo.php') : '') . (is_file(__DIR__ . '/clublinks.php') ? md5_file(__DIR__ . '/clublinks.php') : '') . (is_file(__DIR__ . '/newsletter.php') ? md5_file(__DIR__ . '/newsletter.php') : ''));   // empreinte de la source : on ne reconstruit que si elle a changé
   if (is_file($dst) && @file_get_contents("$dst.md5") === $sum) return $dst;
   $html = tb_build($raw);
   if ($html === null) return is_file($dst) ? $dst : null;   // page reçue anormale : on garde la version précédente

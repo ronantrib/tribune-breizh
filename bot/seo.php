@@ -403,15 +403,19 @@ function tb_seo_amateur_f(string $raw): ?array {
  * Le résultat est gardé dans $cacheFile tant que la source et ce fichier ne changent pas.
  */
 function tb_seo_data(string $srcFile, string $cacheFile): ?array {
+  require_once __DIR__ . '/dashboard.php';   // pour l'historisation de BILAN_NUIT (tb_dashboard_record)
+  require_once __DIR__ . '/push.php';   // pour les notifications push des clubs favoris (tb_push_check_results)
   if (!is_file($srcFile)) return null;
   $raw = (string)file_get_contents($srcFile);
   $sha = md5($raw . md5_file(__FILE__));
+  $oldClubs = null;
   if (is_file($cacheFile)) {
     $c = json_decode((string)file_get_contents($cacheFile), true);
     // Le cache n'est valable que s'il a été fabriqué par une version du code qui connaît le foot régional (clé « regional ») :
     // évite de garder un cache périmé si l'ancien code, encore en mémoire du serveur, l'a écrit juste après un changement de ce fichier.
     $fresh = is_array($c) && (!isset($c['amateur']) || !is_array($c['amateur']) || array_key_exists('regional', $c['amateur'])) && array_key_exists('amateurf', $c);
     if (is_array($c) && ($c['sha'] ?? '') === $sha && $fresh) return $c;
+    if (is_array($c) && isset($c['clubs']) && is_array($c['clubs'])) $oldClubs = $c['clubs'];   // pour détecter les nouveaux résultats (notifications push)
   }
   $clubs = TbJs::constant($raw, 'ALLCLUBS');
   $data  = TbJs::constant($raw, 'DATA');
@@ -439,6 +443,8 @@ function tb_seo_data(string $srcFile, string $cacheFile): ?array {
     $tmp = $dir . '/.' . getmypid() . '.tmp';
     if (@file_put_contents($tmp, json_encode($rhum + ['snapshot_at' => $updated], JSON_UNESCAPED_UNICODE)) === false || !@rename($tmp, $dir . '/' . $rhum['slug'] . '.json')) @unlink($tmp);
   }
+  tb_dashboard_record(TbJs::constant($raw, 'BILAN_NUIT'), $updated, $root . '/cache/bilan-history.json');
+  if ($oldClubs !== null) tb_push_check_results($oldClubs, $clubs, $root);   // notifie les abonnés des clubs dont le dernier résultat vient de changer
   @mkdir(dirname($cacheFile), 0755, true);
   $tmp = $cacheFile . '.' . getmypid() . '.tmp';
   if (file_put_contents($tmp, json_encode($out, JSON_UNESCAPED_UNICODE)) === false || !rename($tmp, $cacheFile)) @unlink($tmp);
@@ -594,6 +600,7 @@ function tb_seo_layout(array $d, array $sports, array $o): string {
 <style>' . TB_SEO_CSS . '</style>
 <script>try{if(localStorage.getItem("tb-hist")==="1")document.documentElement.classList.add("tb-hist")}catch(e){}</script>
 ' . $ld . trim(TB_STATS) . '
+' . trim(tb_pwa_head()) . '
 </head>
 <body>
 <header class="mast"><div class="wrap"><a class="brand" href="/">Tribune <em>Breizh</em></a><nav class="sports" aria-label="Sports">' . $nav . '</nav></div></header>
@@ -744,18 +751,35 @@ function tb_seo_club_page(array $d, string $slug): ?string {
     $b .= '</ul>' . ($sp ? '<p class="tn"><a href="' . tb_h($sp['url']) . '">Tout le ' . tb_h(tb_lower($sportName)) . ' breton : résultats, classements et agenda</a></p>' : '') . '</section>';
   }
 
+  $loc = ['@type' => 'Place', 'address' => ['@type' => 'PostalAddress', 'addressLocality' => $c['city'] ?? '', 'addressCountry' => 'FR']];
+  if (!empty($c['venue'])) $loc['name'] = $c['venue'];
+  if (isset($c['lat'], $c['lon'])) $loc['geo'] = ['@type' => 'GeoCoordinates', 'latitude' => $c['lat'], 'longitude' => $c['lon']];
+
   $team = ['@context' => 'https://schema.org', '@type' => 'SportsTeam', 'name' => $n, 'sport' => $sportName, 'url' => TB_SEO_BASE . $c['url'], 'description' => $desc];
   if (!empty($c['founded']) && preg_match('/^\d{4}$/', (string)$c['founded'])) $team['foundingDate'] = (string)$c['founded'];
   if (!empty($c['coach'])) $team['coach'] = ['@type' => 'Person', 'name' => $c['coach']];
   if (!empty($c['lg'])) $team['memberOf'] = ['@type' => 'SportsOrganization', 'name' => $c['lg']];
   if (!empty($c['wiki'])) $team['sameAs'] = [$c['wiki']];
-  $loc = ['@type' => 'Place', 'address' => ['@type' => 'PostalAddress', 'addressLocality' => $c['city'] ?? '', 'addressCountry' => 'FR']];
-  if (!empty($c['venue'])) $loc['name'] = $c['venue'];
-  if (isset($c['lat'], $c['lon'])) $loc['geo'] = ['@type' => 'GeoCoordinates', 'latitude' => $c['lat'], 'longitude' => $c['lon']];
   if (!empty($c['city'])) $team['location'] = $loc;
 
+  // Prochains matchs : un SportsEvent par match dont la date est lisible de façon fiable dans le libellé « quand »
+  // (sinon on omet l'événement plutôt que de publier un startDate approximatif ou absent).
+  $events = [];
+  foreach ($c['nxt'] ?? [] as $g) {
+    if (count($g) < 2) continue;
+    $home = trim((string)$g[0]); $away = trim((string)$g[1]);
+    if ($home === '' || $away === '') continue;
+    $iso = tb_next_iso_date((string)($g[2] ?? ''));
+    if ($iso === null) continue;
+    $ev = ['@context' => 'https://schema.org', '@type' => 'SportsEvent', 'name' => "$home - $away", 'startDate' => $iso,
+      'sport' => $sportName, 'homeTeam' => ['@type' => 'SportsTeam', 'name' => $home], 'awayTeam' => ['@type' => 'SportsTeam', 'name' => $away],
+      'url' => TB_SEO_BASE . $c['url']];
+    if (isset($me[tb_slug($home)]) && !empty($c['city'])) $ev['location'] = $loc;
+    $events[] = $ev;
+  }
+
   return tb_seo_layout($d, $sports, ['path' => $c['url'], 'title' => $title, 'description' => $desc, 'sport' => $sk, 'body' => $b,
-    'jsonld' => [$team, tb_ld_crumbs($crumbs)]]);
+    'jsonld' => array_merge([$team, tb_ld_crumbs($crumbs)], $events)]);
 }
 
 /* ───────────── Page d'un sport ───────────── */
@@ -780,6 +804,26 @@ function tb_day_date(string $s): ?int {
     }
   }
   return null;
+}
+
+/**
+ * Date et heure (ISO 8601, pour schema.org/SportsEvent.startDate) lues dans le libellé « quand » d'un prochain
+ * match (3e élément de nxt, ex. "dim. 6 déc., 17h15 · Ligue 1, 13e journée · derby · Ligue 1+"). Renvoie une
+ * chaîne datetime si une heure est trouvée, une simple date sinon, ou null si aucune date fiable n'y figure —
+ * absente, ou incertaine comme "18 ou 19 déc." (deux dates possibles) : mieux vaut alors omettre l'événement
+ * entier que publier des données structurées invalides ou approximatives.
+ */
+function tb_next_iso_date(string $s): ?string {
+  if (preg_match('/\d{1,2}(?:er)?\.?\s*[a-zéèêA-Z]*\.?\s+ou\s+\d{1,2}/ui', $s)) return null;
+  $ts = tb_day_date($s);
+  if ($ts === null) return null;
+  $dt = new DateTime('@' . $ts);
+  $dt->setTimezone(new DateTimeZone('Europe/Paris'));
+  if (preg_match('/(\d{1,2})\s*h\s*(\d{2})?/u', $s, $hm)) {
+    $dt->setTime((int)$hm[1], isset($hm[2]) && $hm[2] !== '' ? (int)$hm[2] : 0);
+    return $dt->format('Y-m-d\TH:i:00P');
+  }
+  return $dt->format('Y-m-d');
 }
 
 /**

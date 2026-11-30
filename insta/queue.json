@@ -1509,6 +1509,16 @@
           "foot": "breizh.tribuneouest.fr"
         }
       ]
+    },
+    {
+      "id": "2026-11-30-fb-amateur",
+      "at": "2026-11-30T12:24+01:00",
+      "type": "facebook",
+      "facebook": {
+        "message": "Foot amateur : les résultats du week-end\n\nCoupe de France, 8e tour (samedi 28 novembre) : Lannion – Laval 1-1 (5-4 aux tirs au but), Saint-Pierre Milizac – Stade Pontivyen 3-2, TA Rennes – Rouen 1-2\nRégional 1, 10e journée (dimanche 29 novembre) :\nGroupe A : Saint-Renan – Plouvorn 0-2 (Plouvorn en tête, 25 points)\nGroupe A : US Montagnarde – Plougastel 7-1\nGroupe B : Dinard – Séné 1-4\nGroupe B : Bains-sur-Oust – Bréquigny 1-1 (Bains-sur-Oust en tête, 21 points)\n\nLe classement complet : https://breizh.tribuneouest.fr/sport/foot-amateur\n\n#TribuneBreizh",
+        "link": "https://breizh.tribuneouest.fr/sport/foot-amateur"
+      },
+      "image": "none"
     }
   ]
 }

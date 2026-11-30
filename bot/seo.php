@@ -1180,7 +1180,7 @@ function tb_seo_agenda(array $d, ?int $now = null): array {
     $teams = explode(' – ', (string)$e[2]);
     if (count($teams) !== 2) continue;
     $out[] = ['date' => (string)$e[0], 'sport' => (string)$e[1], 'home' => trim($teams[0]), 'away' => trim($teams[1]), 'comp' => (string)$e[3],
-      'time' => (string)($e[4] ?? ''), 'big' => !empty($e[5]), 'tv' => (string)($e[6] ?? ''), 'name' => (string)$e[2]];
+      'time' => (string)($e[4] ?? ''), 'big' => !empty($e[5]), 'tv' => (string)($e[6] ?? ''), 'name' => (string)$e[2], 'dept' => (string)($e[7] ?? '')];
   }
   usort($out, fn($a, $b) => [$a['date'], $a['time']] <=> [$b['date'], $b['time']]);
   return $out;
@@ -1190,6 +1190,9 @@ function tb_seo_matches(array $d, ?int $now = null): array {
   $out = [];
   foreach (tb_seo_agenda($d, $now) as $m) {
     if (!$m['big'] && !preg_match('/coupe de france|derby/iu', $m['comp'])) continue;
+    // Pas de page pour les clubs du 44 (règle de Ronan, 30/11/2026), sauf s'ils affrontent un club des 22, 29, 35 ou 56.
+    $breton = in_array($m['home'], $d['bzh'] ?? [], true) || in_array($m['away'], $d['bzh'] ?? [], true) || in_array($m['dept'], ['22', '29', '35', '56'], true);
+    if (!$breton && ($m['dept'] === '44' || preg_match('/Nantes|Saint-Nazaire/u', $m['name']))) continue;
     $slug = tb_slug($m['home']) . '-' . tb_slug($m['away']);
     if (!isset($out[$slug])) $out[$slug] = $m + ['slug' => $slug, 'url' => '/match/' . $slug];
   }

@@ -42,6 +42,8 @@ Après la mise en ligne : déclarer `https://breizh.tribuneouest.fr/sitemap.xml`
 - Accueil : `tb_seo_home_matches()` écrit les derniers résultats et les prochains matchs en texte (lisibles sans JavaScript).
 - Sitemap : la date d'une page club, sport ou match ne change que si son contenu change (`cache/lastmod.json`).
 - Images de partage : `og/club-ADRESSE.png` et `og/sport-ADRESSE.png` (fichiers fixes, sans score ni logo) ; sans fichier, `og.png`. Un nouveau club n'a donc que l'image générale tant que la sienne n'est pas ajoutée.
+- Noms de clubs : dans les récits des pages sport et les notes des fiches, la première mention d'un club suivi devient un lien (`tb_link_clubs()`).
+- Champ facultatif `pres` d'une fiche `ALLCLUBS` : présentation sourcée, affichée sur la page du club.
 - Hashtags : à la publication, la dernière ligne est remise dans l'ordre #TribuneBreizh #SportBreton, 5 au plus (`tb_tags_ordre()` dans `bot/publish.php`).
 
 ## Liens vers les pages de club sur la page d'accueil

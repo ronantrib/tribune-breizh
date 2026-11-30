@@ -693,6 +693,37 @@ function tb_table(array $t, array $me = []): string {
 
 /* ───────────── Page d'un club ───────────── */
 
+/**
+ * Texte échappé où le nom d'un club suivi devient un lien vers sa page (première mention de chaque club dans la page).
+ * Nom complet partout ; nom court (« Brest », « Rennes ») seulement s'il désigne un seul club masculin du sport, hors paragraphe
+ * qui parle des féminines, et pas après « à », « de »… (la ville) ni collé à un autre nom (« Rennes Métropole », « Cesson-Rennes »).
+ */
+function tb_link_clubs(string $text, array $clubs, string $sport, array &$done): string {
+  $names = []; $short = [];
+  foreach ($clubs as $c) {
+    $names[(string)$c['n']] = $c['url'];
+    if (($c['sport'] ?? '') !== $sport || !empty($c['fem'])) continue;
+    foreach (array_unique(array_filter([(string)($c['short'] ?? ''), (string)($c['nm'] ?? '')])) as $k) $short[$k][$c['url']] = true;
+  }
+  $isShort = [];
+  if ($sport !== '' && !preg_match('/féminin|féminine|Première Ligue|\bLBE\b|\bLFB\b|Brestoises|Rennaises|Lorientaises|joueuses/iu', $text))
+    foreach ($short as $k => $urls) if (count($urls) === 1 && !isset($names[$k])) { $names[$k] = array_key_first($urls); $isShort[$k] = true; }
+  uksort($names, fn($a, $b) => strlen($b) <=> strlen($a));
+  if (!$names) return tb_h($text);
+  $re = '/(?<![\p{L}\p{N}-])(' . implode('|', array_map(fn($n) => preg_quote($n, '/'), array_keys($names))) . ')(?![\p{L}\p{N}-])/u';
+  if (!preg_match_all($re, $text, $m, PREG_OFFSET_CAPTURE)) return tb_h($text);
+  $out = ''; $pos = 0;
+  foreach ($m[1] as [$name, $at]) {
+    $url = $names[$name];
+    if (isset($done[$url])) continue;
+    if (isset($isShort[$name]) && (preg_match('/(?:\b(?:à|de|près de|vers)\s|\b(?:Stade|AS|US|FC|Paris|Saint)\s)$/u', substr($text, 0, $at))
+      || preg_match('/^\s(?:II\b|B\b|\p{Lu})/u', substr($text, $at + strlen($name))))) continue;
+    $out .= tb_h(substr($text, $pos, $at - $pos)) . '<a href="' . tb_h($url) . '">' . tb_h($name) . '</a>';
+    $pos = $at + strlen($name); $done[$url] = true;
+  }
+  return $out . tb_h(substr($text, $pos));
+}
+
 function tb_seo_club_page(array $d, string $slug): ?string {
   $sports = tb_seo_sports($d);
   $clubs = tb_seo_clubs($d);
@@ -716,7 +747,7 @@ function tb_seo_club_page(array $d, string $slug): ?string {
   // Texte d'introduction (uniquement à partir des données du club)
   $lede = $n . ' est un club de ' . tb_lower($sportName) . (!empty($c['fem']) ? ' féminin' : '') . ' basé à ' . ($c['city'] ?? '') . (!empty($c['dept']) ? ' (' . $c['dept'] . ')' : '') . '.';
   if (!empty($c['lg'])) $lede .= ' Il évolue en ' . $c['lg'] . (!empty($c['r']) ? ' et est actuellement ' . $c['r'] . ' du classement' . (!empty($c['pts']) ? ' (' . $c['pts'] . ')' : '') : '') . '.';
-  if (!empty($c['venue'])) $lede .= ' Il joue à ' . $c['venue'] . (!empty($c['cap']) ? ' (' . $c['cap'] . ' places)' : '') . '.';
+  if (!empty($c['venue'])) $lede .= ' Son enceinte à domicile : ' . $c['venue'] . (!empty($c['cap']) ? ' (' . $c['cap'] . ' places)' : '') . '.';
 
   $facts = [];
   if (!empty($c['lg'])) $facts['Championnat'] = $c['lg'];
@@ -730,7 +761,9 @@ function tb_seo_club_page(array $d, string $slug): ?string {
   $crumbs = [['Accueil', '/'], [$sportName, $sp['url'] ?? null], [$n, $c['url']]];
   $b = tb_crumbs($crumbs) . '<h1>' . tb_h($n) . '</h1><p class="sub">' . tb_h(trim(($c['lg'] ?? '') . ' · ' . ($c['city'] ?? ''), ' ·')) . '</p>';
   $b .= '<section><p>' . tb_h($lede) . '</p>';
-  if (!empty($c['note'])) $b .= '<p>' . tb_h($c['note']) . '</p>';
+  if (!empty($c['pres'])) $b .= '<p>' . tb_h($c['pres']) . '</p>';
+  $done = [$c['url'] => true];   // pas de lien vers la page où l'on est déjà
+  if (!empty($c['note'])) $b .= '<p>' . tb_link_clubs((string)$c['note'], $clubs, $sk, $done) . '</p>';
   $b .= '</section>';
   if (!empty($c['res'])) $b .= '<section><h2>Derniers résultats</h2>' . tb_games_list($c['res'], $me) . '</section>';
   if (!empty($c['nxt'])) {
@@ -871,7 +904,8 @@ function tb_seo_sport_page(array $d, string $slug): ?string {
   $b = tb_crumbs($crumbs) . '<h1>' . tb_h($name) . ' breton</h1><p class="sub">' . tb_h($s['round'] !== '' ? $s['round'] : "Résultats, classements et agenda") . '</p>';
   if (!empty($v['recit']['p'])) {
     $b .= '<section><div class="ai">Résumé IA</div><h2>' . tb_h($head !== '' ? $head : "L'actualité du $lower breton") . '</h2>';
-    foreach ($v['recit']['p'] as $p) $b .= '<p>' . tb_h($p) . '</p>';
+    $done = [];
+    foreach ($v['recit']['p'] as $p) $b .= '<p>' . tb_link_clubs((string)$p, tb_seo_clubs($d), (string)$s['key'], $done) . '</p>';
     $b .= '</section>';
   }
   if ($clubs) {

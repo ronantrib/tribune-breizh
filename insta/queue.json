@@ -1375,6 +1375,49 @@
         "link": "https://breizh.tribuneouest.fr/",
         "image": "all"
       }
+    },
+    {
+      "id": "2026-11-30-story-newsletter",
+      "at": "2026-11-30T18:30+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Nouveau",
+          "title": "La lettre du lundi",
+          "lines": [
+            "Chaque lundi : résultats, classements et le programme de la semaine.",
+            "Par e-mail, gratuit.",
+            "Inscription en bio."
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01-feed-newsletter",
+      "at": "2026-12-01T11:00+01:00",
+      "type": "feed",
+      "caption": "📬 Nouveau sur Tribune Breizh : la lettre du lundi !\n\nChaque lundi, recevez par e-mail le résumé du week-end sportif breton : résultats, classements et le programme de la semaine, club par club — foot, hand, rugby, basket, volley, voile, vélo.\n\nC'est gratuit : lien en bio, ou directement sur breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBretagne #Newsletter",
+      "cards": [
+        {
+          "kicker": "La lettre du lundi",
+          "title": "Recevez-la par e-mail",
+          "lines": [
+            "Chaque lundi, le résumé du week-end breton dans votre boîte mail.",
+            "Résultats, classements, programme de la semaine.",
+            "Foot, hand, rugby, basket, volley, voile, vélo."
+          ],
+          "color": "accent",
+          "foot": "Inscription sur breizh.tribuneouest.fr"
+        }
+      ],
+      "facebook": {
+        "message": "📬 Nouveau sur Tribune Breizh : la lettre du lundi !\n\nChaque lundi, recevez par e-mail le résumé du week-end sportif breton : résultats, classements et le programme de la semaine, club par club — foot, hand, rugby, basket, volley, voile, vélo.\n\nInscription gratuite : https://breizh.tribuneouest.fr\n\n#TribuneBreizh",
+        "link": "https://breizh.tribuneouest.fr",
+        "image": "first",
+        "at": "2026-12-01T11:00+01:00"
+      }
     }
   ]
 }

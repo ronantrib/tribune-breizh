@@ -87,11 +87,12 @@ function tb_build(string $src): ?string {
     $pos = strpos($body, '<footer');
     if ($pos !== false) { $body = substr($body, 0, $pos) . $form . substr($body, $pos); }
     else { tb_alerte('Formulaire newsletter ajouté en fin de page : balise <footer> introuvable'); $body .= $form; }
-    // Bannière compacte d'inscription, juste après l'en-tête du site : même principe, jamais dans la page réécrite chaque nuit.
-    $banner = tb_newsletter_banner();
+    // Bandeau glissant d'inscription (position fixe, apparaît après scroll ou délai) : même principe, jamais dans la page réécrite chaque nuit.
+    // Position fixe donc peu importe où il est inséré dans le DOM ; juste après l'en-tête, comme le reste des blocs ajoutés ici.
+    $slidein = tb_newsletter_slidein();
     $hpos = strpos($body, '</header>');
-    if ($hpos !== false) { $hpos += strlen('</header>'); $body = substr($body, 0, $hpos) . $banner . substr($body, $hpos); }
-    else { tb_alerte('Bannière newsletter NON ajoutée en haut de page : balise </header> introuvable'); }
+    if ($hpos !== false) { $hpos += strlen('</header>'); $body = substr($body, 0, $hpos) . $slidein . substr($body, $hpos); }
+    else { tb_alerte('Bandeau newsletter NON ajouté : balise </header> introuvable'); }
   }
   $out = TB_HEAD . implode("\n", $head) . "\n" . trim(TB_STATS) . "\n</head>\n<body>\n" . trim($body) . ($seo !== '' ? "\n" . $seo : '') . "\n</body>\n</html>\n";
   if (strpos($out, 'WXvNyWF5ypo7PuAsgFRJp6') === false || strpos($out, 'const DATA=') === false) return null;

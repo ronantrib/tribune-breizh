@@ -290,6 +290,64 @@ function tb_newsletter_banner(): string {
 HTML;
 }
 
+/* ───────────── Bandeau glissant (page d'accueil) : apparaît après un scroll ou un délai, fermable, ne revient pas une fois fermé ───────────── */
+
+function tb_newsletter_slidein(): string {
+  return <<<'HTML'
+<div id="tb-nl-slide" aria-live="polite" style="position:fixed;z-index:60;right:16px;left:16px;bottom:16px;max-width:360px;margin-left:auto;background:#2b2f36;color:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:16px;transform:translateY(140%);opacity:0;transition:transform .45s ease,opacity .45s ease">
+  <button type="button" id="tb-nl-slide-close" aria-label="Fermer" style="position:absolute;top:6px;right:8px;background:transparent;border:0;color:#aab0b8;font-size:20px;line-height:1;cursor:pointer;padding:6px">×</button>
+  <p style="margin:0 26px 6px 0;font-weight:700;font-size:.92rem">📬 La lettre du lundi</p>
+  <p style="margin:0 0 10px;font-size:.8rem;color:#c7cbd1">Résultats, classements et le programme de la semaine, par e-mail.</p>
+  <form id="tb-nl-slide-form" style="display:flex;gap:6px;flex-wrap:wrap" novalidate>
+    <label for="tb-nl-slide-email" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Adresse e-mail</label>
+    <input id="tb-nl-slide-email" name="email" type="email" required placeholder="vous@exemple.fr" autocomplete="email"
+      style="flex:1 1 140px;font:inherit;font-size:.82rem;padding:7px 10px;border:1px solid #4a4f57;border-radius:7px;background:#363b42;color:#fff">
+    <input type="text" name="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <button type="submit" style="font:inherit;font-weight:700;font-size:.82rem;border:0;background:var(--accent,#c8102e);color:#fff;border-radius:7px;padding:7px 14px;cursor:pointer;white-space:nowrap">S'abonner</button>
+  </form>
+  <p id="tb-nl-slide-msg" role="status" style="margin:8px 0 0;font-size:.74rem"></p>
+</div>
+<script>
+(function(){
+  var KEY = 'tb-nl-dismissed';
+  try { if (localStorage.getItem(KEY) === '1') return; } catch(e){}
+  var el = document.getElementById('tb-nl-slide'); if (!el) return;
+  var shown = false;
+  function show(){
+    if (shown) return; shown = true;
+    el.style.transform = 'translateY(0)'; el.style.opacity = '1';
+  }
+  function dismiss(){
+    el.style.transform = 'translateY(140%)'; el.style.opacity = '0';
+    try { localStorage.setItem(KEY, '1'); } catch(e){}
+  }
+  var timer = setTimeout(show, 12000);
+  function onScroll(){
+    if (window.scrollY > 500) { show(); window.removeEventListener('scroll', onScroll); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  document.getElementById('tb-nl-slide-close').addEventListener('click', dismiss);
+  var f = document.getElementById('tb-nl-slide-form');
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var msg = document.getElementById('tb-nl-slide-msg'), email = document.getElementById('tb-nl-slide-email').value, hp = f.elements.site.value;
+    msg.style.color = ''; msg.textContent = 'Envoi…';
+    fetch('/abonnement.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, site: hp }) })
+      .then(function(r){ return r.json() })
+      .then(function(j){
+        if (j.ok) {
+          msg.textContent = 'Merci, vous êtes inscrit·e !'; f.reset();
+          try { localStorage.setItem(KEY, '1'); } catch(e){}
+          setTimeout(dismiss, 2500);
+        } else { msg.style.color = '#ffb3b3'; msg.textContent = j.error || "L'inscription n'a pas pu être enregistrée."; }
+      })
+      .catch(function(){ msg.style.color = '#ffb3b3'; msg.textContent = "L'inscription n'a pas pu être enregistrée (réseau)."; });
+  });
+})();
+</script>
+HTML;
+}
+
 /* ───────────── Variante discrète de la bannière (pages SEO club/sport/événement : un seul bloc, léger, en haut) ───────────── */
 
 function tb_newsletter_banner_discreet(): string {

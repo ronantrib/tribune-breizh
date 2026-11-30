@@ -290,6 +290,40 @@ function tb_newsletter_banner(): string {
 HTML;
 }
 
+/* ───────────── Variante discrète de la bannière (pages SEO club/sport/événement : un seul bloc, léger, en haut) ───────────── */
+
+function tb_newsletter_banner_discreet(): string {
+  return <<<'HTML'
+<div style="background:var(--surface,#fff);border-top:1px solid var(--line,#dfe2e0);border-bottom:1px solid var(--line,#dfe2e0)">
+  <div style="max-width:1080px;margin:0 auto;padding:9px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.78rem;color:var(--muted,#5b6472)">
+    <span style="flex:1 1 200px">📬 La lettre du lundi : résultats et classements par e-mail, chaque semaine.</span>
+    <form id="tb-nl-seo-form" style="display:flex;flex-wrap:wrap;gap:6px;flex:1 1 230px;max-width:320px" novalidate>
+      <label for="tb-nl-seo-email" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Adresse e-mail</label>
+      <input id="tb-nl-seo-email" name="email" type="email" required placeholder="vous@exemple.fr" autocomplete="email"
+        style="flex:1 1 130px;font:inherit;font-size:.78rem;padding:5px 8px;border:1px solid var(--line,#dfe2e0);border-radius:6px;background:var(--bg,#f5f6f4);color:inherit">
+      <input type="text" name="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button type="submit" style="font:inherit;font-weight:700;font-size:.78rem;border:1px solid var(--accent,#c8102e);background:transparent;color:var(--accent,#c8102e);border-radius:6px;padding:5px 10px;cursor:pointer;white-space:nowrap">S'abonner</button>
+    </form>
+    <p id="tb-nl-seo-msg" role="status" style="margin:0;flex-basis:100%;font-size:.74rem"></p>
+  </div>
+</div>
+<script>
+(function(){
+  var f=document.getElementById('tb-nl-seo-form'); if(!f) return;
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var msg=document.getElementById('tb-nl-seo-msg'), email=document.getElementById('tb-nl-seo-email').value, hp=f.elements.site.value;
+    msg.style.color=''; msg.textContent='Envoi…';
+    fetch('/abonnement.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,site:hp})})
+      .then(function(r){return r.json()})
+      .then(function(j){ if(j.ok){ msg.textContent='Merci, vous êtes inscrit·e !'; f.reset(); } else { msg.style.color='#b3261e'; msg.textContent=j.error||"L'inscription n'a pas pu être enregistrée."; } })
+      .catch(function(){ msg.style.color='#b3261e'; msg.textContent="L'inscription n'a pas pu être enregistrée (réseau)."; });
+  });
+})();
+</script>
+HTML;
+}
+
 /* ───────────── Formulaire d'abonnement (bloc ajouté à la page par bot/build.php, jamais dans src/index.html) ───────────── */
 
 function tb_newsletter_form(): string {

@@ -580,10 +580,9 @@ function tb_seo_layout(array $d, array $sports, array $o): string {
 </head>
 <body>
 <header class="mast"><div class="wrap"><a class="brand" href="/">Tribune <em>Breizh</em></a><nav class="sports" aria-label="Sports">' . $nav . '</nav></div></header>
-' . tb_newsletter_banner() . '
+' . tb_newsletter_banner_discreet() . '
 <main class="wrap">
 ' . $o['body'] . '
-' . tb_newsletter_form() . '
 </main>
 <footer class="foot"><div class="wrap"><a href="/">Tribune Breizh · le sport breton, club par club</a> · Mis à jour le ' . tb_h(date('d/m/Y', strtotime($d['updated']))) . ' · <a href="/mentions-legales.html">Mentions légales</a></div></footer>
 </body>

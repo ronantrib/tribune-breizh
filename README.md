@@ -36,6 +36,14 @@ Si la page publiée change de forme au point que les données ne se lisent plus,
 Vérification à la main : `php bot/seo.php` (liste des pages), `php bot/seo.php club stade-rennais`, `php bot/seo.php sitemap`.
 Après la mise en ligne : déclarer `https://breizh.tribuneouest.fr/sitemap.xml` dans la Search Console.
 
+## Pages de match, accueil en texte, images de partage (30 novembre 2026)
+
+- `/match/EQUIPE-EQUIPE` : une page par affiche à venir de `AGENDA` marquée mise en avant (6e champ à 1) ou dont la compétition cite « Coupe de France » ou « derby » (`tb_seo_match_page()`). Une fois le match passé, l'adresse renvoie (302) vers la fiche d'un des clubs suivis, sinon 404. Aucune donnée à saisir.
+- Accueil : `tb_seo_home_matches()` écrit les derniers résultats et les prochains matchs en texte (lisibles sans JavaScript).
+- Sitemap : la date d'une page club, sport ou match ne change que si son contenu change (`cache/lastmod.json`).
+- Images de partage : `og/club-ADRESSE.png` et `og/sport-ADRESSE.png` (fichiers fixes, sans score ni logo) ; sans fichier, `og.png`. Un nouveau club n'a donc que l'image générale tant que la sienne n'est pas ajoutée.
+- Hashtags : à la publication, la dernière ligne est remise dans l'ordre #TribuneBreizh #SportBreton, 5 au plus (`tb_tags_ordre()` dans `bot/publish.php`).
+
 ## Liens vers les pages de club sur la page d'accueil
 
 `bot/clublinks.php`, appelé par `bot/build.php` (donc par `gate.php`), ajoute à la page d'accueil, au moment de la fabriquer, un lien « Page du club → » au bas de chaque carte club

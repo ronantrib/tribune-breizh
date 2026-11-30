@@ -52,6 +52,7 @@ function fb_plan($p, $REPO) {
   $f = $p['facebook'] ?? null;
   if (!is_array($f)) return null;
   $msg = trim((string)($f['message'] ?? ''));
+  if (function_exists('tb_tags_ordre')) $msg = tb_tags_ordre($msg, 5);
   $link = trim((string)($f['link'] ?? ''));
   if ($link !== '' && !preg_match('#^https://[^\s]+$#', $link)) throw new Exception('lien Facebook invalide (https obligatoire)');
   $mode = in_array($f['image'] ?? 'first', ['first', 'all', 'none'], true) ? ($f['image'] ?? 'first') : 'first';

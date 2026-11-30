@@ -413,7 +413,7 @@ function tb_seo_data(string $srcFile, string $cacheFile): ?array {
     $c = json_decode((string)file_get_contents($cacheFile), true);
     // Le cache n'est valable que s'il a été fabriqué par une version du code qui connaît le foot régional (clé « regional ») :
     // évite de garder un cache périmé si l'ancien code, encore en mémoire du serveur, l'a écrit juste après un changement de ce fichier.
-    $fresh = is_array($c) && (!isset($c['amateur']) || !is_array($c['amateur']) || array_key_exists('regional', $c['amateur'])) && array_key_exists('amateurf', $c);
+    $fresh = is_array($c) && (!isset($c['amateur']) || !is_array($c['amateur']) || array_key_exists('regional', $c['amateur'])) && array_key_exists('amateurf', $c) && array_key_exists('agenda', $c);
     if (is_array($c) && ($c['sha'] ?? '') === $sha && $fresh) return $c;
     if (is_array($c) && isset($c['clubs']) && is_array($c['clubs'])) $oldClubs = $c['clubs'];   // pour détecter les nouveaux résultats (notifications push)
   }
@@ -436,6 +436,7 @@ function tb_seo_data(string $srcFile, string $cacheFile): ?array {
     return is_array($v) ? array_values(array_filter($v, 'is_string')) : [];
   };
   $out = ['sha' => $sha, 'updated' => $updated, 'clubs' => $clubs, 'data' => $data, 'names' => $names, 'amateur' => tb_seo_amateur($raw), 'amateurf' => tb_seo_amateur_f($raw), 'rhum' => $rhum,
+    'agenda' => TbJs::constant($raw, 'AGENDA') ?: [],
     'bzh' => $setOf('BZH'), 'histnames' => $setOf('HISTNAMES') ?: ['Nantes', 'Saint-Nazaire']];
   if ($rhum) {   // archive : copie de l'événement, hors Git (archive/ est ignoré), relue si l'événement quitte la page
     $dir = $root . '/archive';
@@ -589,7 +590,7 @@ function tb_seo_layout(array $d, array $sports, array $o): string {
 <meta property="og:url" content="' . tb_h($url) . '">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Tribune Breizh">
-<meta property="og:image" content="' . TB_SEO_BASE . '/og.png">
+<meta property="og:image" content="' . tb_h(tb_og_image((string)($o['og'] ?? $o['path']))) . '">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -732,7 +733,12 @@ function tb_seo_club_page(array $d, string $slug): ?string {
   if (!empty($c['note'])) $b .= '<p>' . tb_h($c['note']) . '</p>';
   $b .= '</section>';
   if (!empty($c['res'])) $b .= '<section><h2>Derniers résultats</h2>' . tb_games_list($c['res'], $me) . '</section>';
-  if (!empty($c['nxt'])) $b .= '<section><h2>Prochains matchs</h2>' . tb_next_list($c['nxt'], $me) . '</section>';
+  if (!empty($c['nxt'])) {
+    $b .= '<section><h2>Prochains matchs</h2>' . tb_next_list($c['nxt'], $me);
+    $mine = array_filter(tb_seo_matches($d), fn($m) => isset($me[tb_slug($m['home'])]) || isset($me[tb_slug($m['away'])]));
+    foreach ($mine as $m) $b .= '<p class="tn"><a href="' . tb_h($m['url']) . '">' . tb_h($m['name']) . ' : date et infos du match</a></p>';
+    $b .= '</section>';
+  }
   $tbl = (isset($c['tbl'][0], $c['tbl'][1])) ? ($d['data'][$c['tbl'][0]]['tables'][$c['tbl'][1]] ?? null) : null;
   if (is_array($tbl)) $b .= '<section><h2>Classement · ' . tb_h($tbl['name'] ?? '') . '</h2>' . tb_table($tbl, $me) . '</section>';
   if ($facts) {
@@ -819,6 +825,7 @@ function tb_next_iso_date(string $s): ?string {
   if ($ts === null) return null;
   $dt = new DateTime('@' . $ts);
   $dt->setTimezone(new DateTimeZone('Europe/Paris'));
+  if ($ts < time() - 90 * 86400) $dt->modify('+1 year');   // prochain match de janvier lu en fin d'année
   if (preg_match('/(\d{1,2})\s*h\s*(\d{2})?/u', $s, $hm)) {
     $dt->setTime((int)$hm[1], isset($hm[2]) && $hm[2] !== '' ? (int)$hm[2] : 0);
     return $dt->format('Y-m-d\TH:i:00P');
@@ -1121,19 +1128,166 @@ function tb_seo_event_page(array $d, string $slug, ?int $now = null): ?string {
 /* ───────────── Sitemap et liens de la page d'accueil ───────────── */
 
 /** Pages publiées : [adresse, fréquence, date de mise à jour ou null (= celle du site)]. */
+/** Image de partage d'une page : og/<type>-<adresse>.png si elle existe, sinon l'image générale. */
+function tb_og_image(string $path): string {
+  $f = 'og/' . trim(str_replace('/', '-', $path), '-') . '.png';
+  return TB_SEO_BASE . '/' . (is_file(dirname(__DIR__) . '/' . $f) ? $f : 'og.png');
+}
+
+/* ───────────── Pages de match (temps forts de l'agenda : coupe, derby, affiche mise en avant) ───────────── */
+
+/** AGENDA : [date AAAA-MM-JJ, sport, « A – B », compétition, heure, mise en avant 0/1, diffuseur, département]. */
+function tb_seo_agenda(array $d, ?int $now = null): array {
+  $today = (new DateTime('@' . ($now ?? time())))->setTimezone(new DateTimeZone('Europe/Paris'))->format('Y-m-d');
+  $out = [];
+  foreach (($d['agenda'] ?? []) as $e) {
+    if (!is_array($e) || count($e) < 4 || !preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)$e[0]) || (string)$e[0] < $today) continue;
+    $teams = explode(' – ', (string)$e[2]);
+    if (count($teams) !== 2) continue;
+    $out[] = ['date' => (string)$e[0], 'sport' => (string)$e[1], 'home' => trim($teams[0]), 'away' => trim($teams[1]), 'comp' => (string)$e[3],
+      'time' => (string)($e[4] ?? ''), 'big' => !empty($e[5]), 'tv' => (string)($e[6] ?? ''), 'name' => (string)$e[2]];
+  }
+  usort($out, fn($a, $b) => [$a['date'], $a['time']] <=> [$b['date'], $b['time']]);
+  return $out;
+}
+
+function tb_seo_matches(array $d, ?int $now = null): array {
+  $out = [];
+  foreach (tb_seo_agenda($d, $now) as $m) {
+    if (!$m['big'] && !preg_match('/coupe de france|derby/iu', $m['comp'])) continue;
+    $slug = tb_slug($m['home']) . '-' . tb_slug($m['away']);
+    if (!isset($out[$slug])) $out[$slug] = $m + ['slug' => $slug, 'url' => '/match/' . $slug];
+  }
+  return array_values($out);
+}
+
+/** « samedi 5 décembre 2026 à 16h35 » ; date encore incertaine (« 19 ou 20 décembre ») : la mention de l'agenda. */
+function tb_match_when(array $m): string {
+  if (preg_match('/\d{1,2}\s+ou\s+\d{1,2}\s+\p{L}+/u', $m['comp'], $x)) return 'le ' . $x[0] . ' (jour à confirmer)';
+  $days = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  $months = [1 => 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  [$y, $mo, $day] = array_map('intval', explode('-', $m['date']));
+  $w = (int)date('w', mktime(12, 0, 0, $mo, $day, $y));
+  return $days[$w] . ' ' . ($day === 1 ? '1er' : $day) . ' ' . $months[$mo] . ' ' . $y . ($m['time'] !== '' ? ' à ' . $m['time'] : '');
+}
+
+function tb_seo_match_page(array $d, string $slug, ?int $now = null): ?string {
+  $m = null;
+  foreach (tb_seo_matches($d, $now) as $x) if ($x['slug'] === $slug) { $m = $x; break; }
+  if (!$m) return null;
+  $sports = tb_seo_sports($d);
+  $sp = $sports[$m['sport']] ?? null;
+  $sportName = $sp['name'] ?? ($d['names'][$m['sport']] ?? 'Sport');
+  $when = tb_match_when($m);
+  $comp = trim((string)preg_replace('/\s*·\s*\d{1,2}\s+ou\s+\d{1,2}\s+\p{L}+/u', '', $m['comp']));
+  $title = tb_cut($m['name'] . ' : date et diffusion', 58);
+  if (preg_match_all('/./su', $title) + 17 <= 74) $title .= ' | Tribune Breizh';
+  $desc = tb_cut($m['name'] . ' (' . $comp . '), ' . $when . '. Diffusion, derniers résultats et fiche des clubs bretons.', 155);
+  $crumbs = array_merge([['Accueil', '/']], $sp ? [[$sportName, $sp['url']]] : [], [[$m['name'], $m['url']]]);
+  $b = tb_crumbs($crumbs) . '<h1>' . tb_h($m['name']) . '</h1><p class="sub">' . tb_h($comp) . '</p>';
+  $b .= '<section><h2>Date et diffusion</h2><dl class="facts"><dt>Date</dt><dd>' . tb_h(mb_strtoupper(mb_substr($when, 0, 1)) . mb_substr($when, 1)) . '</dd>'
+    . '<dt>Compétition</dt><dd>' . tb_h($comp) . '</dd>'
+    . '<dt>Diffusion</dt><dd>' . tb_h($m['tv'] !== '' ? $m['tv'] : 'Aucun diffuseur indiqué à ce jour') . '</dd></dl></section>';
+  foreach (tb_seo_clubs($d) as $c) {
+    if (($c['sport'] ?? '') !== $m['sport']) continue;
+    $me = tb_club_names($c);
+    if (!isset($me[tb_slug($m['home'])]) && !isset($me[tb_slug($m['away'])])) continue;
+    $b .= '<section><h2>' . tb_h($c['n']) . ' : derniers résultats</h2>' . (!empty($c['res']) ? tb_games_list($c['res'], $me) : '')
+      . '<p class="tn"><a href="' . tb_h($c['url']) . '">Tout sur ' . tb_h($c['n']) . ' : classement, calendrier et fiche</a></p></section>';
+  }
+  $others = array_filter(tb_seo_matches($d, $now), fn($x) => $x['slug'] !== $slug);
+  if ($others) {
+    $b .= '<section><h2>Autres affiches à venir</h2><ul class="cl">';
+    foreach (array_slice($others, 0, 8) as $x) $b .= '<li><a href="' . tb_h($x['url']) . '">' . tb_h($x['name']) . '</a><span class="det">' . tb_h(tb_match_when($x)) . '</span></li>';
+    $b .= '</ul></section>';
+  }
+  $ld = [tb_ld_crumbs($crumbs)];
+  if (strpos($when, 'à confirmer') === false) {
+    $start = $m['date'];
+    if (preg_match('/^(\d{1,2})h(\d{2})?$/', $m['time'], $h)) $start = (new DateTime($m['date'], new DateTimeZone('Europe/Paris')))->setTime((int)$h[1], (int)($h[2] ?? 0))->format('Y-m-d\TH:i:00P');
+    $ld[] = ['@context' => 'https://schema.org', '@type' => 'SportsEvent', 'name' => $m['name'], 'startDate' => $start, 'sport' => $sportName, 'url' => TB_SEO_BASE . $m['url'],
+      'homeTeam' => ['@type' => 'SportsTeam', 'name' => $m['home']], 'awayTeam' => ['@type' => 'SportsTeam', 'name' => $m['away']]];
+  }
+  return tb_seo_layout($d, $sports, ['og' => $sp['url'] ?? null, 'path' => $m['url'], 'title' => $title, 'description' => $desc, 'sport' => $m['sport'], 'body' => $b, 'jsonld' => $ld]);
+}
+
+/** Derniers résultats et prochains matchs écrits en texte dans la page d'accueil (lisibles sans JavaScript). */
+function tb_seo_home_matches(array $d, ?int $now = null): string {
+  $now = $now ?? time();
+  $res = [];
+  foreach (tb_seo_clubs($d) as $c) {
+    $g = $c['res'][0] ?? null;
+    if (tb_is_hist($c) || !is_array($g) || count($g) < 5 || !is_numeric($g[1]) || !is_numeric($g[2])) continue;
+    $ts = tb_day_date((string)$g[4]);
+    if ($ts === null || $ts < $now - 10 * 86400 || $ts > $now + 86400) continue;
+    $res[$g[0] . '|' . $g[3] . '|' . $ts] = ['ts' => $ts, 'g' => $g, 'c' => $c];
+  }
+  usort($res, fn($a, $b) => $b['ts'] <=> $a['ts']);
+  $h = '';
+  if ($res) {
+    $h .= '<h2>Derniers résultats des clubs bretons</h2><ul>';
+    foreach (array_slice($res, 0, 12) as $r) { $g = $r['g'];
+      $h .= '<li>' . tb_h($g[0]) . ' ' . (int)$g[1] . '-' . (int)$g[2] . ' ' . tb_h($g[3]) . ' (' . tb_h($g[4]) . ') · <a href="' . tb_h($r['c']['url']) . '">' . tb_h($r['c']['n']) . '</a></li>';
+    }
+    $h .= '</ul>';
+  }
+  $links = [];
+  foreach (tb_seo_matches($d, $now) as $m) $links[$m['slug']] = $m['url'];
+  $hist = !empty($d['histnames']) ? ['histnames' => $d['histnames'], 'bzh' => $d['bzh'] ?? []] : null;
+  $next = array_filter(tb_seo_agenda($d, $now), fn($m) => !tb_game_is_hist($m['home'], $m['away'], $hist)
+    && (!preg_match('/Nantes|Saint-Nazaire/u', $m['name']) || in_array($m['home'], $d['bzh'] ?? [], true) || in_array($m['away'], $d['bzh'] ?? [], true)));
+  if ($next) {
+    $h .= '<h2>Prochains matchs</h2><ul>';
+    foreach (array_slice($next, 0, 15) as $m) {
+      $slug = tb_slug($m['home']) . '-' . tb_slug($m['away']);
+      $name = isset($links[$slug]) ? '<a href="' . tb_h($links[$slug]) . '">' . tb_h($m['name']) . '</a>' : tb_h($m['name']);
+      $h .= '<li>' . $name . ' : ' . tb_h(tb_match_when($m)) . ' · ' . tb_h(trim((string)preg_replace('/\s*·\s*\d{1,2}\s+ou\s+\d{1,2}\s+\p{L}+/u', '', $m['comp']))) . ($m['tv'] !== '' ? ' · ' . tb_h($m['tv']) : '') . '</li>';
+    }
+    $h .= '</ul>';
+  }
+  return $h;
+}
+
 function tb_seo_urls(array $d): array {
   // Les mentions légales portent un « noindex » : volontairement absentes du sitemap (une page noindex dans un sitemap est signalée comme erreur par la Search Console)
   $urls = [['/', 'daily', null]];
   foreach (tb_seo_sports($d) as $s) $urls[] = [$s['url'], 'daily', null];
   foreach (tb_seo_events($d) as $e) $urls[] = [$e['url'], !empty($e['archived']) ? 'yearly' : 'daily', !empty($e['archived']) ? ($e['snapshot_at'] ?? null) : null];
   foreach (tb_seo_clubs($d) as $c) $urls[] = [$c['url'], 'daily', null];
+  foreach (tb_seo_matches($d) as $m) $urls[] = [$m['url'], 'daily', null];
   return $urls;
+}
+
+/**
+ * Date de dernière modification réelle de chaque page : l'empreinte de son contenu (entre <main> et </main>) est gardée dans
+ * cache/lastmod.json ; la date ne change que si ce contenu change.
+ */
+function tb_seo_lastmods(array $d, array $urls): array {
+  $file = dirname(__DIR__) . '/cache/lastmod.json';
+  $old = is_file($file) ? (json_decode((string)file_get_contents($file), true) ?: []) : [];
+  $new = []; $out = [];
+  foreach ($urls as [$path]) {
+    if (!preg_match('#^/(club|sport|match)/([a-z0-9-]+)$#', $path, $m)) continue;
+    $html = match ($m[1]) { 'club' => tb_seo_club_page($d, $m[2]), 'sport' => tb_seo_sport_page($d, $m[2]), default => tb_seo_match_page($d, $m[2]) };
+    if ($html === null || !preg_match('#<main[^>]*>(.*)</main>#s', $html, $x)) continue;
+    $sum = md5($x[1]);
+    $new[$path] = (($old[$path][0] ?? '') === $sum) ? $old[$path] : [$sum, $d['updated']];
+    $out[$path] = $new[$path][1];
+  }
+  if ($new !== $old) {
+    @mkdir(dirname($file), 0755, true);
+    $tmp = $file . '.' . getmypid() . '.tmp';
+    if (@file_put_contents($tmp, json_encode($new)) === false || !@rename($tmp, $file)) @unlink($tmp);
+  }
+  return $out;
 }
 
 function tb_seo_sitemap(array $d): string {
   $x = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-  foreach (tb_seo_urls($d) as [$path, $freq, $lm]) {
-    $last = '<lastmod>' . tb_h($lm ?: $d['updated']) . '</lastmod>';
+  $urls = tb_seo_urls($d);
+  $mods = tb_seo_lastmods($d, $urls);
+  foreach ($urls as [$path, $freq, $lm]) {
+    $last = '<lastmod>' . tb_h($lm ?: ($mods[$path] ?? $d['updated'])) . '</lastmod>';
     $x .= '  <url><loc>' . tb_h(TB_SEO_BASE . $path) . '</loc>' . $last . '<changefreq>' . $freq . '</changefreq></url>' . "\n";
   }
   return $x . '</urlset>' . "\n";
@@ -1165,10 +1319,11 @@ function tb_seo_footer(): string {
     $clubs .= $hidden;
     if (!$sports && $clubs === '') return '';
     $sep = fn(array $items) => implode(' · ', $items);
-    $css = '.tb-seo{max-width:1080px;margin:8px auto 0;padding:24px max(16px,env(safe-area-inset-left,0px)) 48px;font:14px/1.9 var(--body,system-ui,sans-serif);color:var(--muted,#5d636b)}.tb-seo h2{font:800 1.1rem/1.2 var(--display,Impact,sans-serif);text-transform:uppercase;margin:0 0 6px;color:var(--ink,#121417)}.tb-seo p{margin:0 0 6px}.tb-seo a{color:var(--ink,#121417)}.tb-seo .tb-h{display:none}.tb-seo.tb-hist .tb-h{display:inline}';
+    $css = '.tb-seo{max-width:1080px;margin:8px auto 0;padding:24px max(16px,env(safe-area-inset-left,0px)) 48px;font:14px/1.9 var(--body,system-ui,sans-serif);color:var(--muted,#5d636b)}.tb-seo h2{font:800 1.1rem/1.2 var(--display,Impact,sans-serif);text-transform:uppercase;margin:0 0 6px;color:var(--ink,#121417)}.tb-seo p{margin:0 0 6px}.tb-seo a{color:var(--ink,#121417)}.tb-seo .tb-h{display:none}.tb-seo.tb-hist .tb-h{display:inline}.tb-seo ul{margin:0 0 18px;padding-left:18px}';
     // Même réglage que la page : « tb-hist » = « 1 » dans le stockage local ; mis à jour quand on touche le bouton du mode
     $js = "(function(){var n=document.querySelector('.tb-seo');if(!n)return;function s(){var h=false;try{h=localStorage.getItem('tb-hist')==='1'}catch(e){}n.classList.toggle('tb-hist',h)}s();var b=document.getElementById('histbtn');if(b)b.addEventListener('click',function(){setTimeout(s,0)})})();";
     return '<nav class="tb-seo" aria-label="Pages par sport et par club"><style>' . $css . '</style>'
+      . tb_seo_home_matches($d)
       . '<h2>Le sport breton, club par club</h2>'
       . '<p><strong>Par sport</strong> : ' . $sep($sports) . '</p>'
       . ($events ? '<p><strong>Événements</strong> : ' . $sep($events) . '</p>' : '')
@@ -1188,6 +1343,7 @@ if (PHP_SAPI === 'cli' && realpath($argv[0] ?? '') === __FILE__) {
   if ($cmd === 'club') echo tb_seo_club_page($d, $argv[2] ?? '') ?? "club inconnu\n";
   elseif ($cmd === 'sport') echo tb_seo_sport_page($d, $argv[2] ?? '') ?? "sport inconnu\n";
   elseif ($cmd === 'evenement') echo tb_seo_event_page($d, $argv[2] ?? '') ?? "événement inconnu\n";
+  elseif ($cmd === 'match') echo tb_seo_match_page($d, $argv[2] ?? '') ?? "match inconnu\n";
   elseif ($cmd === 'sitemap') echo tb_seo_sitemap($d);
   else {
     $u = tb_seo_urls($d);

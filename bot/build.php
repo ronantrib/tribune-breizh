@@ -15,7 +15,7 @@ const TB_HEAD = <<<'HTML'
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="google-site-verification" content="zlcjk-kSuIzvyjDgvaxEaBcJ_vQKCQsjVimZx1mhN3E">
-<meta name="description" content="Tribune Breizh : tout le sport breton, club par club. Résultats, classements, agenda TV, foot amateur, Route du Rhum et fiches de tous les clubs de Bretagne, mis à jour chaque jour.">
+<meta name="description" content="Le sport breton club par club : résultats, classements, agenda TV, foot amateur et fiches des clubs de Bretagne, mis à jour chaque jour.">
 <meta property="og:title" content="Tribune Breizh · le sport breton, club par club">
 <meta property="og:description" content="Résultats, classements, agenda TV et fiches clubs : tout le sport breton, mis à jour chaque jour.">
 <meta property="og:type" content="website">
@@ -31,7 +31,8 @@ const TB_HEAD = <<<'HTML'
 <link rel="canonical" href="https://breizh.tribuneouest.fr/">
 <link rel="preload" href="/fonts/big-shoulders-display.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/archivo.woff" as="font" type="font/woff" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"Tribune Breizh","url":"https://breizh.tribuneouest.fr/","logo":"https://breizh.tribuneouest.fr/og.png","sameAs":["https://www.instagram.com/tribunebreizh/","https://www.facebook.com/share/1C9Eaki1Mg/?mibextid=wwXIfr"],"areaServed":{"@type":"AdministrativeArea","name":"Bretagne"},"description":"Tribune Breizh : tout le sport breton, club par club. Résultats, classements, agenda TV, foot amateur, Route du Rhum et fiches de tous les clubs de Bretagne, mis à jour chaque jour."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"Tribune Breizh","url":"https://breizh.tribuneouest.fr/","logo":"https://breizh.tribuneouest.fr/og.png","sameAs":["https://www.instagram.com/tribunebreizh/","https://www.facebook.com/share/1C9Eaki1Mg/?mibextid=wwXIfr"],"areaServed":{"@type":"AdministrativeArea","name":"Bretagne"},"description":"Le sport breton club par club : résultats, classements, agenda TV, foot amateur et fiches des clubs de Bretagne, mis à jour chaque jour."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tribune Breizh","url":"https://breizh.tribuneouest.fr/","inLanguage":"fr","publisher":{"@type":"NewsMediaOrganization","name":"Tribune Breizh","url":"https://breizh.tribuneouest.fr/"}}</script>
 <style>
 /* Polices hébergées sur le site (aucun appel à Google) · licence SIL OFL, voir /fonts */
 @font-face{font-family:"Big Shoulders Display";src:url("/fonts/big-shoulders-display.woff") format("woff");font-weight:600 900;font-display:swap}

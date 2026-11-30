@@ -1407,47 +1407,38 @@
       "id": "2026-12-01-feed-newsletter",
       "at": "2026-12-01T11:00+01:00",
       "type": "feed",
-      "caption": "📬 Nouveau sur Tribune Breizh : la lettre du lundi !\n\nChaque lundi, recevez par e-mail le résumé du week-end sportif breton : résultats, classements et le programme de la semaine, club par club — foot, hand, rugby, basket, volley, voile, vélo.\n\nC'est gratuit : lien en bio, ou directement sur breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBretagne #Newsletter",
+      "caption": "🏆 Coupe de France : six clubs bretons en 32es de finale, les 19 ou 20 décembre.\n\nSaint-Pierre Milizac reçoit le Paris SG, Lannion accueille Le Mans. Rennes @staderennaisfc va à Sablé-sur-Sarthe, Brest @stadebrestois29 joue à l'extérieur, Lorient @fclorient se déplace au Stade Bordelais et Concarneau @usconcarneau à Fleury.\n\nQuel club breton ira le plus loin ?\n\nRecevez le résumé du week-end avec la lettre du lundi : lien en bio, ou sur breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBreton #CoupeDeFrance #FootBreton",
       "cards": [
         {
-          "kicker": "La lettre du lundi",
-          "title": "Recevez-la par e-mail",
+          "kicker": "Coupe de France",
+          "title": "Six Bretons en 32es",
           "lines": [
-            "Chaque lundi, le résumé du week-end breton dans votre boîte mail.",
-            "Résultats, classements, programme de la semaine.",
-            "Foot, hand, rugby, basket, volley, voile, vélo."
+            "Milizac reçoit le Paris SG, Lannion accueille Le Mans.",
+            "Rennes à Sablé, Lorient au Stade Bordelais, Concarneau à Fleury, Brest en déplacement.",
+            "Les 19 ou 20 décembre. Le résumé dans la lettre du lundi."
           ],
-          "color": "accent",
+          "color": "foot",
           "foot": "Inscription sur breizh.tribuneouest.fr"
         }
       ],
       "facebook": {
-        "message": "📬 Nouveau sur Tribune Breizh : la lettre du lundi !\n\nChaque lundi, recevez par e-mail le résumé du week-end sportif breton : résultats, classements et le programme de la semaine, club par club — foot, hand, rugby, basket, volley, voile, vélo.\n\nInscription gratuite : https://breizh.tribuneouest.fr\n\n#TribuneBreizh",
+        "message": "🏆 Coupe de France : six clubs bretons en 32es de finale, les 19 ou 20 décembre.\n\nSaint-Pierre Milizac reçoit le Paris SG, Lannion accueille Le Mans. Rennes va à Sablé-sur-Sarthe, Brest joue à l'extérieur, Lorient se déplace au Stade Bordelais et Concarneau à Fleury.\n\nQuel club breton ira le plus loin ?\n\nRecevez le résumé du week-end avec la lettre du lundi : https://breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBreton #CoupeDeFrance",
         "link": "https://breizh.tribuneouest.fr",
         "image": "first",
         "at": "2026-12-01T11:00+01:00"
       }
     },
     {
-      "id": "2026-12-07-reel-newsletter",
-      "at": "2026-12-07T12:00+01:00",
-      "type": "reel",
-      "video": "insta/reels/2026-12-07-reel-newsletter.mp4",
-      "cover": "insta/reels/2026-12-07-reel-newsletter.jpg",
-      "caption": "📬 La lettre du lundi est arrivée !\n\nChaque lundi, recevez par e-mail le résumé du week-end sportif breton : résultats, classements et le programme de la semaine, club par club — foot, hand, rugby, basket, volley, voile, vélo.\n\nC'est gratuit : lien en bio, ou directement sur breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBretagne #Newsletter"
-    },
-    {
-      "id": "2026-12-14-story-newsletter",
-      "at": "2026-12-14T18:30+01:00",
+      "id": "2026-12-07-story-joueur",
+      "at": "2026-12-07T20:30+01:00",
       "type": "story",
       "cards": [
         {
-          "kicker": "Rappel",
-          "title": "La lettre du lundi",
+          "kicker": "À vous de jouer",
+          "title": "Votre joueur du week-end ?",
           "lines": [
-            "Déjà abonné·e ? Merci !",
-            "Pas encore ? Résultats et classements par e-mail chaque lundi.",
-            "Inscription en bio."
+            "Qui vous a le plus impressionné dans le sport breton ce week-end ?",
+            "Joueuse ou joueur, répondez-nous en message avec son nom et son club."
           ],
           "color": "accent",
           "foot": "breizh.tribuneouest.fr"
@@ -1455,37 +1446,71 @@
       ]
     },
     {
+      "id": "2026-12-14-story-joueur",
+      "at": "2026-12-14T20:30+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "À vous de jouer",
+          "title": "Votre joueur du week-end ?",
+          "lines": [
+            "Qui vous a le plus impressionné dans le sport breton ce week-end ?",
+            "Joueuse ou joueur, répondez-nous en message avec son nom et son club."
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17-reel-coupe",
+      "at": "2026-12-17T18:30+01:00",
+      "type": "reel",
+      "video": "insta/reels/2026-12-17-reel-coupe.mp4",
+      "cover": "insta/reels/2026-12-17-reel-coupe.jpg",
+      "caption": "🏆 Coupe de France : les six affiches des clubs bretons en 32es de finale, les 19 ou 20 décembre.\n\nVotre pronostic : combien de Bretons en 16es ?\n\nÀ suivre sur breizh.tribuneouest.fr (lien en bio)\n\n#TribuneBreizh #SportBreton #CoupeDeFrance #FootBreton"
+    },
+    {
       "id": "2026-12-21-feed-newsletter",
       "at": "2026-12-21T11:00+01:00",
       "type": "feed",
-      "caption": "📬 Toujours pas abonné·e à la lettre du lundi ?\n\nChaque semaine, le résumé du sport breton directement dans votre boîte mail : résultats, classements et le programme à venir, sport par sport — foot, hand, rugby, basket, volley, voile, vélo.\n\nL'inscription prend 10 secondes : lien en bio, ou sur breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBretagne",
+      "caption": "📬 Après les 32es de finale de la Coupe de France, quel club breton vous a le plus marqué ?\n\nChaque lundi, la lettre de Tribune Breizh résume le week-end sportif breton : résultats, classements et programme.\n\nC'est gratuit : lien en bio, ou sur breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBreton #CoupeDeFrance",
       "cards": [
         {
           "kicker": "La lettre du lundi",
-          "title": "Toujours pas abonné·e ?",
+          "title": "Le week-end breton résumé",
           "lines": [
-            "Chaque lundi, le sport breton dans votre boîte mail.",
-            "Résultats, classements, programme de la semaine.",
-            "Gratuit, en un clic."
+            "Résultats, classements et programme de la semaine.",
+            "Foot, hand, rugby, basket, volley.",
+            "Gratuit, chaque lundi, par e-mail."
           ],
           "color": "accent",
           "foot": "breizh.tribuneouest.fr"
         }
       ],
       "facebook": {
-        "message": "📬 Toujours pas abonné·e à la lettre du lundi ?\n\nChaque semaine, le résumé du sport breton directement dans votre boîte mail : résultats, classements et le programme à venir, sport par sport — foot, hand, rugby, basket, volley, voile, vélo.\n\nInscription gratuite : https://breizh.tribuneouest.fr\n\n#TribuneBreizh",
+        "message": "📬 Après les 32es de finale de la Coupe de France, quel club breton vous a le plus marqué ?\n\nChaque lundi, la lettre de Tribune Breizh résume le week-end sportif breton : résultats, classements et programme.\n\nC'est gratuit : https://breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBreton #CoupeDeFrance",
         "link": "https://breizh.tribuneouest.fr",
         "image": "first",
         "at": "2026-12-21T11:00+01:00"
       }
     },
     {
-      "id": "2026-12-28-reel-newsletter",
-      "at": "2026-12-28T12:00+01:00",
-      "type": "reel",
-      "video": "insta/reels/2026-12-28-reel-newsletter.mp4",
-      "cover": "insta/reels/2026-12-28-reel-newsletter.jpg",
-      "caption": "📬 Toujours pas abonné·e à la lettre du lundi ?\n\nChaque semaine, le résumé du sport breton directement dans votre boîte mail : résultats, classements et le programme à venir, sport par sport — foot, hand, rugby, basket, volley, voile, vélo.\n\nL'inscription prend 10 secondes : lien en bio, ou sur breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBretagne"
+      "id": "2026-12-21-story-joueur",
+      "at": "2026-12-21T20:30+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "À vous de jouer",
+          "title": "Votre joueur du week-end ?",
+          "lines": [
+            "Qui vous a le plus impressionné dans le sport breton ce week-end ?",
+            "Joueuse ou joueur, répondez-nous en message avec son nom et son club."
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
     }
   ]
 }

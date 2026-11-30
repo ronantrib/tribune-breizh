@@ -82,9 +82,18 @@ function http($method, $url, $params = []) {
   }
   return $j;
 }
+/* Dernière ligne de hashtags : #TribuneBreizh #SportBreton d'abord (#SportBretagne est remplacé), puis les autres, $max au plus. */
+function tb_tags_ordre(string $c, int $max): string {
+  if (!preg_match('/(?:^|\n)[ \t]*((?:#[\p{L}\p{N}_]+[ \t]*)+)\s*$/u', $c, $m, PREG_OFFSET_CAPTURE)) return $c;
+  $tags = ['#TribuneBreizh', '#SportBreton'];
+  $seen = ['#tribunebreizh' => 1, '#sportbreton' => 1, '#sportbretagne' => 1];
+  foreach (preg_split('/\s+/', trim($m[1][0])) as $t) { $k = mb_strtolower($t); if (!isset($seen[$k])) { $seen[$k] = 1; $tags[] = $t; } }
+  return substr($c, 0, $m[1][1]) . implode(' ', array_slice($tags, 0, $max));
+}
+
 /* Instagram limite les légendes à 5 hashtags : au-delà, les derniers sont retirés (les premiers, #TribuneBreizh #SportBreton, restent). */
 function tb_tags($c) {
-  $c = (string)$c; $n = 0; $cut = false;
+  $c = tb_tags_ordre((string)$c, 5); $n = 0; $cut = false;
   $o = preg_replace_callback('/(?<![\w#])#[\p{L}\p{N}_]+/u', function ($m) use (&$n, &$cut) { if (++$n <= 5) return $m[0]; $cut = true; return ''; }, $c);
   return $cut ? rtrim(preg_replace('/[ \t]+(\r?\n|$)/u', '$1', $o)) : $c;
 }

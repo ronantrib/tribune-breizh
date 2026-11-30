@@ -15,7 +15,7 @@ function tb_pages_fallback(): never {
 
 $t = (string)($_GET['t'] ?? '');
 $id = strtolower((string)($_GET['id'] ?? ''));
-if (!in_array($t, ['club', 'sport', 'evenement', 'sitemap'], true)) tb_pages_fallback();
+if (!in_array($t, ['club', 'sport', 'evenement', 'match', 'sitemap'], true)) tb_pages_fallback();
 
 // Une adresse avec « / » final est ramenée à l'adresse canonique (sans « / »)
 $path = parse_url((string)($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH) ?: '';
@@ -35,13 +35,19 @@ if ($t === 'sitemap') {
     }
   }
   $type = 'text/html; charset=utf-8';
-  $body = match ($t) { 'club' => tb_seo_club_page($d, $id), 'evenement' => tb_seo_event_page($d, $id), default => tb_seo_sport_page($d, $id) };
+  $body = match ($t) { 'club' => tb_seo_club_page($d, $id), 'evenement' => tb_seo_event_page($d, $id), 'match' => tb_seo_match_page($d, $id), default => tb_seo_sport_page($d, $id) };
+  // Match passé : l'adresse renvoie vers la fiche d'un des deux clubs, s'il est suivi
+  if ($body === null && $t === 'match') {
+    foreach (tb_seo_clubs($d) as $c) foreach (array_keys(tb_club_names($c)) as $k) {
+      if (str_starts_with($id, "$k-") || str_ends_with($id, "-$k")) { header('Location: ' . $c['url'], true, 302); exit; }
+    }
+  }
   if ($body === null) tb_pages_fallback();
 }
 
 header('Content-Type: ' . $type);
 header('Cache-Control: no-cache');
-$etag = '"' . md5($d['sha'] . $t . $id) . '"';
+$etag = '"' . md5($d['sha'] . $t . $id . date('Y-m-d')) . '"';
 header("ETag: $etag");
 if (($_SERVER['HTTP_IF_NONE_MATCH'] ?? '') === $etag) { http_response_code(304); exit; }
 echo $body;

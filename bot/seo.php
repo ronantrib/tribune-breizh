@@ -608,7 +608,7 @@ function tb_seo_layout(array $d, array $sports, array $o): string {
 <main class="wrap">
 ' . $o['body'] . '
 </main>
-<footer class="foot"><div class="wrap"><a href="/">Tribune Breizh · le sport breton, club par club</a> · Mis à jour le ' . tb_h(date('d/m/Y', strtotime($d['updated']))) . ' · <a href="/mentions-legales.html">Mentions légales</a></div></footer>
+<footer class="foot"><div class="wrap"><a href="/">Tribune Breizh · le sport breton, club par club</a> · Mis à jour le ' . tb_h(date('d/m/Y', strtotime($d['updated']))) . ' · <a href="/mentions-legales.html">Mentions légales</a> · <a href="/dashboard.php" style="opacity:.7">Dashboard</a></div></footer>
 </body>
 </html>
 ';

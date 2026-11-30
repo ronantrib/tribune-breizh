@@ -89,6 +89,17 @@ const TB_NEWSLETTER_SPORTS = [
 
 function tb_newsletter_esc(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 
+/** Coupe un texte à $max caractères, à la fin d'une phrase si possible (sinon d'un mot), et ajoute « … ». */
+function tb_newsletter_trim(string $s, int $max): string {
+  $s = trim($s);
+  if (mb_strlen($s) <= $max) return $s;
+  $cut = mb_substr($s, 0, $max);
+  $end = max(mb_strrpos($cut, '. '), mb_strrpos($cut, ' : '));   // fin de phrase si on en trouve une dans la fenêtre
+  if ($end !== false && $end > $max * 0.4) return mb_substr($cut, 0, $end + 1);
+  $sp = mb_strrpos($cut, ' ');   // sinon, coupe au dernier mot entier
+  return rtrim($sp !== false ? mb_substr($cut, 0, $sp) : $cut, '.,;: ') . '…';
+}
+
 /** Les N premiers matchs joués (groupes DATA.<sport>.results), toutes compétitions confondues. */
 function tb_newsletter_scorelines(array $sport, int $limit): array {
   $out = [];
@@ -173,14 +184,18 @@ function tb_newsletter_build(string $raw, array $seo): array {
     $sport = $data[$k] ?? null;
     if (!is_array($sport) || empty($sport['recit']['t'])) continue;
     $title = (string)$sport['recit']['t'];
-    $paras = array_slice((array)($sport['recit']['p'] ?? []), 0, 1);   // 1 seul paragraphe : trop long à lire sur mobile sinon
+    $firstPara = (string)((($sport['recit']['p'] ?? [])[0]) ?? '');   // 1er paragraphe, tronqué : un teaser, pas l'article entier
+    $excerpt = tb_newsletter_trim($firstPara, 260);
+    $sportName = (string)($seo['names'][$k] ?? $label);
+    $sportUrl = 'https://breizh.tribuneouest.fr/sport/' . tb_slug($sportName);
     $scoreRows = implode('', array_map('tb_newsletter_scoreline_html', tb_newsletter_scorelines($sport, 4)));
     $nextRows = implode('', array_map('tb_newsletter_next_html', tb_newsletter_nextlines($sport, 3)));
     $sections .= '<tr><td style="' . $cellPad . ';padding-top:22px">'
       . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="border-left:5px solid ' . $e($color) . ';padding:2px 0 2px 10px">'
       . '<h2 style="margin:0;font-size:18px;text-transform:uppercase">' . $e($label) . '</h2></td></tr></table>'
       . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border:1px solid #dfe2e0;border-radius:8px;margin-top:8px"><tr><td style="padding:14px 16px;font-size:14px;line-height:1.5">'
-      . '<b>' . $e($title) . '</b> ' . implode(' ', array_map(fn($p) => $e((string)$p), $paras))
+      . '<b>' . $e($title) . '</b> ' . $e($excerpt)
+      . ' <a href="' . $e($sportUrl) . '" style="color:#0b6e8a;white-space:nowrap">Lire la suite &rarr;</a>'
       . '</td></tr></table>'
       . ($scoreRows ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border:1px solid #dfe2e0;border-radius:8px;margin-top:8px"><tr><td style="padding:4px 16px">'
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $scoreRows . '</table></td></tr></table>' : '')

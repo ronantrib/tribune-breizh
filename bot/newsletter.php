@@ -260,13 +260,13 @@ function tb_newsletter_send_now(int $campaignId, array $cfg): array {
 
 function tb_newsletter_banner(): string {
   return <<<'HTML'
-<div style="background:var(--ink,#121417);color:#fff">
+<div style="background:#2b2f36;color:#fff">
   <div style="max-width:1080px;margin:0 auto;padding:13px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:.82rem">
     <span style="flex:1 1 220px">📬 <strong>La lettre du lundi</strong> : résultats, classements et le programme de la semaine, par e-mail.</span>
     <form id="tb-nl-top-form" style="display:flex;flex-wrap:wrap;gap:6px;flex:1 1 260px;max-width:360px" novalidate>
       <label for="tb-nl-top-email" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Adresse e-mail</label>
       <input id="tb-nl-top-email" name="email" type="email" required placeholder="vous@exemple.fr" autocomplete="email"
-        style="flex:1 1 150px;font:inherit;font-size:.82rem;padding:7px 10px;border:1px solid #444;border-radius:7px;background:#1c1f22;color:#fff">
+        style="flex:1 1 150px;font:inherit;font-size:.82rem;padding:7px 10px;border:1px solid #4a4f57;border-radius:7px;background:#363b42;color:#fff">
       <input type="text" name="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <button type="submit" style="font:inherit;font-weight:700;font-size:.82rem;border:0;background:var(--accent,#c8102e);color:#fff;border-radius:7px;padding:7px 14px;cursor:pointer;white-space:nowrap">S'abonner</button>
     </form>

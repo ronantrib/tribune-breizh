@@ -413,7 +413,7 @@ function tb_seo_data(string $srcFile, string $cacheFile): ?array {
     $c = json_decode((string)file_get_contents($cacheFile), true);
     // Le cache n'est valable que s'il a été fabriqué par une version du code qui connaît le foot régional (clé « regional ») :
     // évite de garder un cache périmé si l'ancien code, encore en mémoire du serveur, l'a écrit juste après un changement de ce fichier.
-    $fresh = is_array($c) && (!isset($c['amateur']) || !is_array($c['amateur']) || array_key_exists('regional', $c['amateur'])) && array_key_exists('amateurf', $c) && array_key_exists('agenda', $c);
+    $fresh = is_array($c) && (!isset($c['amateur']) || !is_array($c['amateur']) || array_key_exists('regional', $c['amateur'])) && array_key_exists('amateurf', $c) && array_key_exists('agenda', $c) && array_key_exists('matchs', $c);
     if (is_array($c) && ($c['sha'] ?? '') === $sha && $fresh) return $c;
     if (is_array($c) && isset($c['clubs']) && is_array($c['clubs'])) $oldClubs = $c['clubs'];   // pour détecter les nouveaux résultats (notifications push)
   }
@@ -437,6 +437,7 @@ function tb_seo_data(string $srcFile, string $cacheFile): ?array {
   };
   $out = ['sha' => $sha, 'updated' => $updated, 'clubs' => $clubs, 'data' => $data, 'names' => $names, 'amateur' => tb_seo_amateur($raw), 'amateurf' => tb_seo_amateur_f($raw), 'rhum' => $rhum,
     'agenda' => TbJs::constant($raw, 'AGENDA') ?: [],
+    'matchs' => TbJs::constant($raw, 'MATCHS') ?: [],
     'bzh' => $setOf('BZH'), 'histnames' => $setOf('HISTNAMES') ?: ['Nantes', 'Saint-Nazaire']];
   if ($rhum) {   // archive : copie de l'événement, hors Git (archive/ est ignoré), relue si l'événement quitte la page
     $dir = $root . '/archive';
@@ -1213,6 +1214,9 @@ function tb_seo_match_page(array $d, string $slug, ?int $now = null): ?string {
   $sp = $sports[$m['sport']] ?? null;
   $sportName = $sp['name'] ?? ($d['names'][$m['sport']] ?? 'Sport');
   $when = tb_match_when($m);
+  $info = is_array($d['matchs'][$slug] ?? null) ? $d['matchs'][$slug] : [];   // compléments sourcés (constante MATCHS)
+  $txt = fn(string $k) => is_string($info[$k] ?? null) ? trim($info[$k]) : '';
+  if ($m['tv'] === '') $m['tv'] = $txt('diffusion');
   $comp = trim((string)preg_replace('/\s*·\s*\d{1,2}\s+ou\s+\d{1,2}\s+\p{L}+/u', '', $m['comp']));
   $title = tb_cut($m['name'] . ' : date et diffusion', 58);
   if (preg_match_all('/./su', $title) + 17 <= 74) $title .= ' | Tribune Breizh';
@@ -1221,7 +1225,23 @@ function tb_seo_match_page(array $d, string $slug, ?int $now = null): ?string {
   $b = tb_crumbs($crumbs) . '<h1>' . tb_h($m['name']) . '</h1><p class="sub">' . tb_h($comp) . '</p>';
   $b .= '<section><h2>Date et diffusion</h2><dl class="facts"><dt>Date</dt><dd>' . tb_h(mb_strtoupper(mb_substr($when, 0, 1)) . mb_substr($when, 1)) . '</dd>'
     . '<dt>Compétition</dt><dd>' . tb_h($comp) . '</dd>'
-    . '<dt>Diffusion</dt><dd>' . tb_h($m['tv'] !== '' ? $m['tv'] : 'Aucun diffuseur indiqué à ce jour') . '</dd></dl></section>';
+    . '<dt>Diffusion</dt><dd>' . tb_h($m['tv'] !== '' ? $m['tv'] : 'Aucun diffuseur indiqué à ce jour') . '</dd>'
+    . ($txt('lieu') !== '' ? '<dt>Lieu</dt><dd>' . tb_h($txt('lieu')) . '</dd>' : (stripos($comp, 'coupe') !== false ? '<dt>Lieu</dt><dd>Pas encore annoncé</dd>' : ''))
+    . ($txt('billetterie') !== '' ? '<dt>Billetterie</dt><dd>' . tb_h($txt('billetterie')) . '</dd>' : '') . '</dl></section>';
+  if ($txt('texte') !== '') $b .= '<section><h2>L\'affiche</h2><p>' . tb_h($txt('texte')) . '</p></section>';
+  $rows = array_filter(is_array($info['parcours'] ?? null) ? $info['parcours'] : [], fn($r) => is_array($r) && isset($r[0], $r[1]));
+  if ($rows) {
+    $b .= '<section><h2>Le parcours jusqu\'ici</h2><dl class="facts">';
+    foreach ($rows as $r) $b .= '<dt>' . tb_h($r[0]) . '</dt><dd>' . tb_h($r[1]) . '</dd>';
+    $b .= '</dl></section>';
+  } else {   // à défaut : le suivi des petits poucets de la page, tenu à jour chaque semaine
+    foreach (($d['amateur']['poucets']['rows'] ?? []) as $r) {
+      if (is_array($r) && isset($r[0], $r[2]) && in_array(tb_slug((string)$r[0]), [tb_slug($m['home']), tb_slug($m['away'])], true))
+        $b .= '<section><h2>' . tb_h($r[0]) . (!empty($r[1]) ? ' (' . tb_h($r[1]) . ')' : '') . '</h2><p>' . tb_h(mb_strtoupper(mb_substr((string)$r[2], 0, 1)) . mb_substr((string)$r[2], 1)) . '</p></section>';
+    }
+  }
+  $src = array_filter(is_array($info['src'] ?? null) ? $info['src'] : [], fn($x) => is_array($x) && isset($x[0], $x[1]) && str_starts_with((string)$x[1], 'https://'));
+  if ($src) $b .= '<p class="tn">Sources : ' . implode(' · ', array_map(fn($x) => '<a href="' . tb_h($x[1]) . '" rel="noopener">' . tb_h($x[0]) . '</a>', $src)) . '</p>';
   foreach (tb_seo_clubs($d) as $c) {
     if (($c['sport'] ?? '') !== $m['sport']) continue;
     $me = tb_club_names($c);

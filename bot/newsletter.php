@@ -173,7 +173,7 @@ function tb_newsletter_build(string $raw, array $seo): array {
     $sport = $data[$k] ?? null;
     if (!is_array($sport) || empty($sport['recit']['t'])) continue;
     $title = (string)$sport['recit']['t'];
-    $paras = array_slice((array)($sport['recit']['p'] ?? []), 0, 2);   // 2 premiers paragraphes : assez pour un e-mail, pas tout l'article
+    $paras = array_slice((array)($sport['recit']['p'] ?? []), 0, 1);   // 1 seul paragraphe : trop long à lire sur mobile sinon
     $scoreRows = implode('', array_map('tb_newsletter_scoreline_html', tb_newsletter_scorelines($sport, 4)));
     $nextRows = implode('', array_map('tb_newsletter_next_html', tb_newsletter_nextlines($sport, 3)));
     $sections .= '<tr><td style="' . $cellPad . ';padding-top:22px">'

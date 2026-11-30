@@ -1359,14 +1359,19 @@
       "id": "2026-11-30-weekend",
       "at": "2026-11-30T12:48+01:00",
       "type": "carousel",
-      "caption": "⚽ 4 victoires de suite en Ligue 1 pour Brest (@stadebrestois29) : vainqueur du Paris FC (1-0), le voilà 4e avec 21 points.\nRennes (@staderennaisfc) s'incline à Toulouse (3-2) et Lorient (@fclorient) au Paris SG (2-0).\nEn Coupe de France, Lannion élimine Laval aux tirs au but et Concarneau (@usconcarneau) remporte le derby à Vannes OC (1-4).\n🏉 En Top 14, Vannes arrache le nul au Stade Français (28-28).\nLes résultats du vendredi 27 au dimanche 29 novembre et le classement en images.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBretagne #FootballBretagne #Ligue1 #StadeBrestois",
+      "caption": "⚽ 4 victoires de suite en Ligue 1 pour Brest (@stadebrestois29) : vainqueur du Paris FC (1-0), le voilà 4e avec 21 points.\nRennes (@staderennaisfc) s'incline à Toulouse (3-2) et Lorient (@fclorient) au Paris SG (2-0).\nEn Coupe de France, Lannion élimine Laval aux tirs au but et Concarneau (@usconcarneau) remporte le derby à Vannes OC (1-4).\n🏉 En Top 14, Vannes arrache le nul au Stade Français (28-28).\nLes résultats du vendredi 27 au dimanche 29 novembre et le classement en images.\nSwipez pour tous les résultats, sport par sport.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBretagne #FootballBretagne #Ligue1 #StadeBrestois",
       "visuels": [
         "resultats",
+        "resfoot",
+        "reshand",
+        "resbasket",
+        "resrugby",
+        "resvolley",
         "classement"
       ],
       "facebook": {
         "at": "2026-11-30T08:19+01:00",
-        "message": "⚽ 4 victoires de suite en Ligue 1 pour Brest : vainqueur du Paris FC (1-0), le voilà 4e avec 21 points.\nRennes s'incline à Toulouse (3-2) et Lorient au Paris SG (2-0). En Coupe de France, Lannion élimine Laval aux tirs au but.\n🏉 En Top 14, Vannes arrache le nul au Stade Français (28-28).\nLes résultats du 27 au 29 novembre et le classement en images.\n#TribuneBreizh #SportBretagne #FootballBretagne",
+        "message": "⚽ 4 victoires de suite en Ligue 1 pour Brest : vainqueur du Paris FC (1-0), le voilà 4e avec 21 points.\nRennes s'incline à Toulouse (3-2) et Lorient au Paris SG (2-0). En Coupe de France, Lannion élimine Laval aux tirs au but.\n🏉 En Top 14, Vannes arrache le nul au Stade Français (28-28).\nLes résultats du 27 au 29 novembre et le classement en images.\nTous les sports suivis en images : football, handball, basket, rugby, volley.\n#TribuneBreizh #SportBretagne #FootballBretagne",
         "link": "https://breizh.tribuneouest.fr/",
         "image": "all"
       }

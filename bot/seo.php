@@ -536,6 +536,7 @@ CSS;
 
 function tb_seo_layout(array $d, array $sports, array $o): string {
   require_once __DIR__ . '/build.php';   // pour TB_STATS (mesure d'audience, la même que sur la page d'accueil)
+  require_once __DIR__ . '/newsletter.php';   // pour la bannière + le bloc d'inscription à la newsletter, mêmes blocs que la page d'accueil
   $url = TB_SEO_BASE . $o['path'];
   $title = tb_h($o['title']);
   $desc = tb_h($o['description']);
@@ -579,8 +580,10 @@ function tb_seo_layout(array $d, array $sports, array $o): string {
 </head>
 <body>
 <header class="mast"><div class="wrap"><a class="brand" href="/">Tribune <em>Breizh</em></a><nav class="sports" aria-label="Sports">' . $nav . '</nav></div></header>
+' . tb_newsletter_banner() . '
 <main class="wrap">
 ' . $o['body'] . '
+' . tb_newsletter_form() . '
 </main>
 <footer class="foot"><div class="wrap"><a href="/">Tribune Breizh · le sport breton, club par club</a> · Mis à jour le ' . tb_h(date('d/m/Y', strtotime($d['updated']))) . ' · <a href="/mentions-legales.html">Mentions légales</a></div></footer>
 </body>

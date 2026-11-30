@@ -192,7 +192,7 @@ function tb_newsletter_build(string $raw, array $seo): array {
   $html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tribune Breizh</title></head>'
     . '<body style="margin:0;padding:0;background:#e8eae7;font-family:Arial,Helvetica,sans-serif;color:#121417">'
     . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e8eae7"><tr><td align="center">'
-    . '<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="width:640px;max-width:640px;background:#f5f6f4">'
+    . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;max-width:640px;background:#f5f6f4">'
     . '<tr><td style="background:#121417;padding:22px 24px">'
     . '<p style="margin:0 0 4px;font-weight:900;font-size:24px;color:#ffffff;text-transform:uppercase">Tribune <span style="color:#ff5a6e">Breizh</span></p>'
     . '<p style="margin:0;color:#9aa1ab;font-size:12px;text-transform:uppercase;letter-spacing:1px">La lettre du lundi &middot; ' . tb_newsletter_esc($dateLbl) . '</p>'

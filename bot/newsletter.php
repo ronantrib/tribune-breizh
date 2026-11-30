@@ -192,7 +192,7 @@ function tb_newsletter_build(string $raw, array $seo): array {
     . '<header><p class="brand">Tribune <em>Breizh</em></p><p>La lettre du lundi · ' . tb_newsletter_esc($dateLbl) . '</p></header>'
     . '<main>' . $hero . $sections . '</main>'
     . '<footer>Tout le sport breton sur <a href="https://breizh.tribuneouest.fr">breizh.tribuneouest.fr</a>.<br>'
-    . 'Vous recevez cet e-mail parce que vous êtes abonné à la newsletter de Tribune Breizh.<br>{{ unsubscribe, Se désabonner }}</footer>'
+    . 'Vous recevez cet e-mail parce que vous êtes abonné à la newsletter de Tribune Breizh.<br><a href="{{ unsubscribe }}">Se désabonner</a></footer>'
     . '</div></body></html>';
 
   return ['subject' => 'Tribune Breizh · la semaine du ' . $dateLbl, 'html' => $html];

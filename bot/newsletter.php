@@ -3,20 +3,22 @@
  * Tribune Breizh · newsletter hebdomadaire (lettre du lundi).
  *
  * Secret, HORS DE CE DÉPÔT (jamais dans GitHub), même principe que ~/insta/facebook.json :
- *   ~/newsletter/brevo.json : {"api_key":"xkeysib-…","list_id":2,"sender_name":"Tribune Breizh","sender_email":"newsletter@tribuneouest.fr"}
+ *   ~/newsletter/brevo.json : {"api_key":"xkeysib-…","list_id":2,"sender_name":"Tribune Breizh","sender_email":"newsletter@tribuneouest.fr","auto_send":false}
  *   - api_key       : clé API Brevo (v3), Paramètres → Clés API & SMTP.
  *   - list_id       : identifiant numérique de la liste Brevo des abonnés (Contacts → Listes).
  *   - sender_name/sender_email : expéditeur, déjà vérifié dans Brevo (Expéditeurs & IP).
+ *   - auto_send     : optionnel, défaut false. À true, la tâche cron envoie directement la campagne (sans relecture manuelle).
  * Sans ce fichier, le formulaire d'abonnement affiche une erreur et la tâche cron ne fait rien (jamais d'exception fatale).
  *
  * Commandes (terminal cPanel, dans le dossier du dépôt) :
  *   php bot/newsletter.php apercu       écrit cache/newsletter-apercu.html (le numéro du jour, sans rien envoyer à Brevo)
- *   php bot/newsletter.php cron         fabrique le numéro et crée un BROUILLON de campagne dans Brevo (jamais envoyé automatiquement)
+ *   php bot/newsletter.php cron         fabrique le numéro, crée la campagne dans Brevo, et l'envoie si auto_send=true (sinon reste en brouillon)
  *   php bot/newsletter.php abonnes      affiche le nombre d'abonnés de la liste (vérifie que la clé et la liste sont bonnes)
  *
  * La tâche cron hebdomadaire (cPanel → Tâches Cron, une fois par semaine) doit lancer :
  *   php /chemin/vers/le/dépôt/bot/newsletter.php cron
- * Elle ne fait que préparer un BROUILLON : quelqu'un doit ensuite se connecter à Brevo pour relire et cliquer sur « Envoyer ».
+ * Avec auto_send=false (par défaut) : elle ne fait que préparer un BROUILLON, à relire et envoyer soi-même dans Brevo.
+ * Avec auto_send=true : la campagne part automatiquement, sans intervention — à n'activer qu'une fois le contenu validé en confiance.
  */
 
 const TB_NEWSLETTER_API = 'https://api.brevo.com/v3';
@@ -30,6 +32,7 @@ function tb_newsletter_config(): ?array {
   $c = json_decode((string)file_get_contents($file), true);
   if (!is_array($c) || empty($c['api_key']) || empty($c['list_id']) || empty($c['sender_email'])) return null;
   $c['sender_name'] = $c['sender_name'] ?? 'Tribune Breizh';
+  $c['auto_send'] = !empty($c['auto_send']);
   return $c;
 }
 
@@ -243,6 +246,16 @@ function tb_newsletter_create_draft(string $subject, string $html, array $cfg): 
   }
 }
 
+/** Envoie immédiatement une campagne déjà créée (brouillon → envoyée). ['ok'=>bool,'error'=>?string] */
+function tb_newsletter_send_now(int $campaignId, array $cfg): array {
+  try {
+    tb_newsletter_call('POST', "/emailCampaigns/$campaignId/sendNow", [], $cfg['api_key']);
+    return ['ok' => true, 'error' => null];
+  } catch (Exception $e) {
+    return ['ok' => false, 'error' => $e->getMessage()];
+  }
+}
+
 /* ───────────── Formulaire d'abonnement (bloc ajouté à la page par bot/build.php, jamais dans src/index.html) ───────────── */
 
 function tb_newsletter_form(): string {
@@ -309,7 +322,13 @@ if (PHP_SAPI === 'cli' && realpath($argv[0] ?? '') === __FILE__) {
   if ($cmd === 'cron') {
     $r = tb_newsletter_create_draft($num['subject'], $num['html'], $cfg);
     @mkdir("$root/cache", 0755, true);
-    $line = gmdate('c') . ' ' . ($r['ok'] ? "brouillon créé (id {$r['id']}) : {$num['subject']}" : "ÉCHEC : {$r['error']}") . "\n";
+    if ($r['ok'] && $cfg['auto_send']) {
+      $s = tb_newsletter_send_now((int)$r['id'], $cfg);
+      $status = $s['ok'] ? "envoyée (id {$r['id']})" : "créée (id {$r['id']}) mais ÉCHEC d'envoi : {$s['error']}";
+    } else {
+      $status = $r['ok'] ? "brouillon créé (id {$r['id']})" : "ÉCHEC : {$r['error']}";
+    }
+    $line = gmdate('c') . ' ' . $status . " : {$num['subject']}\n";
     @file_put_contents("$root/cache/newsletter.log", $line, FILE_APPEND | LOCK_EX);
     echo $line;
     exit($r['ok'] ? 0 : 1);

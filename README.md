@@ -103,17 +103,19 @@ et leurs fichiers (img et reels). Sur le serveur, un fichier supprimé qui est e
 
 ## Newsletter
 
-La lettre du lundi : un résumé hebdomadaire envoyé par e-mail via Brevo, inscriptions et envoi, jamais automatique.
+La lettre du lundi : un résumé hebdomadaire envoyé par e-mail via Brevo, inscriptions sur le site, envoi en brouillon par défaut (ou automatique, voir `auto_send`).
 
 - **Secret, hors du dépôt** (même principe que `~/insta/facebook.json`) : `~/newsletter/brevo.json` sur le serveur —
-  `{"api_key":"…","list_id":N,"sender_name":"Tribune Breizh","sender_email":"…"}`. Sans ce fichier, le formulaire d'inscription échoue proprement et la tâche cron ne fait rien.
+  `{"api_key":"…","list_id":N,"sender_name":"Tribune Breizh","sender_email":"…","auto_send":false}`. Sans ce fichier, le formulaire d'inscription échoue proprement et la tâche cron ne fait rien.
+  `auto_send` est optionnel (défaut `false`) : à `true`, la campagne part toute seule chaque semaine, sans relecture.
 - **Inscription** : `bot/newsletter.php` (`tb_newsletter_form()`) ajoute un bloc d'inscription à la page d'accueil au moment de la fabriquer (comme les liens SEO ci-dessus, jamais dans `src/index.html`, réécrit chaque nuit).
   Le formulaire envoie à `abonnement.php` (racine, seul point d'entrée public de la newsletter : `bot/` n'est jamais servi), qui ajoute le contact à la liste Brevo.
 - **Numéro hebdomadaire** : `bot/newsletter.php` relit les données du site (`DATA`, `AFFICHE`, mêmes constantes que `bot/seo.php`, via `cache/seo-data.json`), condense le récit et les résultats de chaque sport suivi (foot, hand, rugby, basket, volley) et compose le HTML de l'e-mail.
-- **Jamais d'envoi automatique** : la tâche crée un **brouillon** de campagne dans Brevo (`POST /v3/emailCampaigns`, sans date de programmation) ; quelqu'un doit se connecter à Brevo pour relire et cliquer sur Envoyer.
+- **Brouillon par défaut, envoi automatique sur option** : la tâche crée toujours la campagne dans Brevo (`POST /v3/emailCampaigns`, sans date de programmation, donc jamais envoyée par Brevo elle-même).
+  Si `auto_send` est à `true` dans `~/newsletter/brevo.json`, le script appelle ensuite `POST /v3/emailCampaigns/{id}/sendNow` et l'e-mail part immédiatement, sans relecture. Sinon, la campagne reste en **brouillon** : quelqu'un doit se connecter à Brevo pour relire et cliquer sur Envoyer.
 - Commandes (terminal cPanel, dans le dossier du dépôt) :
   - `php bot/newsletter.php apercu` : écrit `cache/newsletter-apercu.html` (le numéro du jour), sans rien envoyer à Brevo.
-  - `php bot/newsletter.php cron` : crée le brouillon de la semaine dans Brevo. À brancher sur une tâche cron hebdomadaire (cPanel → Tâches Cron), par exemple le lundi matin.
+  - `php bot/newsletter.php cron` : crée la campagne de la semaine dans Brevo, et l'envoie directement si `auto_send:true`. À brancher sur une tâche cron hebdomadaire (cPanel → Tâches Cron), par exemple le lundi matin.
   - `php bot/newsletter.php abonnes` : affiche le nombre d'abonnés de la liste (vérifie que la clé et la liste sont bonnes).
 
 ## Page d'attente (terminée)

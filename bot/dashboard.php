@@ -66,7 +66,16 @@ function tb_dashboard_render(): void {
   if (isset($_GET['logout'])) { $_SESSION = []; session_destroy(); header('Location: /dashboard.php'); return; }
 
   $cfg = tb_dashboard_auth_config();
-  if (!$cfg) { echo tb_dashboard_shell('<section><p>Identification non configurée : voir le commentaire en tête de <code>bot/dashboard.php</code>.</p></section>'); return; }
+  if (!$cfg) {
+    // Diagnostic (visible seulement tant que ce n'est pas configuré) : sur certains hébergements mutualisés,
+    // PHP côté web n'a pas le même HOME qu'un shell SSH — ceci aide à vérifier où tb_dashboard_auth_config() cherche réellement.
+    $home = getenv('HOME') ?: (function_exists('posix_getpwuid') ? (posix_getpwuid(posix_geteuid())['dir'] ?? null) : null);
+    $diag = 'HOME vu par PHP (web) : ' . ($home !== null ? tb_h($home) : '(absent)')
+      . ' · fichier attendu : ' . tb_h($home !== null ? rtrim($home, '/') . '/dashboard/auth.json' : '(inconnu, HOME absent)')
+      . ' · ' . (($home !== null && is_file(rtrim($home, '/') . '/dashboard/auth.json')) ? 'ce fichier existe et est lisible par PHP' : 'ce fichier est introuvable ou illisible par PHP à cet endroit');
+    echo tb_dashboard_shell('<section><p>Identification non configurée : voir le commentaire en tête de <code>bot/dashboard.php</code>.</p><p class="note" style="color:var(--muted,#5d636b);font-size:.85rem">' . $diag . '</p></section>');
+    return;
+  }
 
   $ok = !empty($_SESSION['tb_dash_ok']);
   if (!$ok && $_SERVER['REQUEST_METHOD'] === 'POST') {

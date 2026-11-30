@@ -335,6 +335,23 @@ function tb_seo_events(array $d): array {
   return $evs;
 }
 
+/**
+ * Mêmes événements que tb_seo_events(), mais pour la navigation et le pied de page uniquement : une archive
+ * disparaît du menu ~90 jours après sa fin (évite d'alourdir indéfiniment la navigation avec de vieilles
+ * éditions). L'édition en cours (non archivée) reste toujours affichée. La page de l'événement, elle, reste
+ * accessible et listée dans le sitemap indéfiniment : seules les fonctions ci-dessous utilisent ce filtre,
+ * tb_seo_event_page() et tb_seo_sitemap() continuent d'utiliser tb_seo_events() en entier.
+ */
+function tb_seo_events_nav(array $d, int $days = 90): array {
+  $cutoff = time() - $days * 86400;
+  return array_filter(tb_seo_events($d), function (array $e) use ($cutoff) {
+    if (empty($e['archived'])) return true;
+    $ref = $e['fin'] ?: $e['start'] ?: ($e['snapshot_at'] ?? '');
+    $ts = $ref !== '' ? strtotime((string)$ref) : false;
+    return $ts === false || $ts >= $cutoff;
+  });
+}
+
 /* ───────────── Données : lecture de src/index.html, avec cache ───────────── */
 
 /**
@@ -545,7 +562,7 @@ function tb_seo_layout(array $d, array $sports, array $o): string {
     $cur = ($o['sport'] ?? '') === $s['key'] ? ' aria-current="page"' : '';
     $nav .= '<a href="' . tb_h($s['url']) . '"' . $cur . '>' . tb_h($s['name']) . '</a>';
   }
-  foreach (tb_seo_events($d) as $e) {
+  foreach (tb_seo_events_nav($d) as $e) {
     $cur = ($o['event'] ?? '') === $e['slug'] ? ' aria-current="page"' : '';
     $nav .= '<a href="' . tb_h($e['url']) . '"' . $cur . '>' . tb_h($e['name']) . '</a>';
   }
@@ -1091,7 +1108,7 @@ function tb_seo_footer(): string {
     $sports = [];
     foreach (tb_seo_sports($d) as $s) $sports[] = $a($s, $s['name']);
     $events = [];
-    foreach (tb_seo_events($d) as $e) $events[] = $a($e, $e['name']);
+    foreach (tb_seo_events_nav($d) as $e) $events[] = $a($e, $e['name']);
     // Clubs de Loire-Atlantique (« Bretagne historique » : Nantes, Saint-Nazaire…) : masqués tant que le mode n'est pas activé sur la page.
     // Ils sont placés en fin de liste, avec leur séparateur « · » à l'intérieur de la partie masquée, pour qu'aucun « · » ne reste seul.
     $clubs = '';

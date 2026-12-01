@@ -1302,7 +1302,8 @@ function tb_seo_home_matches(array $d, ?int $now = null): string {
     }
     $h .= '</ul>';
   }
-  return $h;
+  // Replié (demande de Ronan, 1er décembre 2026) : une ligne à l'écran, le texte et les liens restent dans la page.
+  return $h === '' ? '' : '<details class="tb-more"><summary>Derniers résultats et prochains matchs</summary>' . $h . '</details>';
 }
 
 function tb_seo_urls(array $d): array {
@@ -1376,7 +1377,7 @@ function tb_seo_footer(): string {
     $clubs .= $hidden;
     if (!$sports && $clubs === '') return '';
     $sep = fn(array $items) => implode(' · ', $items);
-    $css = '.tb-seo{max-width:1080px;margin:8px auto 0;padding:24px max(16px,env(safe-area-inset-left,0px)) 48px;font:14px/1.9 var(--body,system-ui,sans-serif);color:var(--muted,#5d636b)}.tb-seo h2{font:800 1.1rem/1.2 var(--display,Impact,sans-serif);text-transform:uppercase;margin:0 0 6px;color:var(--ink,#121417)}.tb-seo p{margin:0 0 6px}.tb-seo a{color:var(--ink,#121417)}.tb-seo .tb-h{display:none}.tb-seo.tb-hist .tb-h{display:inline}.tb-seo ul{margin:0 0 18px;padding-left:18px}';
+    $css = '.tb-seo{max-width:1080px;margin:8px auto 0;padding:24px max(16px,env(safe-area-inset-left,0px)) 48px;font:14px/1.9 var(--body,system-ui,sans-serif);color:var(--muted,#5d636b)}.tb-seo h2{font:800 1.1rem/1.2 var(--display,Impact,sans-serif);text-transform:uppercase;margin:0 0 6px;color:var(--ink,#121417)}.tb-seo p{margin:0 0 6px}.tb-seo a{color:var(--ink,#121417)}.tb-seo .tb-h{display:none}.tb-seo.tb-hist .tb-h{display:inline}.tb-seo ul{margin:0 0 18px;padding-left:18px}.tb-seo .tb-more{margin:0 0 20px}.tb-seo summary{cursor:pointer;font:800 1.1rem/1.2 var(--display,Impact,sans-serif);text-transform:uppercase;color:var(--ink,#121417);padding:10px 0}.tb-seo .tb-more[open] summary{margin-bottom:10px}';
     // Même réglage que la page : « tb-hist » = « 1 » dans le stockage local ; mis à jour quand on touche le bouton du mode
     $js = "(function(){var n=document.querySelector('.tb-seo');if(!n)return;function s(){var h=false;try{h=localStorage.getItem('tb-hist')==='1'}catch(e){}n.classList.toggle('tb-hist',h)}s();var b=document.getElementById('histbtn');if(b)b.addEventListener('click',function(){setTimeout(s,0)})})();";
     return '<nav class="tb-seo" aria-label="Pages par sport et par club"><style>' . $css . '</style>'

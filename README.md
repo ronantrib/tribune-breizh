@@ -40,7 +40,7 @@ Après la mise en ligne : déclarer `https://breizh.tribuneouest.fr/sitemap.xml`
 
 - `/match/EQUIPE-EQUIPE` : une page par affiche à venir de `AGENDA` marquée mise en avant (6e champ à 1) ou dont la compétition cite « Coupe de France » ou « derby » (`tb_seo_match_page()`). Aucune page pour les clubs du 44, sauf contre un club des 22, 29, 35 ou 56. Une fois le match passé, l'adresse renvoie (302) vers la fiche d'un des clubs suivis, sinon 404. Aucune donnée à saisir.
 - Compléments : la constante `MATCHS` de la page (JSON, clé = adresse de l'affiche) ajoute lieu, billetterie, diffusion, présentation, parcours et sources. Elle est remplie par la tâche programmée « Pages des grosses affiches » (mardi et vendredi).
-- Accueil : `tb_seo_home_matches()` écrit les derniers résultats et les prochains matchs en texte (lisibles sans JavaScript).
+- Accueil : `tb_seo_home_matches()` écrit les derniers résultats et les prochains matchs en texte (lisibles sans JavaScript), dans un bloc replié (`<details>`) qui s'ouvre au toucher.
 - Sitemap : la date d'une page club, sport ou match ne change que si son contenu change (`cache/lastmod.json`).
 - Images de partage : `og/club-ADRESSE.png` et `og/sport-ADRESSE.png` (fichiers fixes, sans score ni logo) ; sans fichier, `og.png`. Un nouveau club n'a donc que l'image générale tant que la sienne n'est pas ajoutée.
 - Noms de clubs : dans les récits des pages sport et les notes des fiches, la première mention d'un club suivi devient un lien (`tb_link_clubs()`).

@@ -36,11 +36,11 @@ header.mast{overflow:visible}
 .tbx-clubs{margin-top:14px}
 footer .histbtn{display:block;margin:14px 0 0;padding:9px 14px}
 #tabs [data-k="agenda"]{display:none}
-.tbx-agenda{display:flex;align-items:center;gap:12px;width:100%;font:inherit;font-weight:700;text-align:left;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:11px 14px;margin:0 0 16px;cursor:pointer}
-.tbx-agenda:hover{border-color:var(--ink)}
-.tbx-agenda svg{flex:none;width:28px;height:28px;color:var(--accent)}
-.tbx-agenda .t{flex:1}
-.tbx-agenda small{display:block;font-weight:400;font-size:.84rem;color:var(--muted)}
+.searchbar.tbx-hasag{display:flex;gap:8px}
+.searchbar.tbx-hasag input{flex:1;min-width:0}
+.tbx-agenda{flex:none;display:flex;align-items:center;gap:7px;font:inherit;font-size:.88rem;font-weight:700;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:0 13px;min-height:42px;cursor:pointer}
+.tbx-agenda:hover,.tbx-agenda[aria-current="page"]{border-color:var(--ink)}
+.tbx-agenda svg{width:20px;height:20px;color:var(--accent)}
 /* Filtres (agenda, foot amateur) */
 .tbx-nav button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--surface)}
 .tbx-empty{margin:12px 0}
@@ -62,8 +62,17 @@ footer .histbtn{display:block;margin:14px 0 0;padding:9px 14px}
   var view=document.getElementById('view'), tabs=document.getElementById('tabs');
   if(!view||!tabs) return;
   var opened={};
-  /* L'agenda quitte le menu (demande de Ronan) : on y accède par un bouton sur « À la une » */
-  var ag=tabs.querySelector('[data-k="agenda"]');
+  /* L'agenda quitte le menu (demande de Ronan) : on y accède par un bouton à côté de la recherche */
+  var ag=tabs.querySelector('[data-k="agenda"]'), q=document.getElementById('q'), bar=q&&q.closest('.searchbar');
+  if(ag&&bar){
+    var cal=document.createElement('button'); cal.type='button'; cal.className='tbx-agenda';
+    cal.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h.01M12 14h.01M16.5 14h.01M7.5 17.5h.01M12 17.5h.01"/></svg><span>Agenda</span>';
+    cal.addEventListener('click',function(){ var r=document.getElementById('qres'); if(r) r.hidden=true; ag.click(); window.scrollTo(0,0); });
+    bar.classList.add('tbx-hasag'); bar.insertBefore(cal,q.nextSibling);
+    if(window.matchMedia('(max-width:600px)').matches) q.placeholder='Rechercher un club';
+    var mark=function(){ if(ag.getAttribute('aria-selected')==='true') cal.setAttribute('aria-current','page'); else cal.removeAttribute('aria-current'); };
+    new MutationObserver(mark).observe(tabs,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-selected']}); mark();
+  } else if(ag) ag.style.display='block';
   /* Le réglage « Bretagne historique » en bas de page */
   var hb=document.getElementById('histbtn'), foot=document.querySelector('footer .wrap');
   if(hb&&foot) foot.appendChild(hb);
@@ -125,16 +134,6 @@ footer .histbtn{display:block;margin:14px 0 0;padding:9px 14px}
       });
       top.parentNode.insertBefore(nav,top.nextSibling);
     }
-    if(tab==='une') toAgenda(root);
-  }
-  /* Le bouton « Agenda » en tête de « À la une », seulement si l'onglet existe encore */
-  function toAgenda(root){
-    if(!ag) return;
-    var b=document.createElement('button'); b.type='button'; b.className='tbx-agenda';
-    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h.01M12 14h.01M16.5 14h.01M7.5 17.5h.01M12 17.5h.01"/></svg><span class="t">Agenda<small>Les prochains matchs des clubs bretons</small></span><span aria-hidden="true">\u2192</span>';
-    b.addEventListener('click',function(){ ag.click(); window.scrollTo(0,0); });
-    var head=root.querySelector('.head');
-    if(head) head.parentNode.insertBefore(b,head.nextSibling); else root.insertBefore(b,root.firstChild);
   }
   /* Fiche d'un club dans la page : matchs d'abord, long texte à la demande */
   function club(root){

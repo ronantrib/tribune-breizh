@@ -35,6 +35,9 @@ header.mast{overflow:visible}
 .tbx-nav button{font:inherit;font-size:.84rem;font-weight:600;white-space:nowrap;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 13px;cursor:pointer}
 .tbx-clubs{margin-top:14px}
 footer .histbtn{display:block;margin:14px 0 0;padding:9px 14px}
+#tabs [data-k="agenda"]{display:none}
+.tbx-agenda{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;font:inherit;font-weight:700;text-align:left;background:var(--ink);color:var(--surface);border:0;border-radius:8px;padding:13px 16px;margin:0 0 16px;cursor:pointer}
+.tbx-agenda small{display:block;font-weight:400;font-size:.84rem;opacity:.85}
 /* Filtres (agenda, foot amateur) */
 .tbx-nav button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--surface)}
 .tbx-empty{margin:12px 0}
@@ -56,9 +59,8 @@ footer .histbtn{display:block;margin:14px 0 0;padding:9px 14px}
   var view=document.getElementById('view'), tabs=document.getElementById('tabs');
   if(!view||!tabs) return;
   var opened={};
-  /* L'agenda juste après « Mon club » */
-  var ag=tabs.querySelector('[data-k="agenda"]'), mc=tabs.querySelector('[data-k="monclub"]');
-  if(ag&&mc) tabs.insertBefore(ag,mc.nextSibling);
+  /* L'agenda quitte le menu (demande de Ronan) : on y accède par un bouton sur « À la une » */
+  var ag=tabs.querySelector('[data-k="agenda"]');
   /* Le réglage « Bretagne historique » en bas de page */
   var hb=document.getElementById('histbtn'), foot=document.querySelector('footer .wrap');
   if(hb&&foot) foot.appendChild(hb);
@@ -120,6 +122,16 @@ footer .histbtn{display:block;margin:14px 0 0;padding:9px 14px}
       });
       top.parentNode.insertBefore(nav,top.nextSibling);
     }
+    if(tab==='une') toAgenda(root);
+  }
+  /* Le bouton « Agenda » en tête de « À la une », seulement si l'onglet existe encore */
+  function toAgenda(root){
+    if(!ag) return;
+    var b=document.createElement('button'); b.type='button'; b.className='tbx-agenda';
+    b.innerHTML='<span>Agenda<small>Les prochains matchs des clubs bretons</small></span><span aria-hidden="true">\u2192</span>';
+    b.addEventListener('click',function(){ ag.click(); window.scrollTo(0,0); });
+    var head=root.querySelector('.head');
+    if(head) head.parentNode.insertBefore(b,head.nextSibling); else root.insertBefore(b,root.firstChild);
   }
   /* Fiche d'un club dans la page : matchs d'abord, long texte à la demande */
   function club(root){

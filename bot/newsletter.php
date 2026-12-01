@@ -294,10 +294,9 @@ HTML;
 
 function tb_newsletter_slidein(): string {
   return <<<'HTML'
-<div id="tb-nl-slide" aria-live="polite" style="position:fixed;z-index:60;right:16px;left:16px;bottom:16px;max-width:360px;margin-left:auto;background:#2b2f36;color:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:16px;transform:translateY(140%);opacity:0;transition:transform .45s ease,opacity .45s ease">
+<div id="tb-nl-slide" aria-live="polite" style="position:fixed;z-index:60;right:16px;left:16px;bottom:12px;max-width:340px;margin-left:auto;visibility:hidden;background:#2b2f36;color:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:10px 12px 12px;transform:translateY(140%);opacity:0;transition:transform .45s ease,opacity .45s ease">
   <button type="button" id="tb-nl-slide-close" aria-label="Fermer" style="position:absolute;top:6px;right:8px;background:transparent;border:0;color:#aab0b8;font-size:20px;line-height:1;cursor:pointer;padding:6px">×</button>
-  <p style="margin:0 26px 6px 0;font-weight:700;font-size:.92rem">📬 La lettre du lundi</p>
-  <p style="margin:0 0 10px;font-size:.8rem;color:#c7cbd1">Résultats, classements et le programme de la semaine, par e-mail.</p>
+  <p style="margin:0 30px 8px 0;font-weight:700;font-size:.86rem">📬 La lettre du lundi, par e-mail</p>
   <form id="tb-nl-slide-form" style="display:flex;gap:6px;flex-wrap:wrap" novalidate>
     <label for="tb-nl-slide-email" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Adresse e-mail</label>
     <input id="tb-nl-slide-email" name="email" type="email" required placeholder="vous@exemple.fr" autocomplete="email"
@@ -312,18 +311,27 @@ function tb_newsletter_slidein(): string {
   var KEY = 'tb-nl-dismissed';
   try { if (localStorage.getItem(KEY) === '1') return; } catch(e){}
   var el = document.getElementById('tb-nl-slide'); if (!el) return;
+  // Jamais à la première visite : une visite est comptée après 30 minutes sans passage sur le site.
+  var visits = 0;
+  try {
+    var last = +localStorage.getItem('tb-last-visit') || 0;
+    visits = +localStorage.getItem('tb-visits') || 0;
+    if (Date.now() - last > 1800000) { visits++; localStorage.setItem('tb-visits', visits); }
+    localStorage.setItem('tb-last-visit', Date.now());
+  } catch(e){}
+  if (visits < 2) return;
   var shown = false;
   function show(){
     if (shown) return; shown = true;
-    el.style.transform = 'translateY(0)'; el.style.opacity = '1';
+    el.style.visibility = 'visible'; el.style.transform = 'translateY(0)'; el.style.opacity = '1';
   }
   function dismiss(){
-    el.style.transform = 'translateY(140%)'; el.style.opacity = '0';
+    el.style.transform = 'translateY(140%)'; el.style.opacity = '0'; setTimeout(function(){ el.style.visibility = 'hidden'; }, 450);
     try { localStorage.setItem(KEY, '1'); } catch(e){}
   }
-  var timer = setTimeout(show, 12000);
+  var timer = setTimeout(show, 30000);
   function onScroll(){
-    if (window.scrollY > 500) { show(); window.removeEventListener('scroll', onScroll); }
+    if (window.scrollY > 1500) { show(); window.removeEventListener('scroll', onScroll); }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   document.getElementById('tb-nl-slide-close').addEventListener('click', dismiss);

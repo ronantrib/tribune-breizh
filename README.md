@@ -47,6 +47,10 @@ Après la mise en ligne : déclarer `https://breizh.tribuneouest.fr/sitemap.xml`
 - Champ facultatif `pres` d'une fiche `ALLCLUBS` : présentation sourcée, affichée sur la page du club.
 - Hashtags : à la publication, la dernière ligne est remise dans l'ordre #TribuneBreizh #SportBreton, 5 au plus (`tb_tags_ordre()` dans `bot/publish.php`).
 
+## Confort de lecture de l'accueil (1er décembre 2026)
+
+`bot/ux.php`, ajouté par `bot/build.php` (jamais dans `src/index.html`) : en-tête resserré sur téléphone, « Bretagne historique » en bas de page, Agenda juste après « Mon club », trois points clés puis « Lire la suite » pour les résumés, classements et cartes de clubs repliés, raccourcis en tête des longues rubriques, textes et boutons agrandis. Le bandeau de la lettre (`bot/newsletter.php`) n'apparaît qu'à partir de la deuxième visite, après 30 secondes ou un long défilement.
+
 ## Liens vers les pages de club sur la page d'accueil
 
 `bot/clublinks.php`, appelé par `bot/build.php` (donc par `gate.php`), ajoute à la page d'accueil, au moment de la fabriquer, un lien « Page du club → » au bas de chaque carte club

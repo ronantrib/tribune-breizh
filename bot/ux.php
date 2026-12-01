@@ -9,6 +9,8 @@
 function tb_ux(): string {
   return <<<'HTML'
 <style>
+/* La liste des résultats de recherche doit pouvoir dépasser de l'en-tête (elle y était coupée) */
+header.mast{overflow:visible}
 /* En-tête resserré et lisibilité sur téléphone */
 @media (max-width:600px){
   header.mast .wrap{padding-block:10px 18px;gap:8px 10px;align-items:center;flex-wrap:wrap}

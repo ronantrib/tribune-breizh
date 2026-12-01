@@ -36,8 +36,11 @@ header.mast{overflow:visible}
 .tbx-clubs{margin-top:14px}
 footer .histbtn{display:block;margin:14px 0 0;padding:9px 14px}
 #tabs [data-k="agenda"]{display:none}
-.tbx-agenda{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;font:inherit;font-weight:700;text-align:left;background:var(--ink);color:var(--surface);border:0;border-radius:8px;padding:13px 16px;margin:0 0 16px;cursor:pointer}
-.tbx-agenda small{display:block;font-weight:400;font-size:.84rem;opacity:.85}
+.tbx-agenda{display:flex;align-items:center;gap:12px;width:100%;font:inherit;font-weight:700;text-align:left;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:11px 14px;margin:0 0 16px;cursor:pointer}
+.tbx-agenda:hover{border-color:var(--ink)}
+.tbx-agenda svg{flex:none;width:28px;height:28px;color:var(--accent)}
+.tbx-agenda .t{flex:1}
+.tbx-agenda small{display:block;font-weight:400;font-size:.84rem;color:var(--muted)}
 /* Filtres (agenda, foot amateur) */
 .tbx-nav button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--surface)}
 .tbx-empty{margin:12px 0}
@@ -128,7 +131,7 @@ footer .histbtn{display:block;margin:14px 0 0;padding:9px 14px}
   function toAgenda(root){
     if(!ag) return;
     var b=document.createElement('button'); b.type='button'; b.className='tbx-agenda';
-    b.innerHTML='<span>Agenda<small>Les prochains matchs des clubs bretons</small></span><span aria-hidden="true">\u2192</span>';
+    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h.01M12 14h.01M16.5 14h.01M7.5 17.5h.01M12 17.5h.01"/></svg><span class="t">Agenda<small>Les prochains matchs des clubs bretons</small></span><span aria-hidden="true">\u2192</span>';
     b.addEventListener('click',function(){ ag.click(); window.scrollTo(0,0); });
     var head=root.querySelector('.head');
     if(head) head.parentNode.insertBefore(b,head.nextSibling); else root.insertBefore(b,root.firstChild);

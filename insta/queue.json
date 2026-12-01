@@ -1347,6 +1347,45 @@
       }
     },
     {
+     "id": "2026-12-01-club-lorient",
+     "at": "2026-12-01T12:38+01:00",
+     "type": "feed",
+     "caption": "Où en est le FC Lorient @fclorient ? Le club est 12e de Ligue 1 avec 16 points après 12 journées. Battu 2-0 sur le terrain du Paris SG samedi 28 novembre, il se déplace à Strasbourg samedi 5 décembre à 20h45 (Ligue 1+).\n\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FCLorient #Ligue1 #FootBreton",
+     "cards": [
+      {
+       "kicker": "Où en est le FC Lorient ?",
+       "title": "FC Lorient",
+       "lines": [
+        "12e de Ligue 1 avec 16 points après 12 journées."
+       ],
+       "rows": [
+        [
+         "Dernier",
+         "Paris SG (extérieur)",
+         "défaite 2-0"
+        ],
+        [
+         "Précédent",
+         "Rennes (domicile)",
+         "nul 1-1"
+        ],
+        [
+         "Avant",
+         "Le Havre (extérieur)",
+         "victoire 2-0"
+        ],
+        [
+         "Prochain",
+         "Strasbourg (extérieur)",
+         "sam. 5 déc., 20h45 · Ligue 1+"
+        ]
+       ],
+       "color": "foot",
+       "foot": "breizh.tribuneouest.fr"
+      }
+     ]
+    },
+    {
       "id": "2026-12-01-anniv",
       "at": "2026-12-01T18:35+01:00",
       "type": "story",

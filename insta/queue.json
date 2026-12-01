@@ -1347,6 +1347,23 @@
       }
     },
     {
+      "id": "2026-12-01-anniv",
+      "at": "2026-12-01T18:35+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Il y a 5 ans",
+          "title": "Brest réussit la passe de cinq",
+          "lines": [
+            "Le 1er décembre 2021, Brest bat Saint-Étienne 1-0 en Ligue 1.",
+            "Romain Faivre marque le seul but du match, sur penalty, à la 64e minute.",
+            "Avec ce succès, les Brestois enchaînent une 5e victoire de rang en championnat."
+          ],
+          "color": "foot"
+        }
+      ]
+    },
+    {
       "id": "2026-12-07-story-joueur",
       "at": "2026-12-07T20:30+01:00",
       "type": "story",

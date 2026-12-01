@@ -233,6 +233,8 @@ footer .histbtn{display:block;margin:14px 0 0;padding:9px 14px}
     c.paint();
   }
   function safe(){ try{tidy()}catch(e){ if(window.console) console.warn('tbx',e) } }
+  /* Un club suivi depuis sa page /club/… : les notifications déjà activées reprennent la liste à l'ouverture de l'accueil */
+  try{ if(typeof syncPushClubs==='function') syncPushClubs().catch(function(){}) }catch(e){}
   new MutationObserver(safe).observe(view,{childList:true});
   safe();
 })();

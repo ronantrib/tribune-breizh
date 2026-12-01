@@ -51,6 +51,8 @@ Après la mise en ligne : déclarer `https://breizh.tribuneouest.fr/sitemap.xml`
 
 `bot/ux.php`, ajouté par `bot/build.php` (jamais dans `src/index.html`) : en-tête resserré sur téléphone, « Bretagne historique » en bas de page, Agenda juste après « Mon club », trois points clés puis « Lire la suite » pour les résumés, classements et cartes de clubs repliés, raccourcis en tête des longues rubriques, textes et boutons agrandis. Le bandeau de la lettre (`bot/newsletter.php`) n'apparaît qu'à partir de la deuxième visite, après 30 secondes ou un long défilement.
 
+Complément du même jour : sur les fiches (pages `/club/…` et fiche dans l'accueil), les matchs passent avant le texte, replié, et les pages `/club/…` ont un bouton « Suivre ce club » (même mémoire que « Mon club »). Agenda compact avec filtres « Ce week-end » et par sport ; foot amateur filtré par niveau ; invitation à choisir son club en haut de « À la une » ; une fois `RHUM.fin` passée, l'onglet Voile montre d'abord le classement.
+
 ## Liens vers les pages de club sur la page d'accueil
 
 `bot/clublinks.php`, appelé par `bot/build.php` (donc par `gate.php`), ajoute à la page d'accueil, au moment de la fabriquer, un lien « Page du club → » au bas de chaque carte club

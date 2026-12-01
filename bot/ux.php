@@ -35,6 +35,21 @@ header.mast{overflow:visible}
 .tbx-nav button{font:inherit;font-size:.84rem;font-weight:600;white-space:nowrap;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 13px;cursor:pointer}
 .tbx-clubs{margin-top:14px}
 footer .histbtn{display:block;margin:14px 0 0;padding:9px 14px}
+/* Filtres (agenda, foot amateur) */
+.tbx-nav button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--surface)}
+.tbx-empty{margin:12px 0}
+@media (max-width:600px){
+  .depts{flex-wrap:nowrap;overflow-x:auto;margin-bottom:8px;padding:2px}.depts .dchip{white-space:nowrap}
+  .ev{padding:9px 0;grid-template-columns:3.2em minmax(0,1fr)}
+  .ev .dd b{font-size:1.6rem}
+  .ev .tv.tbc{display:none}
+  .ev .hr{align-items:center;margin-top:2px}
+  .ev .hr .tag{margin-left:auto;font-size:.68rem;padding:1px 5px}
+}
+/* Invitation à choisir son club */
+.tbx-invite{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:16px!important;padding:12px 14px}
+.tbx-invite span{flex:1 1 200px}
+.tbx-invite .favbtn.x{border:0;color:var(--muted);padding:7px 6px}
 </style>
 <script>
 (function(){
@@ -58,7 +73,10 @@ footer .histbtn{display:block;margin:14px 0 0;padding:9px 14px}
     var root=view.querySelector('.view'); if(!root||root.getAttribute('data-tbx')) return;
     root.setAttribute('data-tbx','1');
     var tab=(tabs.querySelector('.tab[aria-selected="true"]')||{dataset:{}}).dataset.k||'';
-    if(!tab||tab==='visuels') return;
+    if(!tab) return club(root);
+    if(tab==='visuels') return;
+    if(tab==='une') invite(root);
+    if(tab==='voile') sail(root);
     /* Résumés : trois points clés d'abord, le texte complet à la demande */
     root.querySelectorAll('section.lead,section.recit').forEach(function(s,i){
       var ps=s.querySelectorAll(':scope>p'); if(!s.querySelector(':scope>.ai')||!ps.length) return;
@@ -84,6 +102,8 @@ footer .histbtn{display:block;margin:14px 0 0;padding:9px 14px}
         cards.slice(6).forEach(function(c){c.classList.toggle('tbx-off',!o)})});
       b.classList.add('tbx-clubs'); g.parentNode.insertBefore(b,g.nextSibling);
     });
+    if(tab==='agenda') return agenda(root);
+    if(tab==='amateur') return amateur(root);
     /* Raccourcis en tête des longues rubriques */
     var heads=[].slice.call(root.querySelectorAll('.block>h3,.breves>h3,h3.sec-title')).filter(function(h){return h.offsetParent});
     var top=root.querySelector('.head');
@@ -100,6 +120,117 @@ footer .histbtn{display:block;margin:14px 0 0;padding:9px 14px}
       });
       top.parentNode.insertBefore(nav,top.nextSibling);
     }
+  }
+  /* Fiche d'un club dans la page : matchs d'abord, long texte à la demande */
+  function club(root){
+    var lead=root.querySelector('section.lead'), fav=lead&&lead.querySelector('[data-fav]'); if(!fav) return;
+    var grid=root.querySelector('.grid2'), blocks=grid?grid.children:[];
+    if(blocks.length>1) grid.insertBefore(blocks[1],blocks[0]);
+    var note=lead.querySelector(':scope>p.note');
+    if(note&&note.textContent.length>260){
+      var b=button('Lire le fil de la saison','Replier le texte','club:'+fav.getAttribute('data-fav'),function(o){note.classList.toggle('tbx-off',!o)});
+      lead.insertBefore(b,note);
+    }
+    if(grid) lead.querySelectorAll(':scope>.hl3').forEach(function(m){ grid.parentNode.insertBefore(infos(m),grid.nextSibling) });
+  }
+  function infos(m){
+    var s=document.createElement('section'); s.className='block'; s.style.marginTop='24px';
+    var h=document.createElement('h3'); h.textContent='Fiche du club'; s.appendChild(h); m.style.borderTop='0'; s.appendChild(m); return s;
+  }
+  /* Invitation à suivre un club, en haut de « À la une » tant qu'aucun n'est choisi */
+  function invite(root){
+    var h=root.querySelector('.block.hint'); if(!h) return;
+    var off=false; try{off=localStorage.getItem('tb-hint-off')==='1'}catch(e){}
+    if(off) return;
+    h.className='block hint tbx-invite'; h.textContent='';
+    var t=document.createElement('span'); t.textContent='Suivez votre club : ses résultats et ses matchs s\u2019afficheront ici.';
+    var go=document.createElement('button'); go.type='button'; go.className='favbtn'; go.textContent='Choisir mon club'; go.setAttribute('data-go','monclub');
+    var x=document.createElement('button'); x.type='button'; x.className='favbtn x'; x.textContent='Plus tard';
+    x.addEventListener('click',function(){ try{localStorage.setItem('tb-hint-off','1')}catch(e){} h.remove(); });
+    h.appendChild(t); h.appendChild(go); h.appendChild(x);
+    var head=root.querySelector('.head'); if(head) head.parentNode.insertBefore(h,head.nextSibling);
+  }
+  /* Route du Rhum terminée : résumé et classement d'abord, le reste à la demande */
+  function sail(root){
+    if(typeof RHUM==='undefined'||!RHUM.fin) return;
+    var today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'}); if(today<=RHUM.fin) return;
+    var by={}; root.querySelectorAll('section.block').forEach(function(s){var h=s.querySelector(':scope>h3'); if(h) by[h.textContent]=s});
+    if(by['Le départ']) by['Le départ'].classList.add('tbx-off');
+    var cl=by['Le classement des Bretons'], recit=root.querySelector('section.recit');
+    if(cl&&recit){ cl.classList.add('wide'); recit.parentNode.insertBefore(cl,recit.nextSibling); }
+    if(cl){
+      var rows=[].slice.call(cl.querySelectorAll(':scope>.rh-row'));
+      if(rows.length>10) cl.insertBefore(button('Tout le classement ('+rows.length+' Bretons)','Réduire le classement','voile:cl',function(o){
+        rows.slice(8).forEach(function(r){r.classList.toggle('tbx-off',!o)})}),rows[rows.length-1].nextSibling);
+    }
+    [['Les flottes','Voir les flottes au départ'],['Skippers bretons','Voir les skippers bretons']].forEach(function(p){
+      var s=by[p[0]]; if(!s) return;
+      var parts=[].slice.call(s.children).filter(function(e){return e.tagName!=='H3'});
+      s.appendChild(button(p[1],'Replier','voile:'+p[0],function(o){parts.forEach(function(e){e.classList.toggle('tbx-off',!o)})}));
+    });
+  }
+  function chips(root,label,list,key,apply){
+    var nav=document.createElement('nav'); nav.className='tbx-nav'; nav.setAttribute('aria-label',label);
+    if(!list.some(function(c){return c[0]===opened[key]})) opened[key]=list[0][0];
+    function paint(){ [].forEach.call(nav.children,function(b){b.setAttribute('aria-pressed',b.dataset.v===opened[key])}); apply(opened[key]); }
+    list.forEach(function(c){
+      var b=document.createElement('button'); b.type='button'; b.dataset.v=c[0]; b.textContent=c[1];
+      b.addEventListener('click',function(){ opened[key]=c[0]; paint(); }); nav.appendChild(b);
+    });
+    return {nav:nav,paint:paint};
+  }
+  /* Agenda : lignes compactes, filtres « Ce week-end » et par sport */
+  function agenda(root){
+    var evs=[].slice.call(root.querySelectorAll('.ev')); if(!evs.length) return;
+    var M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+    var now=new Date(); now.setHours(0,0,0,0);
+    var d=now.getDay(), start=new Date(now), end=new Date(now);
+    if(d>=1&&d<=4) start.setDate(now.getDate()+5-d);
+    end.setDate(now.getDate()+(7-d)%7);
+    var sports=[];
+    var items=evs.map(function(e){
+      var tag=e.querySelector('.tag'), hr=e.querySelector('.hr'), sp=tag?tag.textContent.trim():'';
+      if(tag&&hr&&window.matchMedia('(max-width:600px)').matches) hr.appendChild(tag);
+      if(sp&&sports.indexOf(sp)<0) sports.push(sp);
+      var b=e.querySelector('.dd b'), m=e.querySelector('.dd b+span'), date=null;
+      if(b&&m&&M.indexOf(m.textContent.trim())>=0){
+        var mo=M.indexOf(m.textContent.trim()); date=new Date(now.getFullYear(),mo,+b.textContent);
+        if(date<now-180*864e5) date.setFullYear(date.getFullYear()+1);
+      }
+      return {e:e,sp:sp,we:!!date&&date>=start&&date<=end};
+    });
+    var empty=document.createElement('p'); empty.className='note tbx-empty tbx-off'; empty.textContent='Aucun rendez-vous pour ce choix.';
+    evs[0].parentNode.insertBefore(empty,evs[0]);
+    function apply(){
+      var n=0; items.forEach(function(i){
+        var ok=(opened.agw!=='we'||i.we)&&(opened.ags==='all'||!opened.ags||i.sp===opened.ags);
+        i.e.classList.toggle('tbx-off',!ok); if(ok)n++; });
+      empty.classList.toggle('tbx-off',n>0);
+    }
+    var w=chips(root,'Période',[['all','Tous les rendez-vous'],['we','Ce week-end']],'agw',apply);
+    var s=chips(root,'Sport',[['all','Tous les sports']].concat(sports.map(function(x){return [x,x]})),'ags',apply);
+    w.nav.style.marginBottom='8px';
+    var first=evs[0].closest('section'); first.parentNode.insertBefore(w.nav,first); first.parentNode.insertBefore(s.nav,first);
+    w.paint(); s.paint();
+  }
+  /* Foot amateur : un niveau à la fois */
+  function amateur(root){
+    var blocks=[].slice.call(root.querySelectorAll('.block')), recits=0;
+    var items=blocks.map(function(b){
+      if(b.classList.contains('recit')) recits++;
+      var h=((b.querySelector(':scope>h3')||{}).textContent||'');
+      var cat=recits>1?'fem':/^(Coupe|La suite de la Coupe|Le suivi des petits)/.test(h)?'coupe':/^National/.test(h)?'nat':/^R1/.test(h)?'r1':/^R[23]/.test(h)?'reg':'';
+      return {e:b,cat:cat};
+    });
+    var list=[['all','Tout'],['coupe','Coupe de France'],['nat','National'],['r1','Régional 1'],['reg','Régional 2 et 3'],['fem','Féminines']]
+      .filter(function(c){return c[0]==='all'||items.some(function(i){return i.cat===c[0]})});
+    var femTitle=[].filter.call(root.querySelectorAll('h3.sec-title'),function(h){return /féminin/i.test(h.textContent)})[0];
+    var c=chips(root,'Niveau',list,'am',function(v){
+      items.forEach(function(i){ i.e.classList.toggle('tbx-off',v!=='all'&&i.cat!==v) });
+      if(femTitle) femTitle.classList.toggle('tbx-off',v!=='all'&&v!=='fem');
+    });
+    var head=root.querySelector('.head'); if(head) head.parentNode.insertBefore(c.nav,head.nextSibling);
+    c.paint();
   }
   function safe(){ try{tidy()}catch(e){ if(window.console) console.warn('tbx',e) } }
   new MutationObserver(safe).observe(view,{childList:true});

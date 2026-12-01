@@ -520,6 +520,9 @@ function tb_seo_clubs(array $d): array {
 /* ───────────── Mise en page commune ───────────── */
 
 const TB_SEO_CSS = <<<'CSS'
+.tb-place{margin:0 0 10px}.tb-place strong{font:900 2.2rem/1 var(--display,Impact,sans-serif);margin-right:6px}
+.tb-follow{margin:0 0 18px}.tb-follow button{font:inherit;font-weight:700;border:1.5px solid #c8102e;color:#fff;background:#c8102e;border-radius:999px;padding:9px 16px;cursor:pointer;margin-right:12px}.tb-follow button[aria-pressed="true"]{background:transparent;color:#c8102e}
+.tb-note summary{cursor:pointer;font-weight:700;padding:8px 0}
 @font-face{font-family:"Big Shoulders Display";src:url("/fonts/big-shoulders-display.woff") format("woff");font-weight:600 900;font-display:swap}
 @font-face{font-family:"Archivo";src:url("/fonts/archivo.woff") format("woff");font-weight:400 700;font-display:swap}
 :root{--bg:#f5f6f4;--surface:#fff;--ink:#121417;--muted:#5d636b;--line:#dfe2e0;--accent:#c8102e;--chip:#eef0ee;--hl:#fff4cc;
@@ -761,20 +764,23 @@ function tb_seo_club_page(array $d, string $slug): ?string {
 
   $crumbs = [['Accueil', '/'], [$sportName, $sp['url'] ?? null], [$n, $c['url']]];
   $b = tb_crumbs($crumbs) . '<h1>' . tb_h($n) . '</h1><p class="sub">' . tb_h(trim(($c['lg'] ?? '') . ' · ' . ($c['city'] ?? ''), ' ·')) . '</p>';
-  $b .= '<section><p>' . tb_h($lede) . '</p>';
-  if (!empty($c['pres'])) $b .= '<p>' . tb_h($c['pres']) . '</p>';
+  // L'essentiel d'abord (demande de Ronan, 1er décembre 2026) : classement, bouton pour suivre, matchs ; le texte vient ensuite.
   $done = [$c['url'] => true];   // pas de lien vers la page où l'on est déjà
-  if (!empty($c['note'])) $b .= '<p>' . tb_link_clubs((string)$c['note'], $clubs, $sk, $done) . '</p>';
-  $b .= '</section>';
-  if (!empty($c['res'])) $b .= '<section><h2>Derniers résultats</h2>' . tb_games_list($c['res'], $me) . '</section>';
+  if ($place !== '') $b .= '<p class="tb-place"><strong>' . tb_h((string)($c['r'] ?? '')) . '</strong> ' . tb_h((string)($c['pts'] ?? '')) . '</p>';
+  if (!empty($c['id'])) $b .= tb_follow_button((string)$c['id']);
   if (!empty($c['nxt'])) {
     $b .= '<section><h2>Prochains matchs</h2>' . tb_next_list($c['nxt'], $me);
     $mine = array_filter(tb_seo_matches($d), fn($m) => isset($me[tb_slug($m['home'])]) || isset($me[tb_slug($m['away'])]));
     foreach ($mine as $m) $b .= '<p class="tn"><a href="' . tb_h($m['url']) . '">' . tb_h($m['name']) . ' : date et infos du match</a></p>';
     $b .= '</section>';
   }
+  if (!empty($c['res'])) $b .= '<section><h2>Derniers résultats</h2>' . tb_games_list($c['res'], $me) . '</section>';
   $tbl = (isset($c['tbl'][0], $c['tbl'][1])) ? ($d['data'][$c['tbl'][0]]['tables'][$c['tbl'][1]] ?? null) : null;
   if (is_array($tbl)) $b .= '<section><h2>Classement · ' . tb_h($tbl['name'] ?? '') . '</h2>' . tb_table($tbl, $me) . '</section>';
+  $b .= '<section><h2>Le club en bref</h2><p>' . tb_h($lede) . '</p>';
+  if (!empty($c['pres'])) $b .= '<p>' . tb_h($c['pres']) . '</p>';
+  if (!empty($c['note'])) $b .= '<details class="tb-note"><summary>Le fil de la saison</summary><p>' . tb_link_clubs((string)$c['note'], $clubs, $sk, $done) . '</p></details>';
+  $b .= '</section>';
   if ($facts) {
     $b .= '<section><h2>Fiche du club</h2><dl class="facts">';
     foreach ($facts as $k => $v) $b .= '<dt>' . tb_h($k) . '</dt><dd>' . tb_h($v) . '</dd>';
@@ -820,6 +826,15 @@ function tb_seo_club_page(array $d, string $slug): ?string {
 
   return tb_seo_layout($d, $sports, ['path' => $c['url'], 'title' => $title, 'description' => $desc, 'sport' => $sk, 'body' => $b,
     'jsonld' => array_merge([$team, tb_ld_crumbs($crumbs)], $events)]);
+}
+
+/** « Suivre ce club » : même mémoire que l'onglet « Mon club » de l'accueil (stockage local « tb-fav », identifiants ALLCLUBS). */
+function tb_follow_button(string $id): string {
+  return '<p class="tb-follow" hidden><button type="button" data-id="' . tb_h($id) . '"></button> <a href="/#monclub">Voir mes clubs</a></p>'
+    . '<script>(function(){var p=document.currentScript.previousElementSibling,b=p.querySelector("button"),a=p.querySelector("a"),id=b.getAttribute("data-id");'
+    . 'function get(){var v=JSON.parse(localStorage.getItem("tb-fav")||"[]");return Array.isArray(v)?v:[]}'
+    . 'function paint(){var on=get().indexOf(id)>=0;b.textContent=on?"★ Dans mes clubs":"☆ Suivre ce club";b.setAttribute("aria-pressed",on);a.hidden=!on}'
+    . 'try{paint();p.hidden=false;b.addEventListener("click",function(){var v=get(),i=v.indexOf(id);if(i<0)v.push(id);else v.splice(i,1);localStorage.setItem("tb-fav",JSON.stringify(v));paint()})}catch(e){}})();</script>';
 }
 
 /* ───────────── Page d'un sport ───────────── */

@@ -568,7 +568,7 @@ function tb_seo_layout(array $d, array $sports, array $o): string {
   $url = TB_SEO_BASE . $o['path'];
   $title = tb_h($o['title']);
   $desc = tb_h($o['description']);
-  $nav = '';
+  $nav = '<a href="/clubs"' . (($o['path'] ?? '') === '/clubs' ? ' aria-current="page"' : '') . '>Clubs</a>';
   foreach ($sports as $s) {
     $cur = ($o['sport'] ?? '') === $s['key'] ? ' aria-current="page"' : '';
     $nav .= '<a href="' . tb_h($s['url']) . '"' . $cur . '>' . tb_h($s['name']) . '</a>';
@@ -951,6 +951,42 @@ function tb_seo_sport_page(array $d, string $slug): ?string {
     'jsonld' => [$page, tb_ld_crumbs($crumbs)]]);
 }
 
+/* ───────────── Page « Tous les clubs » (hub) ─────────────
+ * Un seul club entre dans tb_seo_clubs() avec une seule visite dans les stats : il n'y a aucun lien entre les fiches club.
+ * Cette page les réunit toutes, groupées par sport, pour servir de point d'entrée depuis le menu principal. */
+
+function tb_seo_clubs_page(array $d): string {
+  $sports = tb_seo_sports($d);
+  $clubs = tb_seo_clubs($d);
+  $groups = [];
+  foreach ($sports as $s) {
+    if (in_array($s['key'], ['amateur', 'amateurf'], true)) continue;   // pages à part, sans fiches club propres
+    $inSport = array_values(array_filter($clubs, fn($x) => ($x['sport'] ?? '') === $s['key']));
+    if ($inSport) $groups[] = ['name' => $s['name'], 'clubs' => $inSport];
+  }
+
+  $title = tb_cut('Tous les clubs bretons suivis par Tribune Breizh', 56) . ' | Tribune Breizh';
+  $desc = tb_cut('La liste de tous les clubs amateurs et pros de Bretagne suivis par Tribune Breizh, par sport : football, rugby, handball, basket, volley.', 158);
+  $crumbs = [['Accueil', '/'], ['Tous les clubs', '/clubs']];
+
+  $b = tb_crumbs($crumbs) . '<h1>Tous les clubs</h1><p class="sub">' . tb_h(count($clubs) . ' clubs bretons suivis, ville par ville.') . '</p>';
+  foreach ($groups as $g) {
+    $b .= '<section><h2>' . tb_h($g['name']) . '</h2><ul class="cl">';
+    foreach ($g['clubs'] as $x) {
+      $b .= '<li' . (tb_is_hist($x) ? ' class="tb-h"' : '') . '><a href="' . tb_h($x['url']) . '">' . tb_h($x['n']) . '</a><span class="det">' . tb_h(trim(($x['city'] ?? '') . (!empty($x['lg']) ? ' · ' . $x['lg'] : ''), ' ·')) . '</span></li>';
+    }
+    $b .= '</ul></section>';
+  }
+
+  $items = [];
+  foreach ($clubs as $i => $x) $items[] = ['@type' => 'ListItem', 'position' => $i + 1, 'url' => TB_SEO_BASE . $x['url'], 'name' => $x['n']];
+  $page = ['@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => 'Tous les clubs bretons', 'url' => TB_SEO_BASE . '/clubs', 'description' => $desc, 'inLanguage' => 'fr',
+    'isPartOf' => ['@type' => 'WebSite', 'name' => 'Tribune Breizh', 'url' => TB_SEO_BASE . '/']];
+  if ($items) $page['mainEntity'] = ['@type' => 'ItemList', 'itemListElement' => $items];
+
+  return tb_seo_layout($d, $sports, ['path' => '/clubs', 'title' => $title, 'description' => $desc, 'body' => $b, 'jsonld' => [$page, tb_ld_crumbs($crumbs)]]);
+}
+
 /* ───────────── Page du foot amateur ───────────── */
 
 /** Vainqueur d'un match de Coupe de France : 1 = premier nommé, 2 = second, 0 = inconnu. Tirs au but lus dans le 5e champ (« tab 4-3 »). */
@@ -1323,7 +1359,7 @@ function tb_seo_home_matches(array $d, ?int $now = null): string {
 
 function tb_seo_urls(array $d): array {
   // Les mentions légales portent un « noindex » : volontairement absentes du sitemap (une page noindex dans un sitemap est signalée comme erreur par la Search Console)
-  $urls = [['/', 'daily', null]];
+  $urls = [['/', 'daily', null], ['/clubs', 'daily', null]];
   foreach (tb_seo_sports($d) as $s) $urls[] = [$s['url'], 'daily', null];
   foreach (tb_seo_events($d) as $e) $urls[] = [$e['url'], !empty($e['archived']) ? 'yearly' : 'daily', !empty($e['archived']) ? ($e['snapshot_at'] ?? null) : null];
   foreach (tb_seo_clubs($d) as $c) $urls[] = [$c['url'], 'daily', null];
@@ -1398,6 +1434,7 @@ function tb_seo_footer(): string {
     return '<nav class="tb-seo" aria-label="Pages par sport et par club"><style>' . $css . '</style>'
       . tb_seo_home_matches($d)
       . '<h2>Le sport breton, club par club</h2>'
+      . '<p><a href="/clubs"><strong>Tous les clubs</strong></a></p>'
       . '<p><strong>Par sport</strong> : ' . $sep($sports) . '</p>'
       . ($events ? '<p><strong>Événements</strong> : ' . $sep($events) . '</p>' : '')
       . '<p><strong>Par club</strong> : ' . $clubs . '</p><script>' . $js . '</script></nav>';

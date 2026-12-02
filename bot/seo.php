@@ -1034,6 +1034,71 @@ function tb_seo_calendrier_page(array $d): string {
   return tb_seo_layout($d, $sports, ['path' => '/calendrier', 'title' => $title, 'description' => $desc, 'body' => $b, 'jsonld' => [$page, tb_ld_crumbs($crumbs)]]);
 }
 
+/* ───────────── Page « Tous les liens » (/lien) ─────────────
+ * Point d'entrée unique pour le lien en bio Instagram/Facebook (un seul lien possible en bio sur Instagram) :
+ * une petite page de boutons vers les pages les plus utiles du site. Ajoutée le 2 décembre 2026 à la demande
+ * de Ronan, à la place d'un service externe (Linktree) : tout reste sur le domaine, donc visible dans les
+ * statistiques du site. Volontairement hors du menu principal, du sitemap et des moteurs de recherche
+ * (page utilitaire, pas un contenu éditorial) : noindex, pas de lien entrant depuis les autres pages. */
+
+function tb_seo_lien_page(array $d): string {
+  $sports = tb_seo_sports($d);
+  $buttons = [
+    ['Calendrier des grands rendez-vous', '/calendrier', 'Les prochaines grandes affiches, coupes et événements à ne pas manquer.'],
+    ['Tous les clubs', '/clubs', 'Toutes les fiches club, sport par sport.'],
+    ['Foot amateur : résultats & classements', '/sport/foot-amateur', 'N1, N2, Régional et Coupe de France.'],
+    ['Notifications pour ton club', '/#monclub', 'Choisis tes clubs favoris et sois prévenu à chaque résultat.'],
+    ['Accueil du site', '/', 'Toute l\'actualité du sport breton, club par club.'],
+  ];
+  $icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 60'%3E%3Crect width='90' height='60' fill='%23121417'/%3E%3Crect y='6.67' width='90' height='6.67' fill='%23fff'/%3E%3Crect y='20' width='90' height='6.67' fill='%23fff'/%3E%3Crect y='33.33' width='90' height='6.67' fill='%23fff'/%3E%3Crect y='46.67' width='90' height='6.67' fill='%23fff'/%3E%3Crect width='40' height='33.33' fill='%23fff'/%3E%3C/svg%3E";
+  $btns = '';
+  foreach ($buttons as [$label, $href, $note]) {
+    $btns .= '<a class="lien-btn" href="' . tb_h($href) . '"><span class="lien-lbl">' . tb_h($label) . '</span><span class="lien-note">' . tb_h($note) . '</span></a>';
+  }
+  $title = tb_h('Tribune Breizh · tous les liens');
+  return '<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>' . $title . '</title>
+<meta name="robots" content="noindex,follow">
+<meta property="og:title" content="' . $title . '">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Tribune Breizh">
+<meta name="theme-color" content="#121417">
+<link rel="preload" href="/fonts/big-shoulders-display.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/archivo.woff" as="font" type="font/woff" crossorigin>
+<link rel="icon" href="' . $icon . '">
+<style>
+@font-face{font-family:"Big Shoulders Display";src:url(/fonts/big-shoulders-display.woff) format("woff");font-weight:400 800;font-display:swap}
+@font-face{font-family:Archivo;src:url(/fonts/archivo.woff) format("woff");font-weight:400 800;font-display:swap}
+:root{--bg:#121417;--fg:#fff;--accent:#ff4d63;--muted:#9aa1a9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Archivo,system-ui,sans-serif;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:40px 20px 60px}
+.brand{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:1.9rem;text-transform:uppercase;letter-spacing:.02em;color:var(--fg);text-decoration:none;margin-bottom:6px}
+.brand em{color:var(--accent);font-style:normal}
+.tag{color:var(--muted);font-size:.85rem;margin:0 0 28px;text-align:center}
+.links{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}
+.lien-btn{display:flex;flex-direction:column;gap:3px;background:#1c1f24;border:1px solid #2a2e35;border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--fg);transition:border-color .15s,background .15s}
+.lien-btn:active{background:#22262c;border-color:var(--accent)}
+.lien-lbl{font-weight:700;font-size:1.02rem}
+.lien-note{color:var(--muted);font-size:.82rem}
+.foot{margin-top:36px;color:var(--muted);font-size:.78rem;text-align:center}
+.foot a{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="brand" href="/">Tribune <em>Breizh</em></a>
+<p class="tag">Le sport breton, club par club</p>
+<div class="links">' . $btns . '</div>
+<p class="foot"><a href="/mentions-legales.html">Mentions légales</a></p>
+</body>
+</html>
+';
+}
+
 /* ───────────── Page du foot amateur ───────────── */
 
 /** Vainqueur d'un match de Coupe de France : 1 = premier nommé, 2 = second, 0 = inconnu. Tirs au but lus dans le 5e champ (« tab 4-3 »). */

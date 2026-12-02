@@ -554,12 +554,19 @@ th:nth-child(2),td:nth-child(2){text-align:left}tr.me{background:var(--hl);font-
 .tn{color:var(--muted);font-size:.85rem;margin:8px 0 0}
 ul.cl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
 ul.cl li{background:var(--chip);border-radius:6px;padding:8px 10px}ul.cl a{font-weight:700}
-footer.foot{border-top:1px solid var(--line);padding:18px 0 32px;color:var(--muted);font-size:.85rem}footer.foot a{color:var(--muted)}
+footer.foot{border-top:1px solid var(--line);padding:18px 0 32px;color:var(--muted);font-size:.85rem}footer.foot a{color:var(--muted)}footer.foot p{margin:0}
 @media (max-width:520px){dl.facts{grid-template-columns:1fr;gap:0}dl.facts dd{margin-bottom:8px}}
 .tb-h{display:none}.tb-hist .tb-h{display:revert}
 table.tl th,table.tl td{text-align:left}
 .ai{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
 .ai::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent)}
+.tb-social{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tb-social a{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:.82rem;text-decoration:none;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 11px}
+.tb-social a:hover{border-color:var(--accent);color:var(--accent)}
+.tb-social svg{width:17px;height:17px;flex:none}
+footer.foot .tb-social{margin:10px 0 0}
+footer.foot .tb-social a{padding:5px 12px 5px 9px;font-size:.78rem}
+footer.foot .tb-social svg{width:15px;height:15px}
 CSS;
 
 function tb_seo_layout(array $d, array $sports, array $o): string {
@@ -614,7 +621,7 @@ function tb_seo_layout(array $d, array $sports, array $o): string {
 <main class="wrap">
 ' . $o['body'] . '
 </main>
-<footer class="foot"><div class="wrap"><a href="/">Tribune Breizh · le sport breton, club par club</a> · <a href="https://www.instagram.com/tribunebreizh/" rel="noopener" target="_blank">Suivez-nous sur Instagram</a> · <a href="https://www.facebook.com/share/1C9Eaki1Mg/?mibextid=wwXIfr" rel="noopener" target="_blank">Facebook</a> · Mis à jour le ' . tb_h(date('d/m/Y', strtotime($d['updated']))) . ' · <a href="/mentions-legales.html">Mentions légales</a></div></footer>
+<footer class="foot"><div class="wrap"><p><a href="/">Tribune Breizh · le sport breton, club par club</a> · Mis à jour le ' . tb_h(date('d/m/Y', strtotime($d['updated']))) . ' · <a href="/mentions-legales.html">Mentions légales</a></p>' . tb_social_links() . '</div></footer>
 </body>
 </html>
 ';
@@ -769,7 +776,7 @@ function tb_seo_club_page(array $d, string $slug): ?string {
   $done = [$c['url'] => true];   // pas de lien vers la page où l'on est déjà
   if ($place !== '') $b .= '<p class="tb-place"><strong>' . tb_h((string)($c['r'] ?? '')) . '</strong> ' . tb_h((string)($c['pts'] ?? '')) . '</p>';
   if (!empty($c['id'])) $b .= tb_follow_button((string)$c['id']);
-  $b .= '<p class="tn"><a href="https://www.instagram.com/tribunebreizh/" rel="noopener" target="_blank">Suivez Tribune Breizh sur Instagram</a></p>';
+  $b .= tb_social_links();
   if (!empty($c['nxt'])) {
     $b .= '<section><h2>Prochains matchs</h2>' . tb_next_list($c['nxt'], $me);
     $mine = array_filter(tb_seo_matches($d), fn($m) => isset($me[tb_slug($m['home'])]) || isset($me[tb_slug($m['away'])]));
@@ -837,6 +844,16 @@ function tb_follow_button(string $id): string {
     . 'function get(){var v=JSON.parse(localStorage.getItem("tb-fav")||"[]");return Array.isArray(v)?v:[]}'
     . 'function paint(){var on=get().indexOf(id)>=0;b.textContent=on?"★ Dans mes clubs":"☆ Suivre ce club";b.setAttribute("aria-pressed",on);a.hidden=!on}'
     . 'try{paint();p.hidden=false;b.addEventListener("click",function(){var v=get(),i=v.indexOf(id);if(i<0)v.push(id);else v.splice(i,1);localStorage.setItem("tb-fav",JSON.stringify(v));paint()})}catch(e){}})();</script>';
+}
+
+/** Boutons « Instagram / Facebook », mêmes icônes et mêmes adresses que le pied de la page d'accueil (src/index.html). */
+function tb_social_links(): string {
+  $insta = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
+  $fb = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.5c0-.7.2-1 1.2-1H17V2h-2.6C11.5 2 10 3.700 10 6.200V8H7.500v3.500H10V22h4V11.500h2.800L17.300 8z"/></svg>';
+  return '<div class="tb-social">'
+    . '<a href="https://www.instagram.com/tribunebreizh/" rel="noopener" target="_blank">' . $insta . '<span>Instagram</span></a>'
+    . '<a href="https://www.facebook.com/share/1C9Eaki1Mg/?mibextid=wwXIfr" rel="noopener" target="_blank">' . $fb . '<span>Facebook</span></a>'
+    . '</div>';
 }
 
 /* ───────────── Page d'un sport ───────────── */

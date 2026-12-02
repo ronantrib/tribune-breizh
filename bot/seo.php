@@ -614,7 +614,7 @@ function tb_seo_layout(array $d, array $sports, array $o): string {
 <main class="wrap">
 ' . $o['body'] . '
 </main>
-<footer class="foot"><div class="wrap"><a href="/">Tribune Breizh · le sport breton, club par club</a> · <a href="https://www.instagram.com/tribunebreizh/" rel="noopener" target="_blank">Suivez-nous sur Instagram</a> · Mis à jour le ' . tb_h(date('d/m/Y', strtotime($d['updated']))) . ' · <a href="/mentions-legales.html">Mentions légales</a></div></footer>
+<footer class="foot"><div class="wrap"><a href="/">Tribune Breizh · le sport breton, club par club</a> · <a href="https://www.instagram.com/tribunebreizh/" rel="noopener" target="_blank">Suivez-nous sur Instagram</a> · <a href="https://www.facebook.com/share/1C9Eaki1Mg/?mibextid=wwXIfr" rel="noopener" target="_blank">Facebook</a> · Mis à jour le ' . tb_h(date('d/m/Y', strtotime($d['updated']))) . ' · <a href="/mentions-legales.html">Mentions légales</a></div></footer>
 </body>
 </html>
 ';
@@ -769,6 +769,7 @@ function tb_seo_club_page(array $d, string $slug): ?string {
   $done = [$c['url'] => true];   // pas de lien vers la page où l'on est déjà
   if ($place !== '') $b .= '<p class="tb-place"><strong>' . tb_h((string)($c['r'] ?? '')) . '</strong> ' . tb_h((string)($c['pts'] ?? '')) . '</p>';
   if (!empty($c['id'])) $b .= tb_follow_button((string)$c['id']);
+  $b .= '<p class="tn"><a href="https://www.instagram.com/tribunebreizh/" rel="noopener" target="_blank">Suivez Tribune Breizh sur Instagram</a></p>';
   if (!empty($c['nxt'])) {
     $b .= '<section><h2>Prochains matchs</h2>' . tb_next_list($c['nxt'], $me);
     $mine = array_filter(tb_seo_matches($d), fn($m) => isset($me[tb_slug($m['home'])]) || isset($me[tb_slug($m['away'])]));

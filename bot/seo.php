@@ -560,7 +560,9 @@ footer.foot{border-top:1px solid var(--line);padding:18px 0 32px;color:var(--mut
 table.tl th,table.tl td{text-align:left}
 .ai{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
 .ai::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent)}
-.tb-social{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tb-social{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
+.tb-social-lbl{font-weight:700;font-size:.82rem;color:var(--muted)}
+footer.foot .tb-social-lbl{font-size:.78rem}
 .tb-social a{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:.82rem;text-decoration:none;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 11px}
 .tb-social a:hover{border-color:var(--accent);color:var(--accent)}
 .tb-social svg{width:17px;height:17px;flex:none}
@@ -850,7 +852,7 @@ function tb_follow_button(string $id): string {
 function tb_social_links(): string {
   $insta = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
   $fb = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.5c0-.7.2-1 1.2-1H17V2h-2.6C11.5 2 10 3.700 10 6.200V8H7.500v3.500H10V22h4V11.500h2.800L17.300 8z"/></svg>';
-  return '<div class="tb-social">'
+  return '<div class="tb-social"><span class="tb-social-lbl">Nous suivre sur :</span>'
     . '<a href="https://www.instagram.com/tribunebreizh/" rel="noopener" target="_blank">' . $insta . '<span>Instagram</span></a>'
     . '<a href="https://www.facebook.com/share/1C9Eaki1Mg/?mibextid=wwXIfr" rel="noopener" target="_blank">' . $fb . '<span>Facebook</span></a>'
     . '</div>';

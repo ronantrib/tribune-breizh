@@ -569,6 +569,7 @@ function tb_seo_layout(array $d, array $sports, array $o): string {
   $title = tb_h($o['title']);
   $desc = tb_h($o['description']);
   $nav = '<a href="/clubs"' . (($o['path'] ?? '') === '/clubs' ? ' aria-current="page"' : '') . '>Clubs</a>';
+  $nav .= '<a href="/calendrier"' . (($o['path'] ?? '') === '/calendrier' ? ' aria-current="page"' : '') . '>Calendrier</a>';
   foreach ($sports as $s) {
     $cur = ($o['sport'] ?? '') === $s['key'] ? ' aria-current="page"' : '';
     $nav .= '<a href="' . tb_h($s['url']) . '"' . $cur . '>' . tb_h($s['name']) . '</a>';
@@ -987,6 +988,52 @@ function tb_seo_clubs_page(array $d): string {
   return tb_seo_layout($d, $sports, ['path' => '/clubs', 'title' => $title, 'description' => $desc, 'body' => $b, 'jsonld' => [$page, tb_ld_crumbs($crumbs)]]);
 }
 
+/* ───────────── Page « Calendrier des grands rendez-vous » (hub) ─────────────
+ * Réunit, dans l'ordre chronologique, les grandes affiches déjà repérées par le site (tb_seo_matches : coupes,
+ * derbys, affiches mises en avant dans AGENDA — chacune a déjà sa page /match/…) et les événements en cours
+ * (tb_seo_events : Route du Rhum et future éditions — page /evenement/…). Ne crée aucune nouvelle donnée :
+ * cette page est une vitrine sur ce qui existe déjà ailleurs sur le site, pour qu'on puisse le voir venir. */
+
+function tb_seo_calendrier_page(array $d): string {
+  $sports = tb_seo_sports($d);
+  $items = [];
+  foreach (tb_seo_matches($d) as $m) {
+    $comp = trim((string)preg_replace('/\s*·\s*\d{1,2}\s+ou\s+\d{1,2}\s+\p{L}+/u', '', $m['comp']));
+    $items[] = ['date' => $m['date'], 'time' => $m['time'], 'name' => $m['name'], 'label' => tb_match_when($m), 'comp' => $comp, 'url' => $m['url']];
+  }
+  $today = (new DateTime())->setTimezone(new DateTimeZone('Europe/Paris'))->format('Y-m-d');
+  foreach (tb_seo_events($d) as $e) {
+    if (!empty($e['archived']) || empty($e['start']) || !strtotime((string)$e['start'])) continue;   // une archive est un événement terminé
+    $ref = (string)($e['fin'] ?: $e['start']);   // déjà fini (fin passée, ou pas de fin et départ passé) : plus un « rendez-vous à venir »
+    if (substr($ref, 0, 10) < $today) continue;
+    $label = tb_fr_date(strtotime((string)$e['start']));
+    if (!empty($e['fin']) && strtotime((string)$e['fin'])) $label .= ' → ' . tb_fr_date(strtotime((string)$e['fin']), false);
+    $items[] = ['date' => substr((string)$e['start'], 0, 10), 'time' => '', 'name' => (string)$e['name'], 'label' => $label, 'comp' => 'Voile', 'url' => (string)$e['url']];
+  }
+  usort($items, fn($a, $b) => [$a['date'], $a['time']] <=> [$b['date'], $b['time']]);
+
+  $title = tb_cut('Calendrier des grands rendez-vous sportifs bretons', 56) . ' | Tribune Breizh';
+  $desc = tb_cut('Les prochains grands rendez-vous du sport breton à ne pas manquer : coupes, derbys, grandes affiches et événements, avec leurs dates.', 158);
+  $crumbs = [['Accueil', '/'], ['Calendrier', '/calendrier']];
+
+  $b = tb_crumbs($crumbs) . '<h1>Calendrier des grands rendez-vous</h1><p class="sub">Les prochaines grandes affiches et événements du sport breton, dans l\'ordre.</p>';
+  if (!$items) {
+    $b .= '<section><p>Aucun grand rendez-vous annoncé pour le moment. Revenez bientôt.</p></section>';
+  } else {
+    $b .= '<section><ul class="games">';
+    foreach ($items as $it) $b .= '<li><a href="' . tb_h($it['url']) . '">' . tb_h($it['name']) . '</a><span class="det">' . tb_h(ucfirst($it['label']) . ' · ' . $it['comp']) . '</span></li>';
+    $b .= '</ul></section>';
+  }
+
+  $itemsLd = [];
+  foreach ($items as $i => $it) $itemsLd[] = ['@type' => 'ListItem', 'position' => $i + 1, 'url' => TB_SEO_BASE . $it['url'], 'name' => $it['name']];
+  $page = ['@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => 'Calendrier des grands rendez-vous bretons', 'url' => TB_SEO_BASE . '/calendrier', 'description' => $desc, 'inLanguage' => 'fr',
+    'isPartOf' => ['@type' => 'WebSite', 'name' => 'Tribune Breizh', 'url' => TB_SEO_BASE . '/']];
+  if ($itemsLd) $page['mainEntity'] = ['@type' => 'ItemList', 'itemListElement' => $itemsLd];
+
+  return tb_seo_layout($d, $sports, ['path' => '/calendrier', 'title' => $title, 'description' => $desc, 'body' => $b, 'jsonld' => [$page, tb_ld_crumbs($crumbs)]]);
+}
+
 /* ───────────── Page du foot amateur ───────────── */
 
 /** Vainqueur d'un match de Coupe de France : 1 = premier nommé, 2 = second, 0 = inconnu. Tirs au but lus dans le 5e champ (« tab 4-3 »). */
@@ -1359,7 +1406,7 @@ function tb_seo_home_matches(array $d, ?int $now = null): string {
 
 function tb_seo_urls(array $d): array {
   // Les mentions légales portent un « noindex » : volontairement absentes du sitemap (une page noindex dans un sitemap est signalée comme erreur par la Search Console)
-  $urls = [['/', 'daily', null], ['/clubs', 'daily', null]];
+  $urls = [['/', 'daily', null], ['/clubs', 'daily', null], ['/calendrier', 'daily', null]];
   foreach (tb_seo_sports($d) as $s) $urls[] = [$s['url'], 'daily', null];
   foreach (tb_seo_events($d) as $e) $urls[] = [$e['url'], !empty($e['archived']) ? 'yearly' : 'daily', !empty($e['archived']) ? ($e['snapshot_at'] ?? null) : null];
   foreach (tb_seo_clubs($d) as $c) $urls[] = [$c['url'], 'daily', null];
@@ -1434,7 +1481,7 @@ function tb_seo_footer(): string {
     return '<nav class="tb-seo" aria-label="Pages par sport et par club"><style>' . $css . '</style>'
       . tb_seo_home_matches($d)
       . '<h2>Le sport breton, club par club</h2>'
-      . '<p><a href="/clubs"><strong>Tous les clubs</strong></a></p>'
+      . '<p><a href="/clubs"><strong>Tous les clubs</strong></a> · <a href="/calendrier"><strong>Calendrier des grands rendez-vous</strong></a></p>'
       . '<p><strong>Par sport</strong> : ' . $sep($sports) . '</p>'
       . ($events ? '<p><strong>Événements</strong> : ' . $sep($events) . '</p>' : '')
       . '<p><strong>Par club</strong> : ' . $clubs . '</p><script>' . $js . '</script></nav>';

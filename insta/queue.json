@@ -1251,6 +1251,39 @@
       "caption": "⚽ 2 sur 2 : Rennes (@staderennaisfc) a remporté les deux derbys de la saison 2025-2026 face à Brest (@stadebrestois29), 3-1 puis 4-3.\nRendez-vous dimanche 6 décembre à 17h15 au Roazhon Park, pour la 13e journée de Ligue 1 (Ligue 1+).\nBrest arrive avec 4 victoires de suite en championnat, sans encaisser de but.\nQuel score voyez-vous pour ce derby ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #Breizh #FootballBretagne #FootBreton #Ligue1"
     },
     {
+      "id": "2026-12-02-quiz",
+      "at": "2026-12-02T17:22+01:00",
+      "type": "feed",
+      "caption": "Un derby breton se cache dans notre quiz du mercredi !\nLa question : le 10 septembre 1983, sur quel score s'est achevé le premier derby entre le Stade Rennais et le Stade Brestois dans l'élite ?\nDites-nous en commentaire ce que vous pensez ! Réponse ce soir en story.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootballBretagne #FootBreton #Bretagne",
+      "cards": [
+        {
+          "kicker": "Le quiz du mercredi",
+          "title": "Rennes-Brest 1983 : quel score au 1er derby dans l'élite ?",
+          "lines": [
+            "Réponse ce soir en story."
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02-story-quiz",
+      "at": "2026-12-02T20:43+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "La réponse du quiz",
+          "title": "1-1",
+          "lines": [
+            "Le 10 septembre 1983, le premier derby entre les deux clubs dans l'élite s'est achevé sur un nul devant 21 334 spectateurs."
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
       "id": "2026-12-07-story-joueur",
       "at": "2026-12-07T20:30+01:00",
       "type": "story",

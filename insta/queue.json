@@ -1347,43 +1347,43 @@
       }
     },
     {
-     "id": "2026-12-01-club-lorient",
-     "at": "2026-12-01T12:38+01:00",
-     "type": "feed",
-     "caption": "Où en est le FC Lorient @fclorient ? Le club est 12e de Ligue 1 avec 16 points après 12 journées. Battu 2-0 sur le terrain du Paris SG samedi 28 novembre, il se déplace à Strasbourg samedi 5 décembre à 20h45 (Ligue 1+).\n\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FCLorient #Ligue1 #FootBreton",
-     "cards": [
-      {
-       "kicker": "Où en est le FC Lorient ?",
-       "title": "FC Lorient",
-       "lines": [
-        "12e de Ligue 1 avec 16 points après 12 journées."
-       ],
-       "rows": [
-        [
-         "Dernier",
-         "Paris SG (extérieur)",
-         "défaite 2-0"
-        ],
-        [
-         "Précédent",
-         "Rennes (domicile)",
-         "nul 1-1"
-        ],
-        [
-         "Avant",
-         "Le Havre (extérieur)",
-         "victoire 2-0"
-        ],
-        [
-         "Prochain",
-         "Strasbourg (extérieur)",
-         "sam. 5 déc., 20h45 · Ligue 1+"
-        ]
-       ],
-       "color": "foot",
-       "foot": "breizh.tribuneouest.fr"
-      }
-     ]
+      "id": "2026-12-01-club-lorient",
+      "at": "2026-12-01T12:38+01:00",
+      "type": "feed",
+      "caption": "Où en est le FC Lorient @fclorient ? Le club est 12e de Ligue 1 avec 16 points après 12 journées. Battu 2-0 sur le terrain du Paris SG samedi 28 novembre, il se déplace à Strasbourg samedi 5 décembre à 20h45 (Ligue 1+).\n\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FCLorient #Ligue1 #FootBreton",
+      "cards": [
+        {
+          "kicker": "Où en est le FC Lorient ?",
+          "title": "FC Lorient",
+          "lines": [
+            "12e de Ligue 1 avec 16 points après 12 journées."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Paris SG (extérieur)",
+              "défaite 2-0"
+            ],
+            [
+              "Précédent",
+              "Rennes (domicile)",
+              "nul 1-1"
+            ],
+            [
+              "Avant",
+              "Le Havre (extérieur)",
+              "victoire 2-0"
+            ],
+            [
+              "Prochain",
+              "Strasbourg (extérieur)",
+              "sam. 5 déc., 20h45 · Ligue 1+"
+            ]
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
     },
     {
       "id": "2026-12-01-anniv",
@@ -1401,6 +1401,15 @@
           "color": "foot"
         }
       ]
+    },
+    {
+      "id": "2026-12-02-fb-libre",
+      "at": "2026-12-02T12:38+01:00",
+      "type": "facebook",
+      "facebook": {
+        "message": "🏀 Fougères, trois Trophées Coupe de France d'affilée\nLe Pays de Fougères Basket a remporté le Trophée Coupe de France en 2022, 2023 et 2024.\nLe club est né en 2009 de la réunion de clubs de Fougères et de Luitré.\nIl évolue cette saison en NM1 (poule B), à la salle Justy-Specker.\nAvez-vous un souvenir de ces trois sacres ?\nLa suite sur le site : https://breizh.tribuneouest.fr/club/pays-de-fougeres-basket\n#TribuneBreizh",
+        "link": "https://breizh.tribuneouest.fr/club/pays-de-fougeres-basket"
+      }
     },
     {
       "id": "2026-12-07-story-joueur",

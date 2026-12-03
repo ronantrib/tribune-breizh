@@ -1,102 +1,6 @@
 {
   "posts": [
     {
-      "id": "2026-11-25-story-rhum-matin",
-      "at": "2026-11-25T09:17+01:00",
-      "type": "story",
-      "cards": [
-        {
-          "kicker": "Route du Rhum",
-          "title": "Le pointage du matin",
-          "lines": [
-            "Pointage du mardi 24 novembre à 6h35 et à 7h (heure de Paris)."
-          ],
-          "rows": [
-            [
-              "10e",
-              "Frédéric Mailhos",
-              "Vintage mono · à 246 milles de l'arrivée"
-            ],
-            [
-              "9e",
-              "Gilles Colubi",
-              "Vintage mono · à 193 milles de l'arrivée"
-            ],
-            [
-              "11e",
-              "Rémy Gérin",
-              "Vintage mono · à 731 milles de l'arrivée"
-            ],
-            [
-              "40e",
-              "Yohan Bertrand",
-              "Class40 · à 62 milles de l'arrivée"
-            ],
-            [
-              "37e",
-              "Goulven Marie",
-              "Class40 · arrivé le dimanche 22 novembre à 22h26"
-            ]
-          ],
-          "color": "voile",
-          "foot": "breizh.tribuneouest.fr"
-        }
-      ]
-    },
-    {
-      "id": "2026-11-25-fb-libre",
-      "at": "2026-11-25T12:47+01:00",
-      "type": "facebook",
-      "facebook": {
-        "message": "🤔 Le saviez-vous ? Le jour où Rennes a fait tomber le PSG.\nLe 27 avril 2019, au Stade de France, le Stade Rennais a battu le Paris Saint-Germain en finale de la Coupe de France.\nMené après les buts de Dani Alves (13e) et de Neymar (21e), il a arraché la prolongation (2-2) avant de s'imposer 6-5 aux tirs au but : son premier titre dans l'épreuve depuis 1971.\nÉtiez-vous au Stade de France ce soir-là ?\nLa suite sur le site : https://breizh.tribuneouest.fr/sport/football\n#TribuneBreizh #StadeRennais",
-        "link": "https://breizh.tribuneouest.fr/sport/football",
-        "image": "none"
-      }
-    },
-    {
-      "id": "2026-11-25-affiche",
-      "at": "2026-11-25T13:04+01:00",
-      "type": "carousel",
-      "caption": "⚽ 2 confrontations en Coupe de France, 2 qualifications pour Vannes !\nDerby breton au 8e tour : Vannes OC (@vannesoc) reçoit Concarneau (@usconcarneau) samedi 28 novembre à 19h, au stade de la Rabine.\nLes deux clubs se sont affrontés en Coupe de France en 2022-2023 (1-1, Vannes qualifié aux tirs au but, 6-5) et le 6 janvier 2007 (3-2 pour Vannes).\nConcarneau peut-il prendre sa revanche ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBretagne #FootBreton #FootballBretagne #VannesOC",
-      "visuels": [
-        "derby",
-        "face"
-      ]
-    },
-    {
-      "id": "2026-11-25-quiz",
-      "at": "2026-11-25T17:34+01:00",
-      "type": "feed",
-      "caption": "Un petit quiz pour votre mercredi, côté football breton !\nLa question : en quelle année le Stade Rennais avait-il remporté la Coupe de France pour la dernière fois avant son sacre de 2019 face au PSG ?\nDites-nous en commentaire ce que vous pensez ! Réponse ce soir en story.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootballBretagne #Ligue1 #Bretagne",
-      "cards": [
-        {
-          "kicker": "Le quiz du mercredi",
-          "title": "Rennes en Coupe de France : dernier titre avant 2019 ?",
-          "lines": [
-            "Réponse ce soir en story."
-          ],
-          "color": "foot",
-          "foot": "breizh.tribuneouest.fr"
-        }
-      ]
-    },
-    {
-      "id": "2026-11-25-story-quiz",
-      "at": "2026-11-25T20:21+01:00",
-      "type": "story",
-      "cards": [
-        {
-          "kicker": "La réponse du quiz",
-          "title": "1971",
-          "lines": [
-            "Le 27 avril 2019, Rennes a battu le PSG aux tirs au but (6-5) en finale : son premier titre dans l'épreuve depuis 1971."
-          ],
-          "color": "foot",
-          "foot": "breizh.tribuneouest.fr"
-        }
-      ]
-    },
-    {
       "id": "2026-11-26-fb-regional",
       "at": "2026-11-26T12:29+01:00",
       "type": "facebook",
@@ -1292,6 +1196,52 @@
         "link": "https://breizh.tribuneouest.fr/sport/foot-amateur"
       },
       "image": "none"
+    },
+    {
+      "id": "2026-12-03-libre",
+      "at": "2026-12-03T20:11+01:00",
+      "type": "carousel",
+      "caption": "🚴 2 étapes du Tour de France 2027 passeront par la Bretagne !\nMercredi 7 juillet 2027, la 5e étape ira de Pontorson à Plumelec (178 km), avec la côte de Cadoudal gravie deux fois et l'arrivée à son sommet.\nJeudi 8 juillet 2027, le peloton partira de Vannes pour rejoindre Angers (193 km).\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #Breizh #Cyclisme #CyclismeBreton #TourDeFrance",
+      "cards": [
+        {
+          "kicker": "Tour de France 2027",
+          "title": "2 étapes passent en Bretagne",
+          "lines": [
+            "Les mercredi 7 et jeudi 8 juillet 2027."
+          ],
+          "color": "velo",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Mercredi 7 juillet 2027",
+          "title": "Pontorson → Plumelec",
+          "lines": [
+            "5e étape, 178 km.",
+            "Par Combourg, Bécherel, Saint-Méen-le-Grand, Ploërmel et Sérent."
+          ],
+          "color": "velo",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Le final",
+          "title": "La côte de Cadoudal",
+          "lines": [
+            "Gravie deux fois dans une boucle finale de 13 km, avec l'arrivée au sommet."
+          ],
+          "color": "velo",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Jeudi 8 juillet 2027",
+          "title": "Vannes → Angers",
+          "lines": [
+            "6e étape, 193 km, par Questembert, Rochefort-en-Terre et Redon.",
+            "Une étape pour les sprinteurs."
+          ],
+          "color": "velo",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
     },
     {
       "id": "2026-12-07-story-joueur",

@@ -1198,6 +1198,45 @@
       "image": "none"
     },
     {
+     "id": "2026-12-03-club-vannes",
+     "at": "2026-12-03T12:52+01:00",
+     "type": "feed",
+     "caption": "Où en est le RC Vannes @rugbyclubvannes ? Le club est 14e du Top 14 avec 11 points après 10 journées. Après le match nul arraché au Stade Français (28-28) samedi 28 novembre, il reçoit Bayonne samedi 5 décembre à 16h35 au stade de la Rabine (Canal+ Live).\n\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #RugbyBretagne #Rugby #Vannes",
+     "cards": [
+      {
+       "kicker": "Où en est le RC Vannes ?",
+       "title": "RC Vannes",
+       "lines": [
+        "14e du Top 14 avec 11 points après 10 journées."
+       ],
+       "rows": [
+        [
+         "Dernier",
+         "Stade Français (extérieur)",
+         "nul 28-28"
+        ],
+        [
+         "Précédent",
+         "Bordeaux-Bègles",
+         "victoire 23-14"
+        ],
+        [
+         "Avant",
+         "Lyon (extérieur)",
+         "défaite 48-25"
+        ],
+        [
+         "Prochain",
+         "Bayonne (domicile)",
+         "sam. 5 déc., 16h35 · Canal+ Live"
+        ]
+       ],
+       "color": "rugby",
+       "foot": "breizh.tribuneouest.fr"
+      }
+     ]
+    },
+    {
       "id": "2026-12-03-libre",
       "at": "2026-12-03T20:11+01:00",
       "type": "carousel",

@@ -1284,6 +1284,16 @@
       ]
     },
     {
+      "id": "2026-12-03-fb-regional",
+      "at": "2026-12-03T12:41+01:00",
+      "type": "facebook",
+      "facebook": {
+        "message": "Régional 2 · groupe C : où en sont les clubs ?\nAprès la 8e journée (29 novembre) :\n1. Auray FC, 19 pts\n2. AS Ménimur, 15 pts\n3. Baud FC, 13 pts\n4. Vannes OC (B), 12 pts\n5. Avenir Theix, 12 pts\n12. CS Bignan, 7 pts\nLe leader, Auray, s'est imposé 1-0 sur le terrain de l'Avenir Theix.\nVotre club tient-il son rang ? Racontez-nous en commentaire !\nTous les classements : https://breizh.tribuneouest.fr/sport/foot-amateur\n#TribuneBreizh",
+        "link": "https://breizh.tribuneouest.fr/sport/foot-amateur"
+      },
+      "image": "none"
+    },
+    {
       "id": "2026-12-07-story-joueur",
       "at": "2026-12-07T20:30+01:00",
       "type": "story",

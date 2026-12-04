@@ -1287,11 +1287,21 @@
       "cards": [
         {
           "kicker": "Le programme du week-end",
-          "title": "Samedi 5 et dimanche 6 décembre",
+          "title": "Du vendredi 4 au dimanche 6 décembre",
           "lines": [
             "Les Bretons en action, avec le derby Rennes – Brest."
           ],
           "rows": [
+            [
+              "Ven. 4 · 20h",
+              "Grenoble – Guingamp (Ligue 2)",
+              "beIN Sports (multiplex)"
+            ],
+            [
+              "Ven. 4 · 20h30",
+              "Vitré – Union Rennes (NM1)",
+              ""
+            ],
             [
               "Sam. 5 · 14h45",
               "Concarneau – Le Puy (Ligue 3)",
@@ -1314,7 +1324,7 @@
             ],
             [
               "Dim. 6 · 17h",
-              "Landerneau – Basket Landes (Wonderligue)",
+              "Landerneau – Basket Landes (La Boulangère Wonderligue)",
               "france.tv"
             ],
             [

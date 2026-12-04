@@ -1329,6 +1329,23 @@
       ]
     },
     {
+      "id": "2026-12-04-anniv",
+      "at": "2026-12-04T18:35+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Il y a 5 ans",
+          "title": "Terrier signe un triplé à Saint-Étienne",
+          "lines": [
+            "Le 5 décembre 2021, le Stade Rennais s’impose 5-0 à Saint-Étienne en Ligue 1.",
+            "Martin Terrier marque trois buts. Maçon (contre son camp) et Ugochukwu complètent.",
+            "Ce succès plaçait Rennes à la 2e place du championnat."
+          ],
+          "color": "foot"
+        }
+      ]
+    },
+    {
       "id": "2026-12-04-fb-hors-foot",
       "at": "2026-12-04T19:07+01:00",
       "type": "facebook",

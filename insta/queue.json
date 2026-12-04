@@ -1,157 +1,6 @@
 {
   "posts": [
     {
-      "id": "2026-11-26-fb-regional",
-      "at": "2026-11-26T12:29+01:00",
-      "type": "facebook",
-      "facebook": {
-        "message": "Régional 2 · groupe B : où en sont les clubs ?\nAprès la 7e journée (22 novembre) :\n1. Ploemeur, 19 pts\n2. Pont-l'Abbé, 16 pts\n3. Larmor-Plage, 15 pts\n4. Trégunc, 13 pts\n5. Paotred Dispount (B), 10 pts\n12. Scaër, 4 pts\nDans le haut du tableau, Pont-l'Abbé a battu Larmor-Plage 1-0.\nVotre club est-il dans le coup ? Dites-le en commentaire !\nTous les classements : https://breizh.tribuneouest.fr/sport/foot-amateur\n#TribuneBreizh",
-        "link": "https://breizh.tribuneouest.fr/sport/foot-amateur",
-        "image": "none"
-      }
-    },
-    {
-      "id": "2026-11-26-libre",
-      "at": "2026-11-26T18:04+01:00",
-      "type": "carousel",
-      "caption": "🏀 19 points d'écart : Landerneau (@lbb_hn) s'impose largement à Fribourg !\nCette victoire (66-85), le mercredi 25 novembre, est la 2e des Finistériennes en cinq matchs du groupe H d'EuroCup.\nPour espérer se qualifier, elles devront gagner à Derthona le mercredi 2 décembre (19h, horaire à confirmer).\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #Breizh #BasketBretagne #Basketball #LanderneauBretagneBasket",
-      "cards": [
-        {
-          "kicker": "EuroCup féminine",
-          "title": "+19 points à Fribourg",
-          "lines": [
-            "La deuxième victoire des Finistériennes dans le groupe H."
-          ],
-          "color": "basket",
-          "foot": "breizh.tribuneouest.fr"
-        },
-        {
-          "kicker": "Mercredi 25 novembre",
-          "title": "Fribourg 66-85 Landerneau",
-          "lines": [
-            "Une large victoire à l'extérieur pour les Finistériennes."
-          ],
-          "color": "basket",
-          "foot": "Source : Ouest-France"
-        },
-        {
-          "kicker": "EuroCup · groupe H",
-          "title": "2 victoires en 5 matchs",
-          "lines": [
-            "Les cinq matchs de Landerneau."
-          ],
-          "color": "basket",
-          "rows": [
-            [
-              "14 oct.",
-              "Poznan – Landerneau",
-              "77-65"
-            ],
-            [
-              "22 oct.",
-              "Landerneau – Fribourg",
-              "88-63"
-            ],
-            [
-              "29 oct.",
-              "Landerneau – Derthona",
-              "68-73"
-            ],
-            [
-              "4 nov.",
-              "Landerneau – Poznan",
-              "71-76 a.p."
-            ],
-            [
-              "25 nov.",
-              "Fribourg – Landerneau",
-              "66-85"
-            ]
-          ],
-          "foot": "breizh.tribuneouest.fr"
-        },
-        {
-          "kicker": "Prochain rendez-vous",
-          "title": "Direction Derthona",
-          "lines": [
-            "Mercredi 2 décembre à 19h (horaire à confirmer).",
-            "Il faudra gagner pour espérer se qualifier."
-          ],
-          "color": "basket",
-          "foot": "breizh.tribuneouest.fr"
-        }
-      ],
-      "facebook": {
-        "at": "2026-11-26T08:09+01:00",
-        "message": "🏀 Landerneau Bretagne Basket frappe fort en EuroCup !\nLes Finistériennes se sont largement imposées à Fribourg (66-85) le mercredi 25 novembre, leur 2e victoire en cinq matchs du groupe H.\nPour espérer se qualifier, elles devront gagner à Derthona le mercredi 2 décembre (19h, à confirmer).\n#TribuneBreizh #BasketBretagne #LanderneauBretagneBasket",
-        "link": "https://breizh.tribuneouest.fr/club/landerneau-bretagne-basket",
-        "image": "all"
-      }
-    },
-    {
-      "id": "2026-11-28-face",
-      "at": "2026-11-26T19:43+01:00",
-      "type": "feed",
-      "visuels": [
-        "face"
-      ],
-      "caption": "⚽ Derby breton en Coupe de France : Vannes OC (@vannesoc) reçoit Concarneau (@usconcarneau) ce samedi 28 novembre à 20h00, au stade de la Rabine, pour le 8e tour.\nQui verra le tour suivant ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootballBretagne #FootBreton #Vannes"
-    },
-    {
-      "id": "2026-11-26-story-rhum",
-      "at": "2026-11-26T19:45+01:00",
-      "type": "story",
-      "cards": [
-        {
-          "kicker": "Route du Rhum",
-          "title": "Où en sont les Bretons ?",
-          "lines": [
-            "Pointage du jeudi 26 novembre à 14h20 (heure de Paris).",
-            "Rémy Gérin était alors encore en course."
-          ],
-          "rows": [
-            [
-              "1er",
-              "Tom Laperche",
-              "Ultim · vainqueur le dimanche 8 novembre"
-            ],
-            [
-              "1er",
-              "Basile Bourgnon",
-              "Ocean Fifty · vainqueur le mercredi 11 novembre"
-            ],
-            [
-              "1er",
-              "Corentin Horeau",
-              "Imoca · vainqueur le mercredi 11 novembre"
-            ],
-            [
-              "7e",
-              "Guillaume L'Hostis",
-              "Class40 · arrivé le lundi 16 novembre à 5h53"
-            ],
-            [
-              "1er",
-              "Kieran Le Borgne",
-              "Vintage mono · vainqueur dans la nuit du 16 au 17 novembre"
-            ],
-            [
-              "2e",
-              "Éric Péron",
-              "Vintage multi · arrivé le vendredi 13 novembre"
-            ],
-            [
-              "11e",
-              "Rémy Gérin",
-              "Vintage mono · à 368 milles de l'arrivée, arrivée estimée samedi 28 novembre vers 12h"
-            ]
-          ],
-          "color": "voile",
-          "foot": "breizh.tribuneouest.fr"
-        }
-      ]
-    },
-    {
       "id": "2026-11-27-story-rhum-matin",
       "at": "2026-11-27T09:03+01:00",
       "type": "story",
@@ -1198,43 +1047,43 @@
       "image": "none"
     },
     {
-     "id": "2026-12-03-club-vannes",
-     "at": "2026-12-03T12:52+01:00",
-     "type": "feed",
-     "caption": "Où en est le RC Vannes @rugbyclubvannes ? Le club est 14e du Top 14 avec 11 points après 10 journées. Après le match nul arraché au Stade Français (28-28) samedi 28 novembre, il reçoit Bayonne samedi 5 décembre à 16h35 au stade de la Rabine (Canal+ Live).\n\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #RugbyBretagne #Rugby #Vannes",
-     "cards": [
-      {
-       "kicker": "Où en est le RC Vannes ?",
-       "title": "RC Vannes",
-       "lines": [
-        "14e du Top 14 avec 11 points après 10 journées."
-       ],
-       "rows": [
-        [
-         "Dernier",
-         "Stade Français (extérieur)",
-         "nul 28-28"
-        ],
-        [
-         "Précédent",
-         "Bordeaux-Bègles",
-         "victoire 23-14"
-        ],
-        [
-         "Avant",
-         "Lyon (extérieur)",
-         "défaite 48-25"
-        ],
-        [
-         "Prochain",
-         "Bayonne (domicile)",
-         "sam. 5 déc., 16h35 · Canal+ Live"
-        ]
-       ],
-       "color": "rugby",
-       "foot": "breizh.tribuneouest.fr"
-      }
-     ]
+      "id": "2026-12-03-club-vannes",
+      "at": "2026-12-03T12:52+01:00",
+      "type": "feed",
+      "caption": "Où en est le RC Vannes @rugbyclubvannes ? Le club est 14e du Top 14 avec 11 points après 10 journées. Après le match nul arraché au Stade Français (28-28) samedi 28 novembre, il reçoit Bayonne samedi 5 décembre à 16h35 au stade de la Rabine (Canal+ Live).\n\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #RugbyBretagne #Rugby #Vannes",
+      "cards": [
+        {
+          "kicker": "Où en est le RC Vannes ?",
+          "title": "RC Vannes",
+          "lines": [
+            "14e du Top 14 avec 11 points après 10 journées."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Stade Français (extérieur)",
+              "nul 28-28"
+            ],
+            [
+              "Précédent",
+              "Bordeaux-Bègles",
+              "victoire 23-14"
+            ],
+            [
+              "Avant",
+              "Lyon (extérieur)",
+              "défaite 48-25"
+            ],
+            [
+              "Prochain",
+              "Bayonne (domicile)",
+              "sam. 5 déc., 16h35 · Canal+ Live"
+            ]
+          ],
+          "color": "rugby",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
     },
     {
       "id": "2026-12-03-libre",
@@ -1281,6 +1130,104 @@
           "foot": "breizh.tribuneouest.fr"
         }
       ]
+    },
+    {
+      "id": "2026-12-04-story-programme",
+      "at": "2026-12-04T17:37+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Le programme du week-end",
+          "title": "Samedi 5 et dimanche 6 décembre",
+          "lines": [
+            "Les Bretons en action, avec le derby Rennes – Brest."
+          ],
+          "rows": [
+            [
+              "Sam. 5 · 14h45",
+              "Concarneau – Le Puy (Ligue 3)",
+              ""
+            ],
+            [
+              "Sam. 5 · 16h35",
+              "Vannes – Bayonne (Top 14)",
+              "Canal+ Live"
+            ],
+            [
+              "Sam. 5 · 20h",
+              "Quimper – Rennes EC (Élite féminine, volley)",
+              ""
+            ],
+            [
+              "Sam. 5 · 20h45",
+              "Strasbourg – Lorient (Ligue 1)",
+              "Ligue 1+"
+            ],
+            [
+              "Dim. 6 · 17h",
+              "Landerneau – Basket Landes (Wonderligue)",
+              "france.tv"
+            ],
+            [
+              "Dim. 6 · 17h15",
+              "Rennes – Brest (Ligue 1)",
+              "Ligue 1+"
+            ]
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-fb-velo",
+      "at": "2026-12-06T09:42+01:00",
+      "type": "facebook",
+      "cards": [
+        {
+          "kicker": "Tour de France 2027",
+          "title": "2 étapes passent en Bretagne",
+          "lines": [
+            "Les mercredi 7 et jeudi 8 juillet 2027."
+          ],
+          "color": "velo",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Mercredi 7 juillet 2027",
+          "title": "Pontorson → Plumelec",
+          "lines": [
+            "5e étape, 178 km.",
+            "Par Combourg, Bécherel, Saint-Méen-le-Grand, Ploërmel et Sérent."
+          ],
+          "color": "velo",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Le final",
+          "title": "La côte de Cadoudal",
+          "lines": [
+            "Gravie deux fois dans une boucle finale de 13 km, avec l'arrivée au sommet."
+          ],
+          "color": "velo",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Jeudi 8 juillet 2027",
+          "title": "Vannes → Angers",
+          "lines": [
+            "6e étape, 193 km, par Questembert, Rochefort-en-Terre et Redon.",
+            "Une étape pour les sprinteurs."
+          ],
+          "color": "velo",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ],
+      "facebook": {
+        "message": "🚴 2 étapes du Tour de France 2027 passeront par la Bretagne !\nMercredi 7 juillet 2027 : Pontorson → Plumelec (178 km), avec la côte de Cadoudal gravie deux fois et l'arrivée à son sommet.\nJeudi 8 juillet 2027 : Vannes → Angers (193 km).\n#TribuneBreizh #Cyclisme #TourDeFrance",
+        "link": "https://breizh.tribuneouest.fr/",
+        "image": "all"
+      }
     },
     {
       "id": "2026-12-07-story-joueur",

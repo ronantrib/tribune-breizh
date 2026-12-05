@@ -1109,6 +1109,23 @@
       }
     },
     {
+      "id": "2026-12-05-pronostic",
+      "at": "2026-12-05T10:38+01:00",
+      "type": "feed",
+      "caption": "Derby breton ce dimanche 6 décembre au Roazhon Park : le Stade Rennais @staderennaisfc reçoit le Stade Brestois @stadebrestois29 à 17h15, en Ligue 1, sur Ligue 1+.\nVotre score ? Dites-le en commentaire !\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #Ligue1 #StadeRennais #StadeBrestois",
+      "cards": [
+        {
+          "kicker": "Pronostic du week-end",
+          "title": "Rennes – Brest",
+          "lines": [
+            "Dimanche 6 décembre · 17h15 · Ligue 1 · Ligue 1+"
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
       "id": "2026-12-05-libre",
       "at": "2026-12-05T20:12+01:00",
       "type": "carousel",
@@ -1209,6 +1226,27 @@
         "message": "🚴 2 étapes du Tour de France 2027 passeront par la Bretagne !\nMercredi 7 juillet 2027 : Pontorson → Plumelec (178 km), avec la côte de Cadoudal gravie deux fois et l'arrivée à son sommet.\nJeudi 8 juillet 2027 : Vannes → Angers (193 km).\n#TribuneBreizh #Cyclisme #TourDeFrance",
         "link": "https://breizh.tribuneouest.fr/",
         "image": "all"
+      }
+    },
+    {
+      "id": "2026-12-06-fb-pronostic",
+      "at": "2026-12-06T11:19+01:00",
+      "type": "facebook",
+      "cards": [
+        {
+          "kicker": "Pronostic du week-end",
+          "title": "Rennes – Brest",
+          "lines": [
+            "Dimanche 6 décembre · 17h15 · Ligue 1 · Ligue 1+"
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ],
+      "facebook": {
+        "message": "Pronostic du week-end : Rennes – Brest\nCe dimanche 6 décembre à 17h15, en Ligue 1 (13e journée), sur Ligue 1+.\nPour ce derby breton, quel score annoncez-vous ? Dites-le en commentaire !\nLe programme complet : https://breizh.tribuneouest.fr/sport/football\n#TribuneBreizh #SportBreton",
+        "link": "https://breizh.tribuneouest.fr/sport/football",
+        "image": "first"
       }
     },
     {

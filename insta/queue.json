@@ -1126,6 +1126,28 @@
       ]
     },
     {
+      "id": "2026-12-05-fb-face",
+      "at": "2026-12-05T12:47+01:00",
+      "type": "facebook",
+      "visuels": [
+        "face"
+      ],
+      "facebook": {
+        "message": "Derby breton : Rennes – Brest\nLigue 1, 13e journée : demain, dimanche 6 décembre à 17h15, au Roazhon Park, sur Ligue 1+.\nForme récente et classement : https://breizh.tribuneouest.fr/sport/football\n#TribuneBreizh #SportBreton",
+        "link": "https://breizh.tribuneouest.fr/sport/football",
+        "image": "first"
+      }
+    },
+    {
+      "id": "2026-12-05-face",
+      "at": "2026-12-05T18:34+01:00",
+      "type": "feed",
+      "visuels": [
+        "face"
+      ],
+      "caption": "Derby breton demain, dimanche 6 décembre, au Roazhon Park : Rennes @staderennaisfc reçoit Brest @stadebrestois29 à 17h15, en Ligue 1, sur Ligue 1+.\nQui l'emporte ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootBreton #Ligue1 #StadeRennais"
+    },
+    {
       "id": "2026-12-05-libre",
       "at": "2026-12-05T20:12+01:00",
       "type": "carousel",

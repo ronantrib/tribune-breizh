@@ -1234,6 +1234,63 @@
    "caption": "Les Bretonnes en vue : Brest BH (@bbh_officiel) s'impose largement à Saint-Maur (24-41) en Ligue Butagaz Énergie 🤾‍♀️\nQuimper Volley (@quimpervolley29) a gagné 3-0 à Valenciennes le 28 novembre.\nCe dimanche 6 décembre : Stade Rennais Rugby (@staderennaisrugby) reçoit le Racing 92 à 15h, puis Landerneau (@lbb_hn) accueille Basket Landes à 17h 🏀\nSwipez pour toutes les Bretonnes.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #SportFeminin #HandballBretagne #Bretagne"
   },
   {
+   "id": "2026-12-06-amateur",
+   "at": "2026-12-06T20:40+01:00",
+   "type": "carousel",
+   "caption": "⚽ Dinan Léhon a gagné le derby contre Saint-Malo @ussaintmalo35 (2-1) samedi 5 décembre, et Vire a pris la tête de la poule Bretagne-Normandie de N2.\nEn Coupe de France, Saint-Pierre Milizac recevra le Paris SG et Lannion Le Mans le samedi 19 décembre ; Concarneau @usconcarneau ira à Fleury.\nQuel petit poucet ira le plus loin en Coupe ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootAmateur #CoupeDeFrance #FootBreton",
+   "cards": [
+    {
+     "kicker": "Foot amateur · le bilan du week-end",
+     "title": "2 clubs de N2 face à la Ligue 1",
+     "lines": [
+      "Les 5 et 6 décembre : National 1, National 2 et petits poucets de la Coupe de France."
+     ],
+     "color": "amateur",
+     "foot": "breizh.tribuneouest.fr"
+    },
+    {
+     "kicker": "National 1 · poule Ouest · 11e journée",
+     "title": "Dinan Léhon gagne le derby",
+     "lines": [
+      "Samedi 5 décembre, Dinan Léhon a battu Saint-Malo (2-1), d'après Foot-Direct ; Châteaubriant a battu la réserve de Lorient (2-1).",
+      "Angoulême reste en tête avec 29 points, 6 de plus qu'Avranches et Bayonne (23)."
+     ],
+     "color": "amateur",
+     "foot": "breizh.tribuneouest.fr"
+    },
+    {
+     "kicker": "National 2 · poule Bretagne-Normandie · 9e journée",
+     "title": "Vire reprend la tête",
+     "lines": [
+      "Après les matchs du samedi 5 décembre, Vire compte 20 points, devant Cesson (19) et la réserve rennaise (17, un match de moins).",
+      "Vitré et Saint-Pierre Milizac suivent avec 15 points."
+     ],
+     "color": "amateur",
+     "foot": "breizh.tribuneouest.fr"
+    },
+    {
+     "kicker": "Petits poucets · 32es de finale",
+     "title": "Milizac, Lannion et Concarneau",
+     "lines": [
+      "Saint-Pierre Milizac (N2) recevra le Paris SG (L1) le samedi 19 décembre à 21h.",
+      "Lannion (N2) recevra Le Mans (L1) le même jour.",
+      "Concarneau (L3) ira à Fleury (L3) les 19 ou 20 décembre."
+     ],
+     "color": "amateur",
+     "foot": "breizh.tribuneouest.fr"
+    },
+    {
+     "kicker": "Petits poucets · Lannion",
+     "title": "Avant-dernier de N2, mais en Coupe",
+     "lines": [
+      "Lannion n'a que 3 points en championnat, mais a éliminé deux clubs de Ligue 2 : Guingamp le 14 novembre, puis Laval le 28 novembre."
+     ],
+     "color": "amateur",
+     "foot": "breizh.tribuneouest.fr"
+    }
+   ]
+  },
+  {
    "id": "2026-12-07-story-joueur",
    "at": "2026-12-07T20:30+01:00",
    "type": "story",

@@ -1,1394 +1,1404 @@
 {
- "posts": [
-  {
-   "id": "2026-11-29-story-resultats",
-   "at": "2026-11-29T08:15+01:00",
-   "type": "story",
-   "cards": [
+  "posts": [
     {
-     "kicker": "Week-end du 28 novembre",
-     "title": "Les résultats",
-     "lines": [
-      "Vendredi 27 et samedi 28 novembre."
-     ],
-     "rows": [
-      [
-       "Ligue 1",
-       "Brest – Paris FC",
-       "1-0"
-      ],
-      [
-       "Coupe de France",
-       "Lannion – Laval",
-       "1-1 (5-4 t.a.b.)"
-      ],
-      [
-       "Coupe de France",
-       "Vannes OC – Concarneau",
-       "1-4"
-      ],
-      [
-       "Top 14",
-       "Stade Français – Vannes",
-       "28-28"
-      ],
-      [
-       "StarLigue",
-       "Montpellier – Cesson-Rennes",
-       "32-27"
-      ],
-      [
-       "LFB",
-       "Landerneau – Toulouse",
-       "60-69"
-      ],
-      [
-       "Ligue B volley",
-       "Chalon – Rennes",
-       "3-2"
-      ],
-      [
-       "Ligue 1",
-       "Paris SG – Lorient",
-       "2-0"
+      "id": "2026-11-29-story-resultats",
+      "at": "2026-11-29T08:15+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Week-end du 28 novembre",
+          "title": "Les résultats",
+          "lines": [
+            "Vendredi 27 et samedi 28 novembre."
+          ],
+          "rows": [
+            [
+              "Ligue 1",
+              "Brest – Paris FC",
+              "1-0"
+            ],
+            [
+              "Coupe de France",
+              "Lannion – Laval",
+              "1-1 (5-4 t.a.b.)"
+            ],
+            [
+              "Coupe de France",
+              "Vannes OC – Concarneau",
+              "1-4"
+            ],
+            [
+              "Top 14",
+              "Stade Français – Vannes",
+              "28-28"
+            ],
+            [
+              "StarLigue",
+              "Montpellier – Cesson-Rennes",
+              "32-27"
+            ],
+            [
+              "LFB",
+              "Landerneau – Toulouse",
+              "60-69"
+            ],
+            [
+              "Ligue B volley",
+              "Chalon – Rennes",
+              "3-2"
+            ],
+            [
+              "Ligue 1",
+              "Paris SG – Lorient",
+              "2-0"
+            ]
+          ],
+          "color": "accent",
+          "foot": "Source : breizh.tribuneouest.fr"
+        }
       ]
-     ],
-     "color": "accent",
-     "foot": "Source : breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-11-29-soir-0830",
-   "at": "2026-11-29T08:30+01:00",
-   "type": "feed",
-   "caption": "⚽ Exploit de Lannion en Coupe de France !\nSamedi 28 novembre, le club de National 2 a éliminé Laval (Ligue 2) aux tirs au but (1-1, 5-4 t.a.b.), au 8e tour.\nAprès Guingamp le 14 novembre, c'est le deuxième club de Ligue 2 que Lannion sort de la compétition : direction les 32es de finale.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #CoupeDeFrance #Lannion #FootBreton",
-   "cards": [
+    },
     {
-     "kicker": "Exploit · football",
-     "title": "Lannion sort Laval",
-     "lines": [
-      "Samedi 28 novembre, Lannion (National 2) a éliminé Laval (Ligue 2) aux tirs au but : 1-1, puis 5-4.",
-      "Les Lannionnais sont qualifiés pour les 32es de finale de la Coupe de France."
-     ],
-     "color": "foot"
-    }
-   ]
-  },
-  {
-   "id": "2026-11-29-soir-0845",
-   "at": "2026-11-29T08:45+01:00",
-   "type": "story",
-   "cards": [
-    {
-     "kicker": "Info · football",
-     "title": "En 32es de finale",
-     "lines": [
-      "Coupe de France, samedi 28 novembre : Concarneau remporte le derby à Vannes (4-1).",
-      "Saint-Pierre Milizac bat le Stade Pontivyen (3-2) et se qualifie aussi.",
-      "Tirage des 32es de finale lundi 30 novembre à 19h."
-     ],
-     "color": "foot"
-    }
-   ]
-  },
-  {
-   "id": "2026-11-29-story-rhum-matin",
-   "at": "2026-11-29T10:21+01:00",
-   "type": "story",
-   "cards": [
-    {
-     "kicker": "Route du Rhum",
-     "title": "Le pointage du matin",
-     "lines": [
-      "Pointage du samedi 28 novembre à 19h (heure de Paris) pour Rémy Gérin."
-     ],
-     "rows": [
-      [
-       "1er",
-       "Tom Laperche",
-       "Ultim · vainqueur le dimanche 8 novembre"
-      ],
-      [
-       "1er",
-       "Basile Bourgnon",
-       "Ocean Fifty · vainqueur le mercredi 11 novembre"
-      ],
-      [
-       "1er",
-       "Corentin Horeau",
-       "Imoca · vainqueur le mercredi 11 novembre"
-      ],
-      [
-       "1er",
-       "Kieran Le Borgne",
-       "Vintage mono · vainqueur dans la nuit du 16 au 17 novembre"
-      ],
-      [
-       "11e",
-       "Rémy Gérin",
-       "Vintage mono · à 26 milles de l'arrivée"
+      "id": "2026-11-29-soir-0830",
+      "at": "2026-11-29T08:30+01:00",
+      "type": "feed",
+      "caption": "⚽ Exploit de Lannion en Coupe de France !\nSamedi 28 novembre, le club de National 2 a éliminé Laval (Ligue 2) aux tirs au but (1-1, 5-4 t.a.b.), au 8e tour.\nAprès Guingamp le 14 novembre, c'est le deuxième club de Ligue 2 que Lannion sort de la compétition : direction les 32es de finale.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #CoupeDeFrance #Lannion #FootBreton",
+      "cards": [
+        {
+          "kicker": "Exploit · football",
+          "title": "Lannion sort Laval",
+          "lines": [
+            "Samedi 28 novembre, Lannion (National 2) a éliminé Laval (Ligue 2) aux tirs au but : 1-1, puis 5-4.",
+            "Les Lannionnais sont qualifiés pour les 32es de finale de la Coupe de France."
+          ],
+          "color": "foot"
+        }
       ]
-     ],
-     "color": "voile",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-11-29-fb-rhum-hebdo",
-   "at": "2026-11-29T11:19+01:00",
-   "type": "facebook",
-   "facebook": {
-    "message": "Route du Rhum : le point du dimanche\n\nAu pointage du samedi 28 novembre à 19h (heure de Paris), Rémy Gérin (La Trinité-sur-Mer) était à 26 milles de l'arrivée, 11e en Vintage mono.\nDans cette classe, Kieran Le Borgne (Brest) s'est imposé, Tanguy Caradec a terminé 3e et Patrick Isoard 4e.\nLes autres victoires bretonnes : Tom Laperche en Ultim, avec le record de l'épreuve, Basile Bourgnon en Ocean Fifty et Corentin Horeau en Imoca.\n\nQuelle performance bretonne retiendrez-vous ?\n\nLe suivi complet : https://breizh.tribuneouest.fr/evenement/route-du-rhum-2026\n\n#TribuneBreizh #RouteDuRhum2026",
-    "link": "https://breizh.tribuneouest.fr/evenement/route-du-rhum-2026",
-    "image": "none"
-   }
-  },
-  {
-   "id": "2026-11-29-libre",
-   "at": "2026-11-29T12:46+01:00",
-   "type": "carousel",
-   "caption": "🏉 28-28 : Vannes (@rugbyclubvannes) arrache le match nul au Stade Français !\nSamedi 28 novembre, en Top 14, un essai d'Alemanno à la 78e minute, transformé par Cotarmanac'h, a permis aux Vannetais de revenir avec le nul.\nCe sont leurs premiers points de la saison à l'extérieur.\nProchain rendez-vous : Bayonne, samedi 5 décembre à 16h35, au stade de la Rabine.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #Breizh #RugbyBretagne #Rugby #Bretagne",
-   "cards": [
-    {
-     "kicker": "Top 14 · 10e journée",
-     "title": "28-28 au Stade Français",
-     "lines": [
-      "Samedi 28 novembre, Vannes a arraché le match nul."
-     ],
-     "color": "rugby",
-     "foot": "breizh.tribuneouest.fr"
     },
     {
-     "kicker": "78e minute",
-     "title": "L'essai d'Alemanno",
-     "lines": [
-      "Cotarmanac'h a réussi la transformation."
-     ],
-     "color": "rugby",
-     "foot": "breizh.tribuneouest.fr"
-    },
-    {
-     "kicker": "À l'extérieur",
-     "title": "Les premiers points",
-     "lines": [
-      "Les Vannetais prennent leurs premiers points de la saison loin de leurs bases."
-     ],
-     "color": "rugby",
-     "foot": "breizh.tribuneouest.fr"
-    },
-    {
-     "kicker": "Prochain rendez-vous",
-     "title": "Vannes – Bayonne",
-     "lines": [
-      "Samedi 5 décembre à 16h35, au stade de la Rabine (Canal+ Live)."
-     ],
-     "color": "rugby",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-11-29-fb-coupe",
-   "at": "2026-11-29T14:37+01:00",
-   "type": "facebook",
-   "cards": [
-    {
-     "kicker": "Coupe de France · 8e tour",
-     "title": "3 clubs bretons qualifiés",
-     "lines": [
-      "Samedi 28 novembre : direction les 32es de finale."
-     ],
-     "rows": [
-      [
-       "Lannion – Laval",
-       "1-1 (5-4 t.a.b.)"
-      ],
-      [
-       "Vannes OC – Concarneau",
-       "1-4"
-      ],
-      [
-       "St-P. Milizac – Pontivyen",
-       "3-2"
+      "id": "2026-11-29-soir-0845",
+      "at": "2026-11-29T08:45+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Info · football",
+          "title": "En 32es de finale",
+          "lines": [
+            "Coupe de France, samedi 28 novembre : Concarneau remporte le derby à Vannes (4-1).",
+            "Saint-Pierre Milizac bat le Stade Pontivyen (3-2) et se qualifie aussi.",
+            "Tirage des 32es de finale lundi 30 novembre à 19h."
+          ],
+          "color": "foot"
+        }
       ]
-     ],
-     "color": "foot",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ],
-   "facebook": {
-    "message": "⚽ 3 clubs bretons en 32es de finale de la Coupe de France !\nConcarneau a remporté le derby à Vannes OC (1-4) et Saint-Pierre Milizac a battu le Stade Pontivyen (3-2), samedi 28 novembre.\nLannion a éliminé Laval, club de Ligue 2, aux tirs au but (1-1, 5-4).\nTirage au sort le lundi 30 novembre à 19h, avec l'entrée de Rennes, Brest et Lorient.\n#TribuneBreizh #FootBreton",
-    "link": "https://breizh.tribuneouest.fr/sport/foot-amateur",
-    "image": "first"
-   }
-  },
-  {
-   "id": "2026-11-29-actu-1719",
-   "at": "2026-11-29T17:35+01:00",
-   "type": "story",
-   "cards": [
-    {
-     "kicker": "Route du Rhum",
-     "title": "Rémy Gérin est arrivé",
-     "lines": [
-      "Le skipper de La Trinité-sur-Mer a franchi la ligne à Pointe-à-Pitre dimanche 29 novembre à 0h43 (heure de Paris), soit samedi 28 à 19h43 en Guadeloupe.",
-      "Il termine 11e en Vintage mono sur Faiaoahé, en 27 jours, 11 heures et 41 minutes."
-     ],
-     "color": "voile"
-    }
-   ]
-  },
-  {
-   "id": "2026-11-29-amateur",
-   "at": "2026-11-29T20:40+01:00",
-   "type": "carousel",
-   "caption": "⚽ Plouvorn prend le large en Régional 1 : victoire 2-0 à Saint-Renan ce dimanche 29 novembre et 4 points d'avance dans le groupe A.\nSamedi 28 novembre, en Coupe de France, Lannion, Saint-Pierre Milizac et Concarneau @usconcarneau se sont qualifiés pour les 32es de finale.\nQuel club de National 2, Lannion ou Milizac, ira le plus loin ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootAmateur #CoupeDeFrance #FootBreton",
-   "cards": [
-    {
-     "kicker": "Foot amateur · le bilan du week-end",
-     "title": "Plouvorn, 4 points d'avance en R1",
-     "lines": [
-      "Les 28 et 29 novembre : Régional 1 et 8e tour de la Coupe de France."
-     ],
-     "color": "amateur",
-     "foot": "breizh.tribuneouest.fr"
     },
     {
-     "kicker": "R1 · groupe A · 10e journée",
-     "title": "Plouvorn creuse l'écart",
-     "lines": [
-      "Dimanche 29 novembre, l'AG Plouvorn a gagné 2-0 à Saint-Renan et compte 25 points.",
-      "Les Kériolets Pluvigner (21 points) ont fait match nul 1-1 contre Plabennec."
-     ],
-     "color": "amateur",
-     "foot": "breizh.tribuneouest.fr"
-    },
-    {
-     "kicker": "R1 · groupe B · 10e journée",
-     "title": "Bains-sur-Oust reste devant",
-     "lines": [
-      "Dimanche 29 novembre, les Cadets Bains-sur-Oust ont fait match nul 1-1 contre Bréquigny et comptent 21 points.",
-      "Séné, vainqueur 4-1 à Dinard, rejoint son adversaire du jour à 19 points."
-     ],
-     "color": "amateur",
-     "foot": "breizh.tribuneouest.fr"
-    },
-    {
-     "kicker": "Coupe de France · 8e tour",
-     "title": "3 clubs bretons qualifiés",
-     "lines": [
-      "Samedi 28 novembre."
-     ],
-     "rows": [
-      [
-       "Lannion – Laval",
-       "1-1 (5-4 t.a.b.)"
-      ],
-      [
-       "Vannes OC – Concarneau",
-       "1-4"
-      ],
-      [
-       "St-P. Milizac – Pontivyen",
-       "3-2"
+      "id": "2026-11-29-story-rhum-matin",
+      "at": "2026-11-29T10:21+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Route du Rhum",
+          "title": "Le pointage du matin",
+          "lines": [
+            "Pointage du samedi 28 novembre à 19h (heure de Paris) pour Rémy Gérin."
+          ],
+          "rows": [
+            [
+              "1er",
+              "Tom Laperche",
+              "Ultim · vainqueur le dimanche 8 novembre"
+            ],
+            [
+              "1er",
+              "Basile Bourgnon",
+              "Ocean Fifty · vainqueur le mercredi 11 novembre"
+            ],
+            [
+              "1er",
+              "Corentin Horeau",
+              "Imoca · vainqueur le mercredi 11 novembre"
+            ],
+            [
+              "1er",
+              "Kieran Le Borgne",
+              "Vintage mono · vainqueur dans la nuit du 16 au 17 novembre"
+            ],
+            [
+              "11e",
+              "Rémy Gérin",
+              "Vintage mono · à 26 milles de l'arrivée"
+            ]
+          ],
+          "color": "voile",
+          "foot": "breizh.tribuneouest.fr"
+        }
       ]
-     ],
-     "color": "amateur",
-     "foot": "breizh.tribuneouest.fr"
     },
     {
-     "kicker": "Petits poucets",
-     "title": "Lannion et Milizac toujours là",
-     "lines": [
-      "Lannion (N2) a éliminé deux clubs de Ligue 2 : Guingamp le 14 novembre, puis Laval le 28 novembre.",
-      "Saint-Pierre Milizac (N2) a sorti Vitré, puis le Stade Pontivyen.",
-      "Tirage des 32es de finale lundi 30 novembre à 19h ; matchs les 19 et 20 décembre."
-     ],
-     "color": "amateur",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-11-30-story-saviez",
-   "at": "2026-11-30T09:26+01:00",
-   "type": "story",
-   "cards": [
+      "id": "2026-11-29-fb-rhum-hebdo",
+      "at": "2026-11-29T11:19+01:00",
+      "type": "facebook",
+      "facebook": {
+        "message": "Route du Rhum : le point du dimanche\n\nAu pointage du samedi 28 novembre à 19h (heure de Paris), Rémy Gérin (La Trinité-sur-Mer) était à 26 milles de l'arrivée, 11e en Vintage mono.\nDans cette classe, Kieran Le Borgne (Brest) s'est imposé, Tanguy Caradec a terminé 3e et Patrick Isoard 4e.\nLes autres victoires bretonnes : Tom Laperche en Ultim, avec le record de l'épreuve, Basile Bourgnon en Ocean Fifty et Corentin Horeau en Imoca.\n\nQuelle performance bretonne retiendrez-vous ?\n\nLe suivi complet : https://breizh.tribuneouest.fr/evenement/route-du-rhum-2026\n\n#TribuneBreizh #RouteDuRhum2026",
+        "link": "https://breizh.tribuneouest.fr/evenement/route-du-rhum-2026",
+        "image": "none"
+      }
+    },
     {
-     "kicker": "Le saviez-vous ?",
-     "title": "Brest, 4-0 à Rennes",
-     "lines": [
-      "Le 20 septembre 1985, en Division 1, le Stade Brestois s'est imposé 4-0 sur la pelouse du Stade Rennais."
-     ],
-     "color": "accent",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-11-30-fb-amateur",
-   "at": "2026-11-30T12:24+01:00",
-   "type": "facebook",
-   "facebook": {
-    "message": "Foot amateur : les résultats du week-end\n\nCoupe de France, 8e tour (samedi 28 novembre) : Lannion – Laval 1-1 (5-4 aux tirs au but), Saint-Pierre Milizac – Stade Pontivyen 3-2, TA Rennes – Rouen 1-2\nRégional 1, 10e journée (dimanche 29 novembre) :\nGroupe A : Saint-Renan – Plouvorn 0-2 (Plouvorn en tête, 25 points)\nGroupe A : US Montagnarde – Plougastel 7-1\nGroupe B : Dinard – Séné 1-4\nGroupe B : Bains-sur-Oust – Bréquigny 1-1 (Bains-sur-Oust en tête, 21 points)\n\nLe classement complet : https://breizh.tribuneouest.fr/sport/foot-amateur\n\n#TribuneBreizh",
-    "link": "https://breizh.tribuneouest.fr/sport/foot-amateur"
-   },
-   "image": "none"
-  },
-  {
-   "id": "2026-11-30-weekend",
-   "at": "2026-11-30T12:48+01:00",
-   "type": "carousel",
-   "caption": "⚽ 4 victoires de suite en Ligue 1 pour Brest (@stadebrestois29) : vainqueur du Paris FC (1-0), le voilà 4e avec 21 points.\nRennes (@staderennaisfc) s'incline à Toulouse (3-2) et Lorient (@fclorient) au Paris SG (2-0).\nEn Coupe de France, Lannion élimine Laval aux tirs au but et Concarneau (@usconcarneau) remporte le derby à Vannes OC (1-4).\n🏉 En Top 14, Vannes arrache le nul au Stade Français (28-28).\nLes résultats du vendredi 27 au dimanche 29 novembre et le classement en images.\nSwipez pour tous les résultats, sport par sport.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBretagne #FootballBretagne #Ligue1 #StadeBrestois",
-   "visuels": [
-    "resultats",
-    "resfoot",
-    "reshand",
-    "resbasket",
-    "resrugby",
-    "resvolley",
-    "classement"
-   ],
-   "facebook": {
-    "at": "2026-11-30T08:19+01:00",
-    "message": "⚽ 4 victoires de suite en Ligue 1 pour Brest : vainqueur du Paris FC (1-0), le voilà 4e avec 21 points.\nRennes s'incline à Toulouse (3-2) et Lorient au Paris SG (2-0). En Coupe de France, Lannion élimine Laval aux tirs au but.\n🏉 En Top 14, Vannes arrache le nul au Stade Français (28-28).\nLes résultats du 27 au 29 novembre et le classement en images.\nTous les sports suivis en images : football, handball, basket, rugby, volley.\n#TribuneBreizh #SportBretagne #FootballBretagne",
-    "link": "https://breizh.tribuneouest.fr/",
-    "image": "all"
-   }
-  },
-  {
-   "id": "2026-11-30-story-newsletter",
-   "at": "2026-11-30T18:30+01:00",
-   "type": "story",
-   "cards": [
-    {
-     "kicker": "Nouveau",
-     "title": "La lettre du lundi",
-     "lines": [
-      "Chaque lundi : résultats, classements et le programme de la semaine.",
-      "Par e-mail, gratuit.",
-      "Inscription en bio."
-     ],
-     "color": "accent",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-11-30-buteurs",
-   "at": "2026-11-30T20:07+01:00",
-   "type": "feed",
-   "visuels": [
-    "buteurs"
-   ],
-   "caption": "Avec 9 buts en Ligue 1, Estéban Lepaul, du Stade Rennais @staderennaisfc, est en tête du classement des buteurs bretons. Son coéquipier Boulaye Dia suit avec 6 buts.\n\nQui sera le meilleur buteur breton à la trêve de Noël ?\n\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootballBretagne #Ligue1 #StadeRennais"
-  },
-  {
-   "id": "2026-12-01-feed-newsletter",
-   "at": "2026-12-01T11:00+01:00",
-   "type": "feed",
-   "caption": "🏆 Coupe de France : six clubs bretons en 32es de finale, les 19 ou 20 décembre.\n\nSaint-Pierre Milizac reçoit le Paris SG, Lannion accueille Le Mans. Rennes @staderennaisfc va à Sablé-sur-Sarthe, Brest @stadebrestois29 joue à l'extérieur, Lorient @fclorient se déplace au Stade Bordelais et Concarneau @usconcarneau à Fleury.\n\nQuel club breton ira le plus loin ?\n\nRecevez le résumé du week-end avec la lettre du lundi : lien en bio, ou sur breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBreton #CoupeDeFrance #FootBreton",
-   "cards": [
-    {
-     "kicker": "Coupe de France",
-     "title": "Six Bretons en 32es",
-     "lines": [
-      "Milizac reçoit le Paris SG, Lannion accueille Le Mans.",
-      "Rennes à Sablé, Lorient au Stade Bordelais, Concarneau à Fleury, Brest en déplacement.",
-      "Les 19 ou 20 décembre. Le résumé dans la lettre du lundi."
-     ],
-     "color": "foot",
-     "foot": "Inscription sur breizh.tribuneouest.fr"
-    }
-   ],
-   "facebook": {
-    "message": "🏆 Coupe de France : six clubs bretons en 32es de finale, les 19 ou 20 décembre.\n\nSaint-Pierre Milizac reçoit le Paris SG, Lannion accueille Le Mans. Rennes va à Sablé-sur-Sarthe, Brest joue à l'extérieur, Lorient se déplace au Stade Bordelais et Concarneau à Fleury.\n\nQuel club breton ira le plus loin ?\n\nRecevez le résumé du week-end avec la lettre du lundi : https://breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBreton #CoupeDeFrance",
-    "link": "https://breizh.tribuneouest.fr",
-    "image": "first",
-    "at": "2026-12-01T11:00+01:00"
-   }
-  },
-  {
-   "id": "2026-12-01-club-lorient",
-   "at": "2026-12-01T12:38+01:00",
-   "type": "feed",
-   "caption": "Où en est le FC Lorient @fclorient ? Le club est 12e de Ligue 1 avec 16 points après 12 journées. Battu 2-0 sur le terrain du Paris SG samedi 28 novembre, il se déplace à Strasbourg samedi 5 décembre à 20h45 (Ligue 1+).\n\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FCLorient #Ligue1 #FootBreton",
-   "cards": [
-    {
-     "kicker": "Où en est le FC Lorient ?",
-     "title": "FC Lorient",
-     "lines": [
-      "12e de Ligue 1 avec 16 points après 12 journées."
-     ],
-     "rows": [
-      [
-       "Dernier",
-       "Paris SG (extérieur)",
-       "défaite 2-0"
-      ],
-      [
-       "Précédent",
-       "Rennes (domicile)",
-       "nul 1-1"
-      ],
-      [
-       "Avant",
-       "Le Havre (extérieur)",
-       "victoire 2-0"
-      ],
-      [
-       "Prochain",
-       "Strasbourg (extérieur)",
-       "sam. 5 déc., 20h45 · Ligue 1+"
+      "id": "2026-11-29-libre",
+      "at": "2026-11-29T12:46+01:00",
+      "type": "carousel",
+      "caption": "🏉 28-28 : Vannes (@rugbyclubvannes) arrache le match nul au Stade Français !\nSamedi 28 novembre, en Top 14, un essai d'Alemanno à la 78e minute, transformé par Cotarmanac'h, a permis aux Vannetais de revenir avec le nul.\nCe sont leurs premiers points de la saison à l'extérieur.\nProchain rendez-vous : Bayonne, samedi 5 décembre à 16h35, au stade de la Rabine.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #Breizh #RugbyBretagne #Rugby #Bretagne",
+      "cards": [
+        {
+          "kicker": "Top 14 · 10e journée",
+          "title": "28-28 au Stade Français",
+          "lines": [
+            "Samedi 28 novembre, Vannes a arraché le match nul."
+          ],
+          "color": "rugby",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "78e minute",
+          "title": "L'essai d'Alemanno",
+          "lines": [
+            "Cotarmanac'h a réussi la transformation."
+          ],
+          "color": "rugby",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "À l'extérieur",
+          "title": "Les premiers points",
+          "lines": [
+            "Les Vannetais prennent leurs premiers points de la saison loin de leurs bases."
+          ],
+          "color": "rugby",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Prochain rendez-vous",
+          "title": "Vannes – Bayonne",
+          "lines": [
+            "Samedi 5 décembre à 16h35, au stade de la Rabine (Canal+ Live)."
+          ],
+          "color": "rugby",
+          "foot": "breizh.tribuneouest.fr"
+        }
       ]
-     ],
-     "color": "foot",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-01-anniv",
-   "at": "2026-12-01T18:35+01:00",
-   "type": "story",
-   "cards": [
+    },
     {
-     "kicker": "Il y a 5 ans",
-     "title": "Brest réussit la passe de cinq",
-     "lines": [
-      "Le 1er décembre 2021, Brest bat Saint-Étienne 1-0 en Ligue 1.",
-      "Romain Faivre marque le seul but du match, sur penalty, à la 64e minute.",
-      "Avec ce succès, les Brestois enchaînent une 5e victoire de rang en championnat."
-     ],
-     "color": "foot"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-02-fb-libre",
-   "at": "2026-12-02T12:38+01:00",
-   "type": "facebook",
-   "facebook": {
-    "message": "🏀 Fougères, trois Trophées Coupe de France d'affilée\nLe Pays de Fougères Basket a remporté le Trophée Coupe de France en 2022, 2023 et 2024.\nLe club est né en 2009 de la réunion de clubs de Fougères et de Luitré.\nIl évolue cette saison en NM1 (poule B), à la salle Justy-Specker.\nAvez-vous un souvenir de ces trois sacres ?\nLa suite sur le site : https://breizh.tribuneouest.fr/club/pays-de-fougeres-basket\n#TribuneBreizh",
-    "link": "https://breizh.tribuneouest.fr/club/pays-de-fougeres-basket"
-   }
-  },
-  {
-   "id": "2026-12-02-affiche",
-   "at": "2026-12-02T13:17+01:00",
-   "type": "carousel",
-   "visuels": [
-    "derby",
-    "face"
-   ],
-   "caption": "⚽ 2 sur 2 : Rennes (@staderennaisfc) a remporté les deux derbys de la saison 2025-2026 face à Brest (@stadebrestois29), 3-1 puis 4-3.\nRendez-vous dimanche 6 décembre à 17h15 au Roazhon Park, pour la 13e journée de Ligue 1 (Ligue 1+).\nBrest arrive avec 4 victoires de suite en championnat, sans encaisser de but.\nQuel score voyez-vous pour ce derby ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #Breizh #FootballBretagne #FootBreton #Ligue1"
-  },
-  {
-   "id": "2026-12-02-quiz",
-   "at": "2026-12-02T17:22+01:00",
-   "type": "feed",
-   "caption": "Un derby breton se cache dans notre quiz du mercredi !\nLa question : le 10 septembre 1983, sur quel score s'est achevé le premier derby entre le Stade Rennais et le Stade Brestois dans l'élite ?\nDites-nous en commentaire ce que vous pensez ! Réponse ce soir en story.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootballBretagne #FootBreton #Bretagne",
-   "cards": [
-    {
-     "kicker": "Le quiz du mercredi",
-     "title": "Rennes-Brest 1983 : quel score au 1er derby dans l'élite ?",
-     "lines": [
-      "Réponse ce soir en story."
-     ],
-     "color": "foot",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-02-story-quiz",
-   "at": "2026-12-02T20:43+01:00",
-   "type": "story",
-   "cards": [
-    {
-     "kicker": "La réponse du quiz",
-     "title": "1-1",
-     "lines": [
-      "Le 10 septembre 1983, le premier derby entre les deux clubs dans l'élite s'est achevé sur un nul devant 21 334 spectateurs."
-     ],
-     "color": "foot",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-03-fb-regional",
-   "at": "2026-12-03T12:41+01:00",
-   "type": "facebook",
-   "facebook": {
-    "message": "Régional 2 · groupe C : où en sont les clubs ?\nAprès la 8e journée (29 novembre) :\n1. Auray FC, 19 pts\n2. AS Ménimur, 15 pts\n3. Baud FC, 13 pts\n4. Vannes OC (B), 12 pts\n5. Avenir Theix, 12 pts\n12. CS Bignan, 7 pts\nLe leader, Auray, s'est imposé 1-0 sur le terrain de l'Avenir Theix.\nVotre club tient-il son rang ? Racontez-nous en commentaire !\nTous les classements : https://breizh.tribuneouest.fr/sport/foot-amateur\n#TribuneBreizh",
-    "link": "https://breizh.tribuneouest.fr/sport/foot-amateur"
-   },
-   "image": "none"
-  },
-  {
-   "id": "2026-12-03-club-vannes",
-   "at": "2026-12-03T12:52+01:00",
-   "type": "feed",
-   "caption": "Où en est le RC Vannes @rugbyclubvannes ? Le club est 14e du Top 14 avec 11 points après 10 journées. Après le match nul arraché au Stade Français (28-28) samedi 28 novembre, il reçoit Bayonne samedi 5 décembre à 16h35 au stade de la Rabine (Canal+ Live).\n\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #RugbyBretagne #Rugby #Vannes",
-   "cards": [
-    {
-     "kicker": "Où en est le RC Vannes ?",
-     "title": "RC Vannes",
-     "lines": [
-      "14e du Top 14 avec 11 points après 10 journées."
-     ],
-     "rows": [
-      [
-       "Dernier",
-       "Stade Français (extérieur)",
-       "nul 28-28"
+      "id": "2026-11-29-fb-coupe",
+      "at": "2026-11-29T14:37+01:00",
+      "type": "facebook",
+      "cards": [
+        {
+          "kicker": "Coupe de France · 8e tour",
+          "title": "3 clubs bretons qualifiés",
+          "lines": [
+            "Samedi 28 novembre : direction les 32es de finale."
+          ],
+          "rows": [
+            [
+              "Lannion – Laval",
+              "1-1 (5-4 t.a.b.)"
+            ],
+            [
+              "Vannes OC – Concarneau",
+              "1-4"
+            ],
+            [
+              "St-P. Milizac – Pontivyen",
+              "3-2"
+            ]
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
       ],
-      [
-       "Précédent",
-       "Bordeaux-Bègles",
-       "victoire 23-14"
-      ],
-      [
-       "Avant",
-       "Lyon (extérieur)",
-       "défaite 48-25"
-      ],
-      [
-       "Prochain",
-       "Bayonne (domicile)",
-       "sam. 5 déc., 16h35 · Canal+ Live"
+      "facebook": {
+        "message": "⚽ 3 clubs bretons en 32es de finale de la Coupe de France !\nConcarneau a remporté le derby à Vannes OC (1-4) et Saint-Pierre Milizac a battu le Stade Pontivyen (3-2), samedi 28 novembre.\nLannion a éliminé Laval, club de Ligue 2, aux tirs au but (1-1, 5-4).\nTirage au sort le lundi 30 novembre à 19h, avec l'entrée de Rennes, Brest et Lorient.\n#TribuneBreizh #FootBreton",
+        "link": "https://breizh.tribuneouest.fr/sport/foot-amateur",
+        "image": "first"
+      }
+    },
+    {
+      "id": "2026-11-29-actu-1719",
+      "at": "2026-11-29T17:35+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Route du Rhum",
+          "title": "Rémy Gérin est arrivé",
+          "lines": [
+            "Le skipper de La Trinité-sur-Mer a franchi la ligne à Pointe-à-Pitre dimanche 29 novembre à 0h43 (heure de Paris), soit samedi 28 à 19h43 en Guadeloupe.",
+            "Il termine 11e en Vintage mono sur Faiaoahé, en 27 jours, 11 heures et 41 minutes."
+          ],
+          "color": "voile"
+        }
       ]
-     ],
-     "color": "rugby",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-03-libre",
-   "at": "2026-12-03T20:11+01:00",
-   "type": "carousel",
-   "caption": "🚴 2 étapes du Tour de France 2027 passeront par la Bretagne !\nMercredi 7 juillet 2027, la 5e étape ira de Pontorson à Plumelec (178 km), avec la côte de Cadoudal gravie deux fois et l'arrivée à son sommet.\nJeudi 8 juillet 2027, le peloton partira de Vannes pour rejoindre Angers (193 km).\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #Breizh #Cyclisme #CyclismeBreton #TourDeFrance",
-   "cards": [
-    {
-     "kicker": "Tour de France 2027",
-     "title": "2 étapes passent en Bretagne",
-     "lines": [
-      "Les mercredi 7 et jeudi 8 juillet 2027."
-     ],
-     "color": "velo",
-     "foot": "breizh.tribuneouest.fr"
     },
     {
-     "kicker": "Mercredi 7 juillet 2027",
-     "title": "Pontorson → Plumelec",
-     "lines": [
-      "5e étape, 178 km.",
-      "Par Combourg, Bécherel, Saint-Méen-le-Grand, Ploërmel et Sérent."
-     ],
-     "color": "velo",
-     "foot": "breizh.tribuneouest.fr"
-    },
-    {
-     "kicker": "Le final",
-     "title": "La côte de Cadoudal",
-     "lines": [
-      "Gravie deux fois dans une boucle finale de 13 km, avec l'arrivée au sommet."
-     ],
-     "color": "velo",
-     "foot": "breizh.tribuneouest.fr"
-    },
-    {
-     "kicker": "Jeudi 8 juillet 2027",
-     "title": "Vannes → Angers",
-     "lines": [
-      "6e étape, 193 km, par Questembert, Rochefort-en-Terre et Redon.",
-      "Une étape pour les sprinteurs."
-     ],
-     "color": "velo",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-04-reel-programme",
-   "at": "2026-12-04T10:41+01:00",
-   "type": "reel",
-   "video": "insta/reels/2026-12-04-reel-programme.mp4",
-   "cover": "insta/reels/2026-12-04-reel-programme.jpg",
-   "caption": "Derby breton en Ligue 1 : Rennes @staderennaisfc – Brest @stadebrestois29, dimanche à 17h15 au Roazhon Park (Ligue 1+). À suivre aussi : Grenoble – Guingamp @eaguingamp ce vendredi à 20h00 (beIN Sports, multiplex) et Strasbourg – Lorient @fclorient samedi à 20h45 (Ligue 1+).\nVotre pronostic sur le derby Rennes – Brest ?\nTout le programme sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #Ligue1 #FootBreton #Bretagne"
-  },
-  {
-   "id": "2026-12-04-hors-foot",
-   "at": "2026-12-04T12:19+01:00",
-   "type": "carousel",
-   "caption": "Brest Bretagne Handball @bbh_officiel est 2e de la Ligue Butagaz Énergie, Union Rennes @urb_off partage la tête de la poule B de NM1 avec Challans, Rennes Volley est 5e de la Ligue B masculine et Quimper Volley @quimpervolley29 4e de la poule A de l'Élite féminine.\nVannes @rugbyclubvannes reçoit Bayonne ce samedi à 16h35, et le derby de volley entre Quimper et le Rennes EC se joue le même jour à 20h.\nQuel derby breton aimez-vous le plus suivre, tous sports confondus ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #HandballBretagne #BasketBretagne #RugbyBretagne",
-   "cards": [
-    {
-     "kicker": "Les Bretons hors foot",
-     "title": "Le point de la semaine",
-     "lines": [
-      "Hand, basket, rugby, volley : où en sont-ils ?"
-     ],
-     "color": "accent",
-     "foot": "breizh.tribuneouest.fr"
-    },
-    {
-     "kicker": "Handball",
-     "title": "Les clubs bretons",
-     "lines": [
-      "Brest BH est 2e de la Ligue Butagaz Énergie (29 pts) ; Cesson-Rennes est 15e de la StarLigue (3 pts)."
-     ],
-     "rows": [
-      [
-       "Dernier",
-       "Stella Saint-Maur – Brest BH",
-       "24-41"
-      ],
-      [
-       "Prochain",
-       "Strasbourg-Achenheim – Brest BH",
-       "dim. 3 janv., 15h"
-      ],
-      [
-       "Dernier",
-       "Cesson-Rennes – Saran",
-       "30-32"
-      ],
-      [
-       "Prochain",
-       "Chambéry – Cesson-Rennes",
-       "ven. 11 déc. (à confirmer)"
+      "id": "2026-11-29-amateur",
+      "at": "2026-11-29T20:40+01:00",
+      "type": "carousel",
+      "caption": "⚽ Plouvorn prend le large en Régional 1 : victoire 2-0 à Saint-Renan ce dimanche 29 novembre et 4 points d'avance dans le groupe A.\nSamedi 28 novembre, en Coupe de France, Lannion, Saint-Pierre Milizac et Concarneau @usconcarneau se sont qualifiés pour les 32es de finale.\nQuel club de National 2, Lannion ou Milizac, ira le plus loin ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootAmateur #CoupeDeFrance #FootBreton",
+      "cards": [
+        {
+          "kicker": "Foot amateur · le bilan du week-end",
+          "title": "Plouvorn, 4 points d'avance en R1",
+          "lines": [
+            "Les 28 et 29 novembre : Régional 1 et 8e tour de la Coupe de France."
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "R1 · groupe A · 10e journée",
+          "title": "Plouvorn creuse l'écart",
+          "lines": [
+            "Dimanche 29 novembre, l'AG Plouvorn a gagné 2-0 à Saint-Renan et compte 25 points.",
+            "Les Kériolets Pluvigner (21 points) ont fait match nul 1-1 contre Plabennec."
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "R1 · groupe B · 10e journée",
+          "title": "Bains-sur-Oust reste devant",
+          "lines": [
+            "Dimanche 29 novembre, les Cadets Bains-sur-Oust ont fait match nul 1-1 contre Bréquigny et comptent 21 points.",
+            "Séné, vainqueur 4-1 à Dinard, rejoint son adversaire du jour à 19 points."
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Coupe de France · 8e tour",
+          "title": "3 clubs bretons qualifiés",
+          "lines": [
+            "Samedi 28 novembre."
+          ],
+          "rows": [
+            [
+              "Lannion – Laval",
+              "1-1 (5-4 t.a.b.)"
+            ],
+            [
+              "Vannes OC – Concarneau",
+              "1-4"
+            ],
+            [
+              "St-P. Milizac – Pontivyen",
+              "3-2"
+            ]
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Petits poucets",
+          "title": "Lannion et Milizac toujours là",
+          "lines": [
+            "Lannion (N2) a éliminé deux clubs de Ligue 2 : Guingamp le 14 novembre, puis Laval le 28 novembre.",
+            "Saint-Pierre Milizac (N2) a sorti Vitré, puis le Stade Pontivyen.",
+            "Tirage des 32es de finale lundi 30 novembre à 19h ; matchs les 19 et 20 décembre."
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        }
       ]
-     ],
-     "color": "hand",
-     "foot": "breizh.tribuneouest.fr"
     },
     {
-     "kicker": "Basket",
-     "title": "Les clubs bretons",
-     "lines": [
-      "Union Rennes partage la tête de la poule B de NM1 avec Challans (9 V – 3 D) ; Landerneau est 8e de La Boulangère Wonderligue (4 V – 6 D)."
-     ],
-     "rows": [
-      [
-       "Dernier",
-       "Bordeaux – Rennes",
-       "77-87"
-      ],
-      [
-       "Prochain",
-       "Vitré – Rennes",
-       "ven. 4 déc., 20h30"
-      ],
-      [
-       "Dernier",
-       "Derthona – Landerneau",
-       "91-86"
-      ],
-      [
-       "Prochain",
-       "Landerneau – Basket Landes",
-       "dim. 6 déc., 17h"
+      "id": "2026-11-30-story-saviez",
+      "at": "2026-11-30T09:26+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Le saviez-vous ?",
+          "title": "Brest, 4-0 à Rennes",
+          "lines": [
+            "Le 20 septembre 1985, en Division 1, le Stade Brestois s'est imposé 4-0 sur la pelouse du Stade Rennais."
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        }
       ]
-     ],
-     "color": "basket",
-     "foot": "breizh.tribuneouest.fr"
     },
     {
-     "kicker": "Rugby",
-     "title": "Les clubs bretons",
-     "lines": [
-      "Vannes est 14e du Top 14 (11 pts) ; le REC est 12e de la Nationale (17 pts)."
-     ],
-     "rows": [
-      [
-       "Dernier",
-       "Stade Français – Vannes",
-       "28-28"
+      "id": "2026-11-30-fb-amateur",
+      "at": "2026-11-30T12:24+01:00",
+      "type": "facebook",
+      "facebook": {
+        "message": "Foot amateur : les résultats du week-end\n\nCoupe de France, 8e tour (samedi 28 novembre) : Lannion – Laval 1-1 (5-4 aux tirs au but), Saint-Pierre Milizac – Stade Pontivyen 3-2, TA Rennes – Rouen 1-2\nRégional 1, 10e journée (dimanche 29 novembre) :\nGroupe A : Saint-Renan – Plouvorn 0-2 (Plouvorn en tête, 25 points)\nGroupe A : US Montagnarde – Plougastel 7-1\nGroupe B : Dinard – Séné 1-4\nGroupe B : Bains-sur-Oust – Bréquigny 1-1 (Bains-sur-Oust en tête, 21 points)\n\nLe classement complet : https://breizh.tribuneouest.fr/sport/foot-amateur\n\n#TribuneBreizh",
+        "link": "https://breizh.tribuneouest.fr/sport/foot-amateur"
+      },
+      "image": "none"
+    },
+    {
+      "id": "2026-11-30-weekend",
+      "at": "2026-11-30T12:48+01:00",
+      "type": "carousel",
+      "caption": "⚽ 4 victoires de suite en Ligue 1 pour Brest (@stadebrestois29) : vainqueur du Paris FC (1-0), le voilà 4e avec 21 points.\nRennes (@staderennaisfc) s'incline à Toulouse (3-2) et Lorient (@fclorient) au Paris SG (2-0).\nEn Coupe de France, Lannion élimine Laval aux tirs au but et Concarneau (@usconcarneau) remporte le derby à Vannes OC (1-4).\n🏉 En Top 14, Vannes arrache le nul au Stade Français (28-28).\nLes résultats du vendredi 27 au dimanche 29 novembre et le classement en images.\nSwipez pour tous les résultats, sport par sport.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBretagne #FootballBretagne #Ligue1 #StadeBrestois",
+      "visuels": [
+        "resultats",
+        "resfoot",
+        "reshand",
+        "resbasket",
+        "resrugby",
+        "resvolley",
+        "classement"
       ],
-      [
-       "Prochain",
-       "Vannes – Bayonne",
-       "sam. 5 déc., 16h35"
-      ],
-      [
-       "Dernier",
-       "Massy – Rennes",
-       "45-13"
-      ],
-      [
-       "Prochain",
-       "Rennes – Mont-de-Marsan",
-       "sam. 5 déc., 18h"
+      "facebook": {
+        "at": "2026-11-30T08:19+01:00",
+        "message": "⚽ 4 victoires de suite en Ligue 1 pour Brest : vainqueur du Paris FC (1-0), le voilà 4e avec 21 points.\nRennes s'incline à Toulouse (3-2) et Lorient au Paris SG (2-0). En Coupe de France, Lannion élimine Laval aux tirs au but.\n🏉 En Top 14, Vannes arrache le nul au Stade Français (28-28).\nLes résultats du 27 au 29 novembre et le classement en images.\nTous les sports suivis en images : football, handball, basket, rugby, volley.\n#TribuneBreizh #SportBretagne #FootballBretagne",
+        "link": "https://breizh.tribuneouest.fr/",
+        "image": "all"
+      }
+    },
+    {
+      "id": "2026-11-30-story-newsletter",
+      "at": "2026-11-30T18:30+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Nouveau",
+          "title": "La lettre du lundi",
+          "lines": [
+            "Chaque lundi : résultats, classements et le programme de la semaine.",
+            "Par e-mail, gratuit.",
+            "Inscription en bio."
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        }
       ]
-     ],
-     "color": "rugby",
-     "foot": "breizh.tribuneouest.fr"
     },
     {
-     "kicker": "Volley",
-     "title": "Les clubs bretons",
-     "lines": [
-      "Rennes Volley est 5e de la Ligue B masculine (14 pts) ; Quimper Volley est 4e de la poule A de l’Élite féminine (14 pts)."
-     ],
-     "rows": [
-      [
-       "Dernier",
-       "Chalon – Rennes",
-       "3-2"
+      "id": "2026-11-30-buteurs",
+      "at": "2026-11-30T20:07+01:00",
+      "type": "feed",
+      "visuels": [
+        "buteurs"
       ],
-      [
-       "Prochain",
-       "Rennes – Harnes",
-       "sam. 5 déc., 19h"
+      "caption": "Avec 9 buts en Ligue 1, Estéban Lepaul, du Stade Rennais @staderennaisfc, est en tête du classement des buteurs bretons. Son coéquipier Boulaye Dia suit avec 6 buts.\n\nQui sera le meilleur buteur breton à la trêve de Noël ?\n\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootballBretagne #Ligue1 #StadeRennais"
+    },
+    {
+      "id": "2026-12-01-feed-newsletter",
+      "at": "2026-12-01T11:00+01:00",
+      "type": "feed",
+      "caption": "🏆 Coupe de France : six clubs bretons en 32es de finale, les 19 ou 20 décembre.\n\nSaint-Pierre Milizac reçoit le Paris SG, Lannion accueille Le Mans. Rennes @staderennaisfc va à Sablé-sur-Sarthe, Brest @stadebrestois29 joue à l'extérieur, Lorient @fclorient se déplace au Stade Bordelais et Concarneau @usconcarneau à Fleury.\n\nQuel club breton ira le plus loin ?\n\nRecevez le résumé du week-end avec la lettre du lundi : lien en bio, ou sur breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBreton #CoupeDeFrance #FootBreton",
+      "cards": [
+        {
+          "kicker": "Coupe de France",
+          "title": "Six Bretons en 32es",
+          "lines": [
+            "Milizac reçoit le Paris SG, Lannion accueille Le Mans.",
+            "Rennes à Sablé, Lorient au Stade Bordelais, Concarneau à Fleury, Brest en déplacement.",
+            "Les 19 ou 20 décembre. Le résumé dans la lettre du lundi."
+          ],
+          "color": "foot",
+          "foot": "Inscription sur breizh.tribuneouest.fr"
+        }
       ],
-      [
-       "Dernier",
-       "Valenciennes – Quimper",
-       "0-3"
-      ],
-      [
-       "Prochain",
-       "Quimper – Rennes EC",
-       "sam. 5 déc., 20h"
+      "facebook": {
+        "message": "🏆 Coupe de France : six clubs bretons en 32es de finale, les 19 ou 20 décembre.\n\nSaint-Pierre Milizac reçoit le Paris SG, Lannion accueille Le Mans. Rennes va à Sablé-sur-Sarthe, Brest joue à l'extérieur, Lorient se déplace au Stade Bordelais et Concarneau à Fleury.\n\nQuel club breton ira le plus loin ?\n\nRecevez le résumé du week-end avec la lettre du lundi : https://breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBreton #CoupeDeFrance",
+        "link": "https://breizh.tribuneouest.fr",
+        "image": "first",
+        "at": "2026-12-01T11:00+01:00"
+      }
+    },
+    {
+      "id": "2026-12-01-club-lorient",
+      "at": "2026-12-01T12:38+01:00",
+      "type": "feed",
+      "caption": "Où en est le FC Lorient @fclorient ? Le club est 12e de Ligue 1 avec 16 points après 12 journées. Battu 2-0 sur le terrain du Paris SG samedi 28 novembre, il se déplace à Strasbourg samedi 5 décembre à 20h45 (Ligue 1+).\n\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FCLorient #Ligue1 #FootBreton",
+      "cards": [
+        {
+          "kicker": "Où en est le FC Lorient ?",
+          "title": "FC Lorient",
+          "lines": [
+            "12e de Ligue 1 avec 16 points après 12 journées."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Paris SG (extérieur)",
+              "défaite 2-0"
+            ],
+            [
+              "Précédent",
+              "Rennes (domicile)",
+              "nul 1-1"
+            ],
+            [
+              "Avant",
+              "Le Havre (extérieur)",
+              "victoire 2-0"
+            ],
+            [
+              "Prochain",
+              "Strasbourg (extérieur)",
+              "sam. 5 déc., 20h45 · Ligue 1+"
+            ]
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
       ]
-     ],
-     "color": "accent",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-04-story-programme",
-   "at": "2026-12-04T17:37+01:00",
-   "type": "story",
-   "cards": [
+    },
     {
-     "kicker": "Le programme du week-end",
-     "title": "Du vendredi 4 au dimanche 6 décembre",
-     "lines": [
-      "Les Bretons en action, avec le derby Rennes – Brest."
-     ],
-     "rows": [
-      [
-       "Ven. 4 · 20h",
-       "Grenoble – Guingamp (Ligue 2)",
-       "beIN Sports (multiplex)"
-      ],
-      [
-       "Ven. 4 · 20h30",
-       "Vitré – Union Rennes (NM1)",
-       ""
-      ],
-      [
-       "Sam. 5 · 14h45",
-       "Concarneau – Le Puy (Ligue 3)",
-       ""
-      ],
-      [
-       "Sam. 5 · 16h35",
-       "Vannes – Bayonne (Top 14)",
-       "Canal+ Live"
-      ],
-      [
-       "Sam. 5 · 20h",
-       "Quimper – Rennes EC (Élite féminine, volley)",
-       ""
-      ],
-      [
-       "Sam. 5 · 20h45",
-       "Strasbourg – Lorient (Ligue 1)",
-       "Ligue 1+"
-      ],
-      [
-       "Dim. 6 · 17h",
-       "Landerneau – Basket Landes (La Boulangère Wonderligue)",
-       "france.tv"
-      ],
-      [
-       "Dim. 6 · 17h15",
-       "Rennes – Brest (Ligue 1)",
-       "Ligue 1+"
+      "id": "2026-12-01-anniv",
+      "at": "2026-12-01T18:35+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Il y a 5 ans",
+          "title": "Brest réussit la passe de cinq",
+          "lines": [
+            "Le 1er décembre 2021, Brest bat Saint-Étienne 1-0 en Ligue 1.",
+            "Romain Faivre marque le seul but du match, sur penalty, à la 64e minute.",
+            "Avec ce succès, les Brestois enchaînent une 5e victoire de rang en championnat."
+          ],
+          "color": "foot"
+        }
       ]
-     ],
-     "color": "accent",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-04-anniv",
-   "at": "2026-12-04T18:35+01:00",
-   "type": "story",
-   "cards": [
-    {
-     "kicker": "Il y a 5 ans",
-     "title": "Terrier signe un triplé à Saint-Étienne",
-     "lines": [
-      "Le 5 décembre 2021, le Stade Rennais s’impose 5-0 à Saint-Étienne en Ligue 1.",
-      "Martin Terrier marque trois buts. Maçon (contre son camp) et Ugochukwu complètent.",
-      "Ce succès plaçait Rennes à la 2e place du championnat."
-     ],
-     "color": "foot"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-04-fb-hors-foot",
-   "at": "2026-12-04T19:07+01:00",
-   "type": "facebook",
-   "cards": [
-    {
-     "kicker": "Les Bretons hors foot",
-     "title": "Le point de la semaine",
-     "lines": [
-      "Hand, basket, rugby, volley : où en sont-ils ?"
-     ],
-     "color": "accent",
-     "foot": "breizh.tribuneouest.fr"
     },
     {
-     "kicker": "Handball",
-     "title": "Les clubs bretons",
-     "lines": [
-      "Brest BH est 2e de la Ligue Butagaz Énergie (29 pts) ; Cesson-Rennes est 15e de la StarLigue (3 pts)."
-     ],
-     "rows": [
-      [
-       "Dernier",
-       "Stella Saint-Maur – Brest BH",
-       "24-41"
+      "id": "2026-12-02-fb-libre",
+      "at": "2026-12-02T12:38+01:00",
+      "type": "facebook",
+      "facebook": {
+        "message": "🏀 Fougères, trois Trophées Coupe de France d'affilée\nLe Pays de Fougères Basket a remporté le Trophée Coupe de France en 2022, 2023 et 2024.\nLe club est né en 2009 de la réunion de clubs de Fougères et de Luitré.\nIl évolue cette saison en NM1 (poule B), à la salle Justy-Specker.\nAvez-vous un souvenir de ces trois sacres ?\nLa suite sur le site : https://breizh.tribuneouest.fr/club/pays-de-fougeres-basket\n#TribuneBreizh",
+        "link": "https://breizh.tribuneouest.fr/club/pays-de-fougeres-basket"
+      }
+    },
+    {
+      "id": "2026-12-02-affiche",
+      "at": "2026-12-02T13:17+01:00",
+      "type": "carousel",
+      "visuels": [
+        "derby",
+        "face"
       ],
-      [
-       "Prochain",
-       "Strasbourg-Achenheim – Brest BH",
-       "dim. 3 janv., 15h"
-      ],
-      [
-       "Dernier",
-       "Cesson-Rennes – Saran",
-       "30-32"
-      ],
-      [
-       "Prochain",
-       "Chambéry – Cesson-Rennes",
-       "ven. 11 déc. (à confirmer)"
+      "caption": "⚽ 2 sur 2 : Rennes (@staderennaisfc) a remporté les deux derbys de la saison 2025-2026 face à Brest (@stadebrestois29), 3-1 puis 4-3.\nRendez-vous dimanche 6 décembre à 17h15 au Roazhon Park, pour la 13e journée de Ligue 1 (Ligue 1+).\nBrest arrive avec 4 victoires de suite en championnat, sans encaisser de but.\nQuel score voyez-vous pour ce derby ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #Breizh #FootballBretagne #FootBreton #Ligue1"
+    },
+    {
+      "id": "2026-12-02-quiz",
+      "at": "2026-12-02T17:22+01:00",
+      "type": "feed",
+      "caption": "Un derby breton se cache dans notre quiz du mercredi !\nLa question : le 10 septembre 1983, sur quel score s'est achevé le premier derby entre le Stade Rennais et le Stade Brestois dans l'élite ?\nDites-nous en commentaire ce que vous pensez ! Réponse ce soir en story.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootballBretagne #FootBreton #Bretagne",
+      "cards": [
+        {
+          "kicker": "Le quiz du mercredi",
+          "title": "Rennes-Brest 1983 : quel score au 1er derby dans l'élite ?",
+          "lines": [
+            "Réponse ce soir en story."
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
       ]
-     ],
-     "color": "hand",
-     "foot": "breizh.tribuneouest.fr"
     },
     {
-     "kicker": "Basket",
-     "title": "Les clubs bretons",
-     "lines": [
-      "Union Rennes partage la tête de la poule B de NM1 avec Challans (9 V – 3 D) ; Landerneau est 8e de La Boulangère Wonderligue (4 V – 6 D)."
-     ],
-     "rows": [
-      [
-       "Dernier",
-       "Bordeaux – Rennes",
-       "77-87"
-      ],
-      [
-       "Prochain",
-       "Vitré – Rennes",
-       "ven. 4 déc., 20h30"
-      ],
-      [
-       "Dernier",
-       "Derthona – Landerneau",
-       "91-86"
-      ],
-      [
-       "Prochain",
-       "Landerneau – Basket Landes",
-       "dim. 6 déc., 17h"
+      "id": "2026-12-02-story-quiz",
+      "at": "2026-12-02T20:43+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "La réponse du quiz",
+          "title": "1-1",
+          "lines": [
+            "Le 10 septembre 1983, le premier derby entre les deux clubs dans l'élite s'est achevé sur un nul devant 21 334 spectateurs."
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
       ]
-     ],
-     "color": "basket",
-     "foot": "breizh.tribuneouest.fr"
     },
     {
-     "kicker": "Rugby",
-     "title": "Les clubs bretons",
-     "lines": [
-      "Vannes est 14e du Top 14 (11 pts) ; le REC est 12e de la Nationale (17 pts)."
-     ],
-     "rows": [
-      [
-       "Dernier",
-       "Stade Français – Vannes",
-       "28-28"
-      ],
-      [
-       "Prochain",
-       "Vannes – Bayonne",
-       "sam. 5 déc., 16h35"
-      ],
-      [
-       "Dernier",
-       "Massy – Rennes",
-       "45-13"
-      ],
-      [
-       "Prochain",
-       "Rennes – Mont-de-Marsan",
-       "sam. 5 déc., 18h"
+      "id": "2026-12-03-fb-regional",
+      "at": "2026-12-03T12:41+01:00",
+      "type": "facebook",
+      "facebook": {
+        "message": "Régional 2 · groupe C : où en sont les clubs ?\nAprès la 8e journée (29 novembre) :\n1. Auray FC, 19 pts\n2. AS Ménimur, 15 pts\n3. Baud FC, 13 pts\n4. Vannes OC (B), 12 pts\n5. Avenir Theix, 12 pts\n12. CS Bignan, 7 pts\nLe leader, Auray, s'est imposé 1-0 sur le terrain de l'Avenir Theix.\nVotre club tient-il son rang ? Racontez-nous en commentaire !\nTous les classements : https://breizh.tribuneouest.fr/sport/foot-amateur\n#TribuneBreizh",
+        "link": "https://breizh.tribuneouest.fr/sport/foot-amateur"
+      },
+      "image": "none"
+    },
+    {
+      "id": "2026-12-03-club-vannes",
+      "at": "2026-12-03T12:52+01:00",
+      "type": "feed",
+      "caption": "Où en est le RC Vannes @rugbyclubvannes ? Le club est 14e du Top 14 avec 11 points après 10 journées. Après le match nul arraché au Stade Français (28-28) samedi 28 novembre, il reçoit Bayonne samedi 5 décembre à 16h35 au stade de la Rabine (Canal+ Live).\n\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #RugbyBretagne #Rugby #Vannes",
+      "cards": [
+        {
+          "kicker": "Où en est le RC Vannes ?",
+          "title": "RC Vannes",
+          "lines": [
+            "14e du Top 14 avec 11 points après 10 journées."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Stade Français (extérieur)",
+              "nul 28-28"
+            ],
+            [
+              "Précédent",
+              "Bordeaux-Bègles",
+              "victoire 23-14"
+            ],
+            [
+              "Avant",
+              "Lyon (extérieur)",
+              "défaite 48-25"
+            ],
+            [
+              "Prochain",
+              "Bayonne (domicile)",
+              "sam. 5 déc., 16h35 · Canal+ Live"
+            ]
+          ],
+          "color": "rugby",
+          "foot": "breizh.tribuneouest.fr"
+        }
       ]
-     ],
-     "color": "rugby",
-     "foot": "breizh.tribuneouest.fr"
     },
     {
-     "kicker": "Volley",
-     "title": "Les clubs bretons",
-     "lines": [
-      "Rennes Volley est 5e de la Ligue B masculine (14 pts) ; Quimper Volley est 4e de la poule A de l’Élite féminine (14 pts)."
-     ],
-     "rows": [
-      [
-       "Dernier",
-       "Chalon – Rennes",
-       "3-2"
-      ],
-      [
-       "Prochain",
-       "Rennes – Harnes",
-       "sam. 5 déc., 19h"
-      ],
-      [
-       "Dernier",
-       "Valenciennes – Quimper",
-       "0-3"
-      ],
-      [
-       "Prochain",
-       "Quimper – Rennes EC",
-       "sam. 5 déc., 20h"
+      "id": "2026-12-03-libre",
+      "at": "2026-12-03T20:11+01:00",
+      "type": "carousel",
+      "caption": "🚴 2 étapes du Tour de France 2027 passeront par la Bretagne !\nMercredi 7 juillet 2027, la 5e étape ira de Pontorson à Plumelec (178 km), avec la côte de Cadoudal gravie deux fois et l'arrivée à son sommet.\nJeudi 8 juillet 2027, le peloton partira de Vannes pour rejoindre Angers (193 km).\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #Breizh #Cyclisme #CyclismeBreton #TourDeFrance",
+      "cards": [
+        {
+          "kicker": "Tour de France 2027",
+          "title": "2 étapes passent en Bretagne",
+          "lines": [
+            "Les mercredi 7 et jeudi 8 juillet 2027."
+          ],
+          "color": "velo",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Mercredi 7 juillet 2027",
+          "title": "Pontorson → Plumelec",
+          "lines": [
+            "5e étape, 178 km.",
+            "Par Combourg, Bécherel, Saint-Méen-le-Grand, Ploërmel et Sérent."
+          ],
+          "color": "velo",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Le final",
+          "title": "La côte de Cadoudal",
+          "lines": [
+            "Gravie deux fois dans une boucle finale de 13 km, avec l'arrivée au sommet."
+          ],
+          "color": "velo",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Jeudi 8 juillet 2027",
+          "title": "Vannes → Angers",
+          "lines": [
+            "6e étape, 193 km, par Questembert, Rochefort-en-Terre et Redon.",
+            "Une étape pour les sprinteurs."
+          ],
+          "color": "velo",
+          "foot": "breizh.tribuneouest.fr"
+        }
       ]
-     ],
-     "color": "accent",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ],
-   "facebook": {
-    "message": "Brest Bretagne Handball est 2e de la Ligue Butagaz Énergie, Union Rennes partage la tête de la poule B de NM1 avec Challans, Rennes Volley est 5e de la Ligue B masculine et Quimper Volley 4e de la poule A de l'Élite féminine.\nVannes reçoit Bayonne ce samedi à 16h35, et le derby de volley entre Quimper et le Rennes EC se joue le même jour à 20h.\nQuel derby breton aimez-vous le plus suivre, tous sports confondus ?\nTout le détail sur breizh.tribuneouest.fr\n#TribuneBreizh #SportBreton",
-    "link": "https://breizh.tribuneouest.fr/",
-    "image": "all"
-   }
-  },
-  {
-   "id": "2026-12-05-pronostic",
-   "at": "2026-12-05T10:38+01:00",
-   "type": "feed",
-   "caption": "Derby breton ce dimanche 6 décembre au Roazhon Park : le Stade Rennais @staderennaisfc reçoit le Stade Brestois @stadebrestois29 à 17h15, en Ligue 1, sur Ligue 1+.\nVotre score ? Dites-le en commentaire !\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #Ligue1 #StadeRennais #StadeBrestois",
-   "cards": [
-    {
-     "kicker": "Pronostic du week-end",
-     "title": "Rennes – Brest",
-     "lines": [
-      "Dimanche 6 décembre · 17h15 · Ligue 1 · Ligue 1+"
-     ],
-     "color": "foot",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-05-fb-face",
-   "at": "2026-12-05T12:47+01:00",
-   "type": "facebook",
-   "visuels": [
-    "face"
-   ],
-   "facebook": {
-    "message": "Derby breton : Rennes – Brest\nLigue 1, 13e journée : demain, dimanche 6 décembre à 17h15, au Roazhon Park, sur Ligue 1+.\nForme récente et classement : https://breizh.tribuneouest.fr/sport/football\n#TribuneBreizh #SportBreton",
-    "link": "https://breizh.tribuneouest.fr/sport/football",
-    "image": "first"
-   }
-  },
-  {
-   "id": "2026-12-05-face",
-   "at": "2026-12-05T18:34+01:00",
-   "type": "feed",
-   "visuels": [
-    "face"
-   ],
-   "caption": "Derby breton demain, dimanche 6 décembre, au Roazhon Park : Rennes @staderennaisfc reçoit Brest @stadebrestois29 à 17h15, en Ligue 1, sur Ligue 1+.\nQui l'emporte ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootBreton #Ligue1 #StadeRennais"
-  },
-  {
-   "id": "2026-12-05-libre",
-   "at": "2026-12-05T20:12+01:00",
-   "type": "carousel",
-   "caption": "3 victoires bretonnes à retenir du vendredi 4 décembre ⚽🏀\nGuingamp (@eaguingamp) a renversé Grenoble (1-2) en Ligue 2. En NM1, Vitré (@aurore_vitre_basket) a remporté le derby contre l'Union Rennes (91-83) et Fougères (@paysdefougeresbasket) a battu Challans (92-90).\nEn EuroCup féminine, Landerneau (@lbb_hn) se qualifie aussi pour le premier tour des play-offs.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #BasketBretagne #FootBreton #Ligue2",
-   "cards": [
-    {
-     "kicker": "Vendredi 4 décembre",
-     "title": "3 victoires à retenir",
-     "lines": [
-      "Guingamp en Ligue 2, Vitré et Fougères en NM1."
-     ],
-     "color": "accent",
-     "foot": "breizh.tribuneouest.fr"
     },
     {
-     "kicker": "Football · Ligue 2",
-     "title": "Grenoble 1-2 Guingamp",
-     "lines": [
-      "Buts d'Averlant et de Gomis : En Avant remonte au 11e rang provisoire."
-     ],
-     "color": "foot",
-     "foot": "breizh.tribuneouest.fr"
+      "id": "2026-12-04-reel-programme",
+      "at": "2026-12-04T10:41+01:00",
+      "type": "reel",
+      "video": "insta/reels/2026-12-04-reel-programme.mp4",
+      "cover": "insta/reels/2026-12-04-reel-programme.jpg",
+      "caption": "Derby breton en Ligue 1 : Rennes @staderennaisfc – Brest @stadebrestois29, dimanche à 17h15 au Roazhon Park (Ligue 1+). À suivre aussi : Grenoble – Guingamp @eaguingamp ce vendredi à 20h00 (beIN Sports, multiplex) et Strasbourg – Lorient @fclorient samedi à 20h45 (Ligue 1+).\nVotre pronostic sur le derby Rennes – Brest ?\nTout le programme sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #Ligue1 #FootBreton #Bretagne"
     },
     {
-     "kicker": "Basket · NM1",
-     "title": "Vitré 91-83 Union Rennes",
-     "lines": [
-      "L'Aurore remporte le derby à La Poultière contre un co-leader."
-     ],
-     "color": "basket",
-     "foot": "breizh.tribuneouest.fr"
-    },
-    {
-     "kicker": "Basket · NM1",
-     "title": "Fougères 92-90 Challans",
-     "lines": [
-      "Les Fougerais font tomber l'autre co-leader de la poule B."
-     ],
-     "color": "basket",
-     "foot": "breizh.tribuneouest.fr"
-    },
-    {
-     "kicker": "EuroCup féminine",
-     "title": "Landerneau en play-offs",
-     "lines": [
-      "Qualifié parmi les meilleurs troisièmes, d'après la FIBA (suivi du 3 décembre)."
-     ],
-     "color": "basket",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-06-story-resultats",
-   "at": "2026-12-06T08:30+01:00",
-   "type": "story",
-   "cards": [
-    {
-     "kicker": "Week-end du 5 décembre",
-     "title": "Les résultats",
-     "lines": [
-      "Vendredi 4 et samedi 5 décembre."
-     ],
-     "rows": [
-      [
-       "Ligue 1",
-       "Strasbourg – Lorient",
-       "0-2"
-      ],
-      [
-       "Ligue 2",
-       "Grenoble – Guingamp",
-       "1-2"
-      ],
-      [
-       "Ligue 3",
-       "Concarneau – Le Puy",
-       "1-0"
-      ],
-      [
-       "Top 14",
-       "Vannes – Bayonne",
-       "38-22"
-      ],
-      [
-       "Rugby · Nationale",
-       "Rennes – Mont-de-Marsan",
-       "13-20"
-      ],
-      [
-       "NM1",
-       "Vitré – Rennes",
-       "91-83"
-      ],
-      [
-       "NM1",
-       "Fougères – Challans",
-       "92-90"
+      "id": "2026-12-04-hors-foot",
+      "at": "2026-12-04T12:19+01:00",
+      "type": "carousel",
+      "caption": "Brest Bretagne Handball @bbh_officiel est 2e de la Ligue Butagaz Énergie, Union Rennes @urb_off partage la tête de la poule B de NM1 avec Challans, Rennes Volley est 5e de la Ligue B masculine et Quimper Volley @quimpervolley29 4e de la poule A de l'Élite féminine.\nVannes @rugbyclubvannes reçoit Bayonne ce samedi à 16h35, et le derby de volley entre Quimper et le Rennes EC se joue le même jour à 20h.\nQuel derby breton aimez-vous le plus suivre, tous sports confondus ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #HandballBretagne #BasketBretagne #RugbyBretagne",
+      "cards": [
+        {
+          "kicker": "Les Bretons hors foot",
+          "title": "Le point de la semaine",
+          "lines": [
+            "Hand, basket, rugby, volley : où en sont-ils ?"
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Handball",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Brest BH est 2e de la Ligue Butagaz Énergie (29 pts) ; Cesson-Rennes est 15e de la StarLigue (3 pts)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Stella Saint-Maur – Brest BH",
+              "24-41"
+            ],
+            [
+              "Prochain",
+              "Strasbourg-Achenheim – Brest BH",
+              "dim. 3 janv., 15h"
+            ],
+            [
+              "Dernier",
+              "Cesson-Rennes – Saran",
+              "30-32"
+            ],
+            [
+              "Prochain",
+              "Chambéry – Cesson-Rennes",
+              "ven. 11 déc. (à confirmer)"
+            ]
+          ],
+          "color": "hand",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Basket",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Union Rennes partage la tête de la poule B de NM1 avec Challans (9 V – 3 D) ; Landerneau est 8e de La Boulangère Wonderligue (4 V – 6 D)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Bordeaux – Rennes",
+              "77-87"
+            ],
+            [
+              "Prochain",
+              "Vitré – Rennes",
+              "ven. 4 déc., 20h30"
+            ],
+            [
+              "Dernier",
+              "Derthona – Landerneau",
+              "91-86"
+            ],
+            [
+              "Prochain",
+              "Landerneau – Basket Landes",
+              "dim. 6 déc., 17h"
+            ]
+          ],
+          "color": "basket",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Rugby",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Vannes est 14e du Top 14 (11 pts) ; le REC est 12e de la Nationale (17 pts)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Stade Français – Vannes",
+              "28-28"
+            ],
+            [
+              "Prochain",
+              "Vannes – Bayonne",
+              "sam. 5 déc., 16h35"
+            ],
+            [
+              "Dernier",
+              "Massy – Rennes",
+              "45-13"
+            ],
+            [
+              "Prochain",
+              "Rennes – Mont-de-Marsan",
+              "sam. 5 déc., 18h"
+            ]
+          ],
+          "color": "rugby",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Volley",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Rennes Volley est 5e de la Ligue B masculine (14 pts) ; Quimper Volley est 4e de la poule A de l’Élite féminine (14 pts)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Chalon – Rennes",
+              "3-2"
+            ],
+            [
+              "Prochain",
+              "Rennes – Harnes",
+              "sam. 5 déc., 19h"
+            ],
+            [
+              "Dernier",
+              "Valenciennes – Quimper",
+              "0-3"
+            ],
+            [
+              "Prochain",
+              "Quimper – Rennes EC",
+              "sam. 5 déc., 20h"
+            ]
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        }
       ]
-     ],
-     "color": "accent",
-     "foot": "Source : breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-06-fb-velo",
-   "at": "2026-12-06T09:42+01:00",
-   "type": "facebook",
-   "cards": [
-    {
-     "kicker": "Tour de France 2027",
-     "title": "2 étapes passent en Bretagne",
-     "lines": [
-      "Les mercredi 7 et jeudi 8 juillet 2027."
-     ],
-     "color": "velo",
-     "foot": "breizh.tribuneouest.fr"
     },
     {
-     "kicker": "Mercredi 7 juillet 2027",
-     "title": "Pontorson → Plumelec",
-     "lines": [
-      "5e étape, 178 km.",
-      "Par Combourg, Bécherel, Saint-Méen-le-Grand, Ploërmel et Sérent."
-     ],
-     "color": "velo",
-     "foot": "breizh.tribuneouest.fr"
+      "id": "2026-12-04-story-programme",
+      "at": "2026-12-04T17:37+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Le programme du week-end",
+          "title": "Du vendredi 4 au dimanche 6 décembre",
+          "lines": [
+            "Les Bretons en action, avec le derby Rennes – Brest."
+          ],
+          "rows": [
+            [
+              "Ven. 4 · 20h",
+              "Grenoble – Guingamp (Ligue 2)",
+              "beIN Sports (multiplex)"
+            ],
+            [
+              "Ven. 4 · 20h30",
+              "Vitré – Union Rennes (NM1)",
+              ""
+            ],
+            [
+              "Sam. 5 · 14h45",
+              "Concarneau – Le Puy (Ligue 3)",
+              ""
+            ],
+            [
+              "Sam. 5 · 16h35",
+              "Vannes – Bayonne (Top 14)",
+              "Canal+ Live"
+            ],
+            [
+              "Sam. 5 · 20h",
+              "Quimper – Rennes EC (Élite féminine, volley)",
+              ""
+            ],
+            [
+              "Sam. 5 · 20h45",
+              "Strasbourg – Lorient (Ligue 1)",
+              "Ligue 1+"
+            ],
+            [
+              "Dim. 6 · 17h",
+              "Landerneau – Basket Landes (La Boulangère Wonderligue)",
+              "france.tv"
+            ],
+            [
+              "Dim. 6 · 17h15",
+              "Rennes – Brest (Ligue 1)",
+              "Ligue 1+"
+            ]
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
     },
     {
-     "kicker": "Le final",
-     "title": "La côte de Cadoudal",
-     "lines": [
-      "Gravie deux fois dans une boucle finale de 13 km, avec l'arrivée au sommet."
-     ],
-     "color": "velo",
-     "foot": "breizh.tribuneouest.fr"
+      "id": "2026-12-04-anniv",
+      "at": "2026-12-04T18:35+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Il y a 5 ans",
+          "title": "Terrier signe un triplé à Saint-Étienne",
+          "lines": [
+            "Le 5 décembre 2021, le Stade Rennais s’impose 5-0 à Saint-Étienne en Ligue 1.",
+            "Martin Terrier marque trois buts. Maçon (contre son camp) et Ugochukwu complètent.",
+            "Ce succès plaçait Rennes à la 2e place du championnat."
+          ],
+          "color": "foot"
+        }
+      ]
     },
     {
-     "kicker": "Jeudi 8 juillet 2027",
-     "title": "Vannes → Angers",
-     "lines": [
-      "6e étape, 193 km, par Questembert, Rochefort-en-Terre et Redon.",
-      "Une étape pour les sprinteurs."
-     ],
-     "color": "velo",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ],
-   "facebook": {
-    "message": "🚴 2 étapes du Tour de France 2027 passeront par la Bretagne !\nMercredi 7 juillet 2027 : Pontorson → Plumelec (178 km), avec la côte de Cadoudal gravie deux fois et l'arrivée à son sommet.\nJeudi 8 juillet 2027 : Vannes → Angers (193 km).\n#TribuneBreizh #Cyclisme #TourDeFrance",
-    "link": "https://breizh.tribuneouest.fr/",
-    "image": "all"
-   }
-  },
-  {
-   "id": "2026-12-06-story",
-   "at": "2026-12-06T10:00+01:00",
-   "type": "story",
-   "visuels": [
-    "story"
-   ]
-  },
-  {
-   "id": "2026-12-06-fb-pronostic",
-   "at": "2026-12-06T11:19+01:00",
-   "type": "facebook",
-   "cards": [
-    {
-     "kicker": "Pronostic du week-end",
-     "title": "Rennes – Brest",
-     "lines": [
-      "Dimanche 6 décembre · 17h15 · Ligue 1 · Ligue 1+"
-     ],
-     "color": "foot",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ],
-   "facebook": {
-    "message": "Pronostic du week-end : Rennes – Brest\nCe dimanche 6 décembre à 17h15, en Ligue 1 (13e journée), sur Ligue 1+.\nPour ce derby breton, quel score annoncez-vous ? Dites-le en commentaire !\nLe programme complet : https://breizh.tribuneouest.fr/sport/football\n#TribuneBreizh #SportBreton",
-    "link": "https://breizh.tribuneouest.fr/sport/football",
-    "image": "first"
-   }
-  },
-  {
-   "id": "2026-12-06-libre",
-   "at": "2026-12-06T11:47+01:00",
-   "type": "feed",
-   "caption": "🏉 6 essais pour le RC Vannes (@rugbyclubvannes) ! Samedi 5 décembre, à la Rabine, le club a battu Bayonne (38-22) lors de la 11e journée du Top 14, avec le bonus offensif.\nIl compte 16 points et quitte la dernière place pour le 12e rang. Prochain rendez-vous : dimanche 13 décembre à 14h contre Edinburgh, en Challenge Cup.\n\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBretagne #RugbyBretagne #Rugby #Breizh",
-   "cards": [
-    {
-     "kicker": "Top 14 · 11e journée",
-     "title": "Vannes 38-22 Bayonne",
-     "lines": [
-      "Six essais et le bonus offensif : Vannes est 12e avec 16 points."
-     ],
-     "color": "rugby",
-     "foot": "Samedi 5 décembre · breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-06-feminin",
-   "at": "2026-12-06T13:27+01:00",
-   "type": "carousel",
-   "visuels": [
-    "feminin",
-    "femininb"
-   ],
-   "caption": "Les Bretonnes en vue : Brest BH (@bbh_officiel) s'impose largement à Saint-Maur (24-41) en Ligue Butagaz Énergie 🤾‍♀️\nQuimper Volley (@quimpervolley29) a gagné 3-0 à Valenciennes le 28 novembre.\nCe dimanche 6 décembre : Stade Rennais Rugby (@staderennaisrugby) reçoit le Racing 92 à 15h, puis Landerneau (@lbb_hn) accueille Basket Landes à 17h 🏀\nSwipez pour toutes les Bretonnes.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #SportFeminin #HandballBretagne #Bretagne"
-  },
-  {
-   "id": "2026-12-06-amateur",
-   "at": "2026-12-06T20:40+01:00",
-   "type": "carousel",
-   "caption": "⚽ Dinan Léhon a gagné le derby contre Saint-Malo @ussaintmalo35 (2-1) samedi 5 décembre, et Vire a pris la tête de la poule Bretagne-Normandie de N2.\nEn Coupe de France, Saint-Pierre Milizac recevra le Paris SG et Lannion Le Mans le samedi 19 décembre ; Concarneau @usconcarneau ira à Fleury.\nQuel petit poucet ira le plus loin en Coupe ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootAmateur #CoupeDeFrance #FootBreton",
-   "cards": [
-    {
-     "kicker": "Foot amateur · le bilan du week-end",
-     "title": "2 clubs de N2 face à la Ligue 1",
-     "lines": [
-      "Les 5 et 6 décembre : National 1, National 2 et petits poucets de la Coupe de France."
-     ],
-     "color": "amateur",
-     "foot": "breizh.tribuneouest.fr"
+      "id": "2026-12-04-fb-hors-foot",
+      "at": "2026-12-04T19:07+01:00",
+      "type": "facebook",
+      "cards": [
+        {
+          "kicker": "Les Bretons hors foot",
+          "title": "Le point de la semaine",
+          "lines": [
+            "Hand, basket, rugby, volley : où en sont-ils ?"
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Handball",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Brest BH est 2e de la Ligue Butagaz Énergie (29 pts) ; Cesson-Rennes est 15e de la StarLigue (3 pts)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Stella Saint-Maur – Brest BH",
+              "24-41"
+            ],
+            [
+              "Prochain",
+              "Strasbourg-Achenheim – Brest BH",
+              "dim. 3 janv., 15h"
+            ],
+            [
+              "Dernier",
+              "Cesson-Rennes – Saran",
+              "30-32"
+            ],
+            [
+              "Prochain",
+              "Chambéry – Cesson-Rennes",
+              "ven. 11 déc. (à confirmer)"
+            ]
+          ],
+          "color": "hand",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Basket",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Union Rennes partage la tête de la poule B de NM1 avec Challans (9 V – 3 D) ; Landerneau est 8e de La Boulangère Wonderligue (4 V – 6 D)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Bordeaux – Rennes",
+              "77-87"
+            ],
+            [
+              "Prochain",
+              "Vitré – Rennes",
+              "ven. 4 déc., 20h30"
+            ],
+            [
+              "Dernier",
+              "Derthona – Landerneau",
+              "91-86"
+            ],
+            [
+              "Prochain",
+              "Landerneau – Basket Landes",
+              "dim. 6 déc., 17h"
+            ]
+          ],
+          "color": "basket",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Rugby",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Vannes est 14e du Top 14 (11 pts) ; le REC est 12e de la Nationale (17 pts)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Stade Français – Vannes",
+              "28-28"
+            ],
+            [
+              "Prochain",
+              "Vannes – Bayonne",
+              "sam. 5 déc., 16h35"
+            ],
+            [
+              "Dernier",
+              "Massy – Rennes",
+              "45-13"
+            ],
+            [
+              "Prochain",
+              "Rennes – Mont-de-Marsan",
+              "sam. 5 déc., 18h"
+            ]
+          ],
+          "color": "rugby",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Volley",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Rennes Volley est 5e de la Ligue B masculine (14 pts) ; Quimper Volley est 4e de la poule A de l’Élite féminine (14 pts)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Chalon – Rennes",
+              "3-2"
+            ],
+            [
+              "Prochain",
+              "Rennes – Harnes",
+              "sam. 5 déc., 19h"
+            ],
+            [
+              "Dernier",
+              "Valenciennes – Quimper",
+              "0-3"
+            ],
+            [
+              "Prochain",
+              "Quimper – Rennes EC",
+              "sam. 5 déc., 20h"
+            ]
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ],
+      "facebook": {
+        "message": "Brest Bretagne Handball est 2e de la Ligue Butagaz Énergie, Union Rennes partage la tête de la poule B de NM1 avec Challans, Rennes Volley est 5e de la Ligue B masculine et Quimper Volley 4e de la poule A de l'Élite féminine.\nVannes reçoit Bayonne ce samedi à 16h35, et le derby de volley entre Quimper et le Rennes EC se joue le même jour à 20h.\nQuel derby breton aimez-vous le plus suivre, tous sports confondus ?\nTout le détail sur breizh.tribuneouest.fr\n#TribuneBreizh #SportBreton",
+        "link": "https://breizh.tribuneouest.fr/",
+        "image": "all"
+      }
     },
     {
-     "kicker": "National 1 · poule Ouest · 11e journée",
-     "title": "Dinan Léhon gagne le derby",
-     "lines": [
-      "Samedi 5 décembre, Dinan Léhon a battu Saint-Malo (2-1), d'après Foot-Direct ; Châteaubriant a battu la réserve de Lorient (2-1).",
-      "Angoulême reste en tête avec 29 points, 6 de plus qu'Avranches et Bayonne (23)."
-     ],
-     "color": "amateur",
-     "foot": "breizh.tribuneouest.fr"
+      "id": "2026-12-05-pronostic",
+      "at": "2026-12-05T10:38+01:00",
+      "type": "feed",
+      "caption": "Derby breton ce dimanche 6 décembre au Roazhon Park : le Stade Rennais @staderennaisfc reçoit le Stade Brestois @stadebrestois29 à 17h15, en Ligue 1, sur Ligue 1+.\nVotre score ? Dites-le en commentaire !\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #Ligue1 #StadeRennais #StadeBrestois",
+      "cards": [
+        {
+          "kicker": "Pronostic du week-end",
+          "title": "Rennes – Brest",
+          "lines": [
+            "Dimanche 6 décembre · 17h15 · Ligue 1 · Ligue 1+"
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
     },
     {
-     "kicker": "National 2 · poule Bretagne-Normandie · 9e journée",
-     "title": "Vire reprend la tête",
-     "lines": [
-      "Après les matchs du samedi 5 décembre, Vire compte 20 points, devant Cesson (19) et la réserve rennaise (17, un match de moins).",
-      "Vitré et Saint-Pierre Milizac suivent avec 15 points."
-     ],
-     "color": "amateur",
-     "foot": "breizh.tribuneouest.fr"
+      "id": "2026-12-05-fb-face",
+      "at": "2026-12-05T12:47+01:00",
+      "type": "facebook",
+      "visuels": [
+        "face"
+      ],
+      "facebook": {
+        "message": "Derby breton : Rennes – Brest\nLigue 1, 13e journée : demain, dimanche 6 décembre à 17h15, au Roazhon Park, sur Ligue 1+.\nForme récente et classement : https://breizh.tribuneouest.fr/sport/football\n#TribuneBreizh #SportBreton",
+        "link": "https://breizh.tribuneouest.fr/sport/football",
+        "image": "first"
+      }
     },
     {
-     "kicker": "Petits poucets · 32es de finale",
-     "title": "Milizac, Lannion et Concarneau",
-     "lines": [
-      "Saint-Pierre Milizac (N2) recevra le Paris SG (L1) le samedi 19 décembre à 21h.",
-      "Lannion (N2) recevra Le Mans (L1) le même jour.",
-      "Concarneau (L3) ira à Fleury (L3) les 19 ou 20 décembre."
-     ],
-     "color": "amateur",
-     "foot": "breizh.tribuneouest.fr"
+      "id": "2026-12-05-face",
+      "at": "2026-12-05T18:34+01:00",
+      "type": "feed",
+      "visuels": [
+        "face"
+      ],
+      "caption": "Derby breton demain, dimanche 6 décembre, au Roazhon Park : Rennes @staderennaisfc reçoit Brest @stadebrestois29 à 17h15, en Ligue 1, sur Ligue 1+.\nQui l'emporte ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootBreton #Ligue1 #StadeRennais"
     },
     {
-     "kicker": "Petits poucets · Lannion",
-     "title": "Avant-dernier de N2, mais en Coupe",
-     "lines": [
-      "Lannion n'a que 3 points en championnat, mais a éliminé deux clubs de Ligue 2 : Guingamp le 14 novembre, puis Laval le 28 novembre."
-     ],
-     "color": "amateur",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-06-story-score",
-   "at": "2026-12-06T21:45+01:00",
-   "type": "story",
-   "cards": [
+      "id": "2026-12-05-libre",
+      "at": "2026-12-05T20:12+01:00",
+      "type": "carousel",
+      "caption": "3 victoires bretonnes à retenir du vendredi 4 décembre ⚽🏀\nGuingamp (@eaguingamp) a renversé Grenoble (1-2) en Ligue 2. En NM1, Vitré (@aurore_vitre_basket) a remporté le derby contre l'Union Rennes (91-83) et Fougères (@paysdefougeresbasket) a battu Challans (92-90).\nEn EuroCup féminine, Landerneau (@lbb_hn) se qualifie aussi pour le premier tour des play-offs.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #BasketBretagne #FootBreton #Ligue2",
+      "cards": [
+        {
+          "kicker": "Vendredi 4 décembre",
+          "title": "3 victoires à retenir",
+          "lines": [
+            "Guingamp en Ligue 2, Vitré et Fougères en NM1."
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Football · Ligue 2",
+          "title": "Grenoble 1-2 Guingamp",
+          "lines": [
+            "Buts d'Averlant et de Gomis : En Avant remonte au 11e rang provisoire."
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Basket · NM1",
+          "title": "Vitré 91-83 Union Rennes",
+          "lines": [
+            "L'Aurore remporte le derby à La Poultière contre un co-leader."
+          ],
+          "color": "basket",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Basket · NM1",
+          "title": "Fougères 92-90 Challans",
+          "lines": [
+            "Les Fougerais font tomber l'autre co-leader de la poule B."
+          ],
+          "color": "basket",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "EuroCup féminine",
+          "title": "Landerneau en play-offs",
+          "lines": [
+            "Qualifié parmi les meilleurs troisièmes, d'après la FIBA (suivi du 3 décembre)."
+          ],
+          "color": "basket",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
     {
-     "kicker": "Derby breton · Ligue 1",
-     "title": "Rennes 4-3 Brest",
-     "lines": [
-      "Dimanche 6 décembre, au Roazhon Park."
-     ],
-     "color": "foot",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-07-story-joueur",
-   "at": "2026-12-07T20:30+01:00",
-   "type": "story",
-   "cards": [
+      "id": "2026-12-06-story-resultats",
+      "at": "2026-12-06T08:30+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Week-end du 5 décembre",
+          "title": "Les résultats",
+          "lines": [
+            "Vendredi 4 et samedi 5 décembre."
+          ],
+          "rows": [
+            [
+              "Ligue 1",
+              "Strasbourg – Lorient",
+              "0-2"
+            ],
+            [
+              "Ligue 2",
+              "Grenoble – Guingamp",
+              "1-2"
+            ],
+            [
+              "Ligue 3",
+              "Concarneau – Le Puy",
+              "1-0"
+            ],
+            [
+              "Top 14",
+              "Vannes – Bayonne",
+              "38-22"
+            ],
+            [
+              "Rugby · Nationale",
+              "Rennes – Mont-de-Marsan",
+              "13-20"
+            ],
+            [
+              "NM1",
+              "Vitré – Rennes",
+              "91-83"
+            ],
+            [
+              "NM1",
+              "Fougères – Challans",
+              "92-90"
+            ]
+          ],
+          "color": "accent",
+          "foot": "Source : breizh.tribuneouest.fr"
+        }
+      ]
+    },
     {
-     "kicker": "À vous de jouer",
-     "title": "Votre joueur du week-end ?",
-     "lines": [
-      "Qui vous a le plus impressionné dans le sport breton ce week-end ?",
-      "Joueuse ou joueur, répondez-nous en message avec son nom et son club."
-     ],
-     "color": "accent",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-14-story-joueur",
-   "at": "2026-12-14T20:30+01:00",
-   "type": "story",
-   "cards": [
+      "id": "2026-12-06-fb-velo",
+      "at": "2026-12-06T09:42+01:00",
+      "type": "facebook",
+      "cards": [
+        {
+          "kicker": "Tour de France 2027",
+          "title": "2 étapes passent en Bretagne",
+          "lines": [
+            "Les mercredi 7 et jeudi 8 juillet 2027."
+          ],
+          "color": "velo",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Mercredi 7 juillet 2027",
+          "title": "Pontorson → Plumelec",
+          "lines": [
+            "5e étape, 178 km.",
+            "Par Combourg, Bécherel, Saint-Méen-le-Grand, Ploërmel et Sérent."
+          ],
+          "color": "velo",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Le final",
+          "title": "La côte de Cadoudal",
+          "lines": [
+            "Gravie deux fois dans une boucle finale de 13 km, avec l'arrivée au sommet."
+          ],
+          "color": "velo",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Jeudi 8 juillet 2027",
+          "title": "Vannes → Angers",
+          "lines": [
+            "6e étape, 193 km, par Questembert, Rochefort-en-Terre et Redon.",
+            "Une étape pour les sprinteurs."
+          ],
+          "color": "velo",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ],
+      "facebook": {
+        "message": "🚴 2 étapes du Tour de France 2027 passeront par la Bretagne !\nMercredi 7 juillet 2027 : Pontorson → Plumelec (178 km), avec la côte de Cadoudal gravie deux fois et l'arrivée à son sommet.\nJeudi 8 juillet 2027 : Vannes → Angers (193 km).\n#TribuneBreizh #Cyclisme #TourDeFrance",
+        "link": "https://breizh.tribuneouest.fr/",
+        "image": "all"
+      }
+    },
     {
-     "kicker": "À vous de jouer",
-     "title": "Votre joueur du week-end ?",
-     "lines": [
-      "Qui vous a le plus impressionné dans le sport breton ce week-end ?",
-      "Joueuse ou joueur, répondez-nous en message avec son nom et son club."
-     ],
-     "color": "accent",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-17-reel-coupe",
-   "at": "2026-12-17T18:30+01:00",
-   "type": "reel",
-   "video": "insta/reels/2026-12-17-reel-coupe.mp4",
-   "cover": "insta/reels/2026-12-17-reel-coupe.jpg",
-   "caption": "🏆 Coupe de France : les six affiches des clubs bretons en 32es de finale, les 19 ou 20 décembre.\n\nVotre pronostic : combien de Bretons en 16es ?\n\nÀ suivre sur breizh.tribuneouest.fr (lien en bio)\n\n#TribuneBreizh #SportBreton #CoupeDeFrance #FootBreton"
-  },
-  {
-   "id": "2026-12-21-feed-newsletter",
-   "at": "2026-12-21T11:00+01:00",
-   "type": "feed",
-   "caption": "📬 Après les 32es de finale de la Coupe de France, quel club breton vous a le plus marqué ?\n\nChaque lundi, la lettre de Tribune Breizh résume le week-end sportif breton : résultats, classements et programme.\n\nC'est gratuit : lien en bio, ou sur breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBreton #CoupeDeFrance",
-   "cards": [
+      "id": "2026-12-06-story",
+      "at": "2026-12-06T10:00+01:00",
+      "type": "story",
+      "visuels": [
+        "story"
+      ]
+    },
     {
-     "kicker": "La lettre du lundi",
-     "title": "Le week-end breton résumé",
-     "lines": [
-      "Résultats, classements et programme de la semaine.",
-      "Foot, hand, rugby, basket, volley.",
-      "Gratuit, chaque lundi, par e-mail."
-     ],
-     "color": "accent",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ],
-   "facebook": {
-    "message": "📬 Après les 32es de finale de la Coupe de France, quel club breton vous a le plus marqué ?\n\nChaque lundi, la lettre de Tribune Breizh résume le week-end sportif breton : résultats, classements et programme.\n\nC'est gratuit : https://breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBreton #CoupeDeFrance",
-    "link": "https://breizh.tribuneouest.fr",
-    "image": "first",
-    "at": "2026-12-21T11:00+01:00"
-   }
-  },
-  {
-   "id": "2026-12-21-story-joueur",
-   "at": "2026-12-21T20:30+01:00",
-   "type": "story",
-   "cards": [
+      "id": "2026-12-06-fb-pronostic",
+      "at": "2026-12-06T11:19+01:00",
+      "type": "facebook",
+      "cards": [
+        {
+          "kicker": "Pronostic du week-end",
+          "title": "Rennes – Brest",
+          "lines": [
+            "Dimanche 6 décembre · 17h15 · Ligue 1 · Ligue 1+"
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ],
+      "facebook": {
+        "message": "Pronostic du week-end : Rennes – Brest\nCe dimanche 6 décembre à 17h15, en Ligue 1 (13e journée), sur Ligue 1+.\nPour ce derby breton, quel score annoncez-vous ? Dites-le en commentaire !\nLe programme complet : https://breizh.tribuneouest.fr/sport/football\n#TribuneBreizh #SportBreton",
+        "link": "https://breizh.tribuneouest.fr/sport/football",
+        "image": "first"
+      }
+    },
     {
-     "kicker": "À vous de jouer",
-     "title": "Votre joueur du week-end ?",
-     "lines": [
-      "Qui vous a le plus impressionné dans le sport breton ce week-end ?",
-      "Joueuse ou joueur, répondez-nous en message avec son nom et son club."
-     ],
-     "color": "accent",
-     "foot": "breizh.tribuneouest.fr"
+      "id": "2026-12-06-libre",
+      "at": "2026-12-06T11:47+01:00",
+      "type": "feed",
+      "caption": "🏉 6 essais pour le RC Vannes (@rugbyclubvannes) ! Samedi 5 décembre, à la Rabine, le club a battu Bayonne (38-22) lors de la 11e journée du Top 14, avec le bonus offensif.\nIl compte 16 points et quitte la dernière place pour le 12e rang. Prochain rendez-vous : dimanche 13 décembre à 14h contre Edinburgh, en Challenge Cup.\n\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBretagne #RugbyBretagne #Rugby #Breizh",
+      "cards": [
+        {
+          "kicker": "Top 14 · 11e journée",
+          "title": "Vannes 38-22 Bayonne",
+          "lines": [
+            "Six essais et le bonus offensif : Vannes est 12e avec 16 points."
+          ],
+          "color": "rugby",
+          "foot": "Samedi 5 décembre · breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-feminin",
+      "at": "2026-12-06T13:27+01:00",
+      "type": "carousel",
+      "visuels": [
+        "feminin",
+        "femininb"
+      ],
+      "caption": "Les Bretonnes en vue : Brest BH (@bbh_officiel) s'impose largement à Saint-Maur (24-41) en Ligue Butagaz Énergie 🤾‍♀️\nQuimper Volley (@quimpervolley29) a gagné 3-0 à Valenciennes le 28 novembre.\nCe dimanche 6 décembre : Stade Rennais Rugby (@staderennaisrugby) reçoit le Racing 92 à 15h, puis Landerneau (@lbb_hn) accueille Basket Landes à 17h 🏀\nSwipez pour toutes les Bretonnes.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #SportFeminin #HandballBretagne #Bretagne"
+    },
+    {
+      "id": "2026-12-06-amateur",
+      "at": "2026-12-06T20:40+01:00",
+      "type": "carousel",
+      "caption": "⚽ Dinan Léhon a gagné le derby contre Saint-Malo @ussaintmalo35 (2-1) samedi 5 décembre, et Vire a pris la tête de la poule Bretagne-Normandie de N2.\nEn Coupe de France, Saint-Pierre Milizac recevra le Paris SG et Lannion Le Mans le samedi 19 décembre ; Concarneau @usconcarneau ira à Fleury.\nQuel petit poucet ira le plus loin en Coupe ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootAmateur #CoupeDeFrance #FootBreton",
+      "cards": [
+        {
+          "kicker": "Foot amateur · le bilan du week-end",
+          "title": "2 clubs de N2 face à la Ligue 1",
+          "lines": [
+            "Les 5 et 6 décembre : National 1, National 2 et petits poucets de la Coupe de France."
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "National 1 · poule Ouest · 11e journée",
+          "title": "Dinan Léhon gagne le derby",
+          "lines": [
+            "Samedi 5 décembre, Dinan Léhon a battu Saint-Malo (2-1), d'après Foot-Direct ; Châteaubriant a battu la réserve de Lorient (2-1).",
+            "Angoulême reste en tête avec 29 points, 6 de plus qu'Avranches et Bayonne (23)."
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "National 2 · poule Bretagne-Normandie · 9e journée",
+          "title": "Vire reprend la tête",
+          "lines": [
+            "Après les matchs du samedi 5 décembre, Vire compte 20 points, devant Cesson (19) et la réserve rennaise (17, un match de moins).",
+            "Vitré et Saint-Pierre Milizac suivent avec 15 points."
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Petits poucets · 32es de finale",
+          "title": "Milizac, Lannion et Concarneau",
+          "lines": [
+            "Saint-Pierre Milizac (N2) recevra le Paris SG (L1) le samedi 19 décembre à 21h.",
+            "Lannion (N2) recevra Le Mans (L1) le même jour.",
+            "Concarneau (L3) ira à Fleury (L3) les 19 ou 20 décembre."
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Petits poucets · Lannion",
+          "title": "Avant-dernier de N2, mais en Coupe",
+          "lines": [
+            "Lannion n'a que 3 points en championnat, mais a éliminé deux clubs de Ligue 2 : Guingamp le 14 novembre, puis Laval le 28 novembre."
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-story-score",
+      "at": "2026-12-06T21:45+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Derby breton · Ligue 1",
+          "title": "Rennes 4-3 Brest",
+          "lines": [
+            "Dimanche 6 décembre, au Roazhon Park."
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-fb-amateur",
+      "at": "2026-12-07T12:23+01:00",
+      "type": "facebook",
+      "facebook": {
+        "message": "Foot amateur : les résultats du week-end\n\nNational 1, 11e journée (samedi 5 décembre) :\nDinan Léhon – Saint-Malo 2-1 : le derby pour Dinan Léhon, désormais 4e (19 points)\nLa réserve du FC Lorient s’incline 2-1 en déplacement\n\nNational 2, après les matchs de samedi : Cesson est 2e (19 points), devant la réserve du Stade Rennais, 3e (17 points, un match en moins)\n\nLe classement complet : https://breizh.tribuneouest.fr/sport/foot-amateur\n\n#TribuneBreizh",
+        "link": "https://breizh.tribuneouest.fr/sport/foot-amateur"
+      },
+      "image": "none"
+    },
+    {
+      "id": "2026-12-07-story-joueur",
+      "at": "2026-12-07T20:30+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "À vous de jouer",
+          "title": "Votre joueur du week-end ?",
+          "lines": [
+            "Qui vous a le plus impressionné dans le sport breton ce week-end ?",
+            "Joueuse ou joueur, répondez-nous en message avec son nom et son club."
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-14-story-joueur",
+      "at": "2026-12-14T20:30+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "À vous de jouer",
+          "title": "Votre joueur du week-end ?",
+          "lines": [
+            "Qui vous a le plus impressionné dans le sport breton ce week-end ?",
+            "Joueuse ou joueur, répondez-nous en message avec son nom et son club."
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17-reel-coupe",
+      "at": "2026-12-17T18:30+01:00",
+      "type": "reel",
+      "video": "insta/reels/2026-12-17-reel-coupe.mp4",
+      "cover": "insta/reels/2026-12-17-reel-coupe.jpg",
+      "caption": "🏆 Coupe de France : les six affiches des clubs bretons en 32es de finale, les 19 ou 20 décembre.\n\nVotre pronostic : combien de Bretons en 16es ?\n\nÀ suivre sur breizh.tribuneouest.fr (lien en bio)\n\n#TribuneBreizh #SportBreton #CoupeDeFrance #FootBreton"
+    },
+    {
+      "id": "2026-12-21-feed-newsletter",
+      "at": "2026-12-21T11:00+01:00",
+      "type": "feed",
+      "caption": "📬 Après les 32es de finale de la Coupe de France, quel club breton vous a le plus marqué ?\n\nChaque lundi, la lettre de Tribune Breizh résume le week-end sportif breton : résultats, classements et programme.\n\nC'est gratuit : lien en bio, ou sur breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBreton #CoupeDeFrance",
+      "cards": [
+        {
+          "kicker": "La lettre du lundi",
+          "title": "Le week-end breton résumé",
+          "lines": [
+            "Résultats, classements et programme de la semaine.",
+            "Foot, hand, rugby, basket, volley.",
+            "Gratuit, chaque lundi, par e-mail."
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ],
+      "facebook": {
+        "message": "📬 Après les 32es de finale de la Coupe de France, quel club breton vous a le plus marqué ?\n\nChaque lundi, la lettre de Tribune Breizh résume le week-end sportif breton : résultats, classements et programme.\n\nC'est gratuit : https://breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBreton #CoupeDeFrance",
+        "link": "https://breizh.tribuneouest.fr",
+        "image": "first",
+        "at": "2026-12-21T11:00+01:00"
+      }
+    },
+    {
+      "id": "2026-12-21-story-joueur",
+      "at": "2026-12-21T20:30+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "À vous de jouer",
+          "title": "Votre joueur du week-end ?",
+          "lines": [
+            "Qui vous a le plus impressionné dans le sport breton ce week-end ?",
+            "Joueuse ou joueur, répondez-nous en message avec son nom et son club."
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

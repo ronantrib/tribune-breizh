@@ -1027,12 +1027,16 @@
       "type": "carousel",
       "visuels": [
         "resultats",
+        "resfoot",
+        "resbasket",
+        "resrugby",
+        "resvolley",
         "classement"
       ],
-      "caption": "⚽ 4-3 : Rennes (@staderennaisfc) remporte un derby à 7 buts face à Brest (@stadebrestois29) !\nLorient (@fclorient) s'impose à Strasbourg (2-0), Guingamp à Grenoble (2-1) et Concarneau bat Le Puy (1-0).\n🏉 Vannes (@rugbyclubvannes) domine Bayonne (38-22) et se classe 13e du Top 14.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #Bretagne #FootBreton #Rugby",
+      "caption": "⚽ 4-3 : Rennes (@staderennaisfc) remporte un derby à 7 buts face à Brest (@stadebrestois29) !\nLorient (@fclorient) s'impose à Strasbourg (2-0), Guingamp à Grenoble (2-1) et Concarneau bat Le Puy (1-0).\n🏉 Vannes (@rugbyclubvannes) domine Bayonne (38-22) et se classe 13e du Top 14.\nSwipez pour tous les résultats, sport par sport.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #Bretagne #FootBreton #Rugby",
       "facebook": {
         "at": "2026-12-07T08:11+01:00",
-        "message": "⚽ 4-3 : Rennes remporte un derby à 7 buts face à Brest, dimanche 6 décembre !\nLorient s'impose à Strasbourg (2-0), Guingamp à Grenoble (2-1) et Concarneau bat Le Puy (1-0).\n🏉 Samedi 5 décembre, Vannes a dominé Bayonne (38-22) : le voilà 13e du Top 14.\n#TribuneBreizh #SportBreton #FootBreton",
+        "message": "⚽ 4-3 : Rennes remporte un derby à 7 buts face à Brest, dimanche 6 décembre !\nLorient s'impose à Strasbourg (2-0), Guingamp à Grenoble (2-1) et Concarneau bat Le Puy (1-0).\n🏉 Samedi 5 décembre, Vannes a dominé Bayonne (38-22) : le voilà 13e du Top 14.\nTous les sports suivis en images : football, basket, rugby, volley.\n#TribuneBreizh #SportBreton #FootBreton",
         "link": "https://breizh.tribuneouest.fr/",
         "image": "all"
       }

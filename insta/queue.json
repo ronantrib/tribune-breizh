@@ -1,317 +1,6 @@
 {
   "posts": [
     {
-      "id": "2026-11-29-story-resultats",
-      "at": "2026-11-29T08:15+01:00",
-      "type": "story",
-      "cards": [
-        {
-          "kicker": "Week-end du 28 novembre",
-          "title": "Les résultats",
-          "lines": [
-            "Vendredi 27 et samedi 28 novembre."
-          ],
-          "rows": [
-            [
-              "Ligue 1",
-              "Brest – Paris FC",
-              "1-0"
-            ],
-            [
-              "Coupe de France",
-              "Lannion – Laval",
-              "1-1 (5-4 t.a.b.)"
-            ],
-            [
-              "Coupe de France",
-              "Vannes OC – Concarneau",
-              "1-4"
-            ],
-            [
-              "Top 14",
-              "Stade Français – Vannes",
-              "28-28"
-            ],
-            [
-              "StarLigue",
-              "Montpellier – Cesson-Rennes",
-              "32-27"
-            ],
-            [
-              "LFB",
-              "Landerneau – Toulouse",
-              "60-69"
-            ],
-            [
-              "Ligue B volley",
-              "Chalon – Rennes",
-              "3-2"
-            ],
-            [
-              "Ligue 1",
-              "Paris SG – Lorient",
-              "2-0"
-            ]
-          ],
-          "color": "accent",
-          "foot": "Source : breizh.tribuneouest.fr"
-        }
-      ]
-    },
-    {
-      "id": "2026-11-29-soir-0830",
-      "at": "2026-11-29T08:30+01:00",
-      "type": "feed",
-      "caption": "⚽ Exploit de Lannion en Coupe de France !\nSamedi 28 novembre, le club de National 2 a éliminé Laval (Ligue 2) aux tirs au but (1-1, 5-4 t.a.b.), au 8e tour.\nAprès Guingamp le 14 novembre, c'est le deuxième club de Ligue 2 que Lannion sort de la compétition : direction les 32es de finale.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #CoupeDeFrance #Lannion #FootBreton",
-      "cards": [
-        {
-          "kicker": "Exploit · football",
-          "title": "Lannion sort Laval",
-          "lines": [
-            "Samedi 28 novembre, Lannion (National 2) a éliminé Laval (Ligue 2) aux tirs au but : 1-1, puis 5-4.",
-            "Les Lannionnais sont qualifiés pour les 32es de finale de la Coupe de France."
-          ],
-          "color": "foot"
-        }
-      ]
-    },
-    {
-      "id": "2026-11-29-soir-0845",
-      "at": "2026-11-29T08:45+01:00",
-      "type": "story",
-      "cards": [
-        {
-          "kicker": "Info · football",
-          "title": "En 32es de finale",
-          "lines": [
-            "Coupe de France, samedi 28 novembre : Concarneau remporte le derby à Vannes (4-1).",
-            "Saint-Pierre Milizac bat le Stade Pontivyen (3-2) et se qualifie aussi.",
-            "Tirage des 32es de finale lundi 30 novembre à 19h."
-          ],
-          "color": "foot"
-        }
-      ]
-    },
-    {
-      "id": "2026-11-29-story-rhum-matin",
-      "at": "2026-11-29T10:21+01:00",
-      "type": "story",
-      "cards": [
-        {
-          "kicker": "Route du Rhum",
-          "title": "Le pointage du matin",
-          "lines": [
-            "Pointage du samedi 28 novembre à 19h (heure de Paris) pour Rémy Gérin."
-          ],
-          "rows": [
-            [
-              "1er",
-              "Tom Laperche",
-              "Ultim · vainqueur le dimanche 8 novembre"
-            ],
-            [
-              "1er",
-              "Basile Bourgnon",
-              "Ocean Fifty · vainqueur le mercredi 11 novembre"
-            ],
-            [
-              "1er",
-              "Corentin Horeau",
-              "Imoca · vainqueur le mercredi 11 novembre"
-            ],
-            [
-              "1er",
-              "Kieran Le Borgne",
-              "Vintage mono · vainqueur dans la nuit du 16 au 17 novembre"
-            ],
-            [
-              "11e",
-              "Rémy Gérin",
-              "Vintage mono · à 26 milles de l'arrivée"
-            ]
-          ],
-          "color": "voile",
-          "foot": "breizh.tribuneouest.fr"
-        }
-      ]
-    },
-    {
-      "id": "2026-11-29-fb-rhum-hebdo",
-      "at": "2026-11-29T11:19+01:00",
-      "type": "facebook",
-      "facebook": {
-        "message": "Route du Rhum : le point du dimanche\n\nAu pointage du samedi 28 novembre à 19h (heure de Paris), Rémy Gérin (La Trinité-sur-Mer) était à 26 milles de l'arrivée, 11e en Vintage mono.\nDans cette classe, Kieran Le Borgne (Brest) s'est imposé, Tanguy Caradec a terminé 3e et Patrick Isoard 4e.\nLes autres victoires bretonnes : Tom Laperche en Ultim, avec le record de l'épreuve, Basile Bourgnon en Ocean Fifty et Corentin Horeau en Imoca.\n\nQuelle performance bretonne retiendrez-vous ?\n\nLe suivi complet : https://breizh.tribuneouest.fr/evenement/route-du-rhum-2026\n\n#TribuneBreizh #RouteDuRhum2026",
-        "link": "https://breizh.tribuneouest.fr/evenement/route-du-rhum-2026",
-        "image": "none"
-      }
-    },
-    {
-      "id": "2026-11-29-libre",
-      "at": "2026-11-29T12:46+01:00",
-      "type": "carousel",
-      "caption": "🏉 28-28 : Vannes (@rugbyclubvannes) arrache le match nul au Stade Français !\nSamedi 28 novembre, en Top 14, un essai d'Alemanno à la 78e minute, transformé par Cotarmanac'h, a permis aux Vannetais de revenir avec le nul.\nCe sont leurs premiers points de la saison à l'extérieur.\nProchain rendez-vous : Bayonne, samedi 5 décembre à 16h35, au stade de la Rabine.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #Breizh #RugbyBretagne #Rugby #Bretagne",
-      "cards": [
-        {
-          "kicker": "Top 14 · 10e journée",
-          "title": "28-28 au Stade Français",
-          "lines": [
-            "Samedi 28 novembre, Vannes a arraché le match nul."
-          ],
-          "color": "rugby",
-          "foot": "breizh.tribuneouest.fr"
-        },
-        {
-          "kicker": "78e minute",
-          "title": "L'essai d'Alemanno",
-          "lines": [
-            "Cotarmanac'h a réussi la transformation."
-          ],
-          "color": "rugby",
-          "foot": "breizh.tribuneouest.fr"
-        },
-        {
-          "kicker": "À l'extérieur",
-          "title": "Les premiers points",
-          "lines": [
-            "Les Vannetais prennent leurs premiers points de la saison loin de leurs bases."
-          ],
-          "color": "rugby",
-          "foot": "breizh.tribuneouest.fr"
-        },
-        {
-          "kicker": "Prochain rendez-vous",
-          "title": "Vannes – Bayonne",
-          "lines": [
-            "Samedi 5 décembre à 16h35, au stade de la Rabine (Canal+ Live)."
-          ],
-          "color": "rugby",
-          "foot": "breizh.tribuneouest.fr"
-        }
-      ]
-    },
-    {
-      "id": "2026-11-29-fb-coupe",
-      "at": "2026-11-29T14:37+01:00",
-      "type": "facebook",
-      "cards": [
-        {
-          "kicker": "Coupe de France · 8e tour",
-          "title": "3 clubs bretons qualifiés",
-          "lines": [
-            "Samedi 28 novembre : direction les 32es de finale."
-          ],
-          "rows": [
-            [
-              "Lannion – Laval",
-              "1-1 (5-4 t.a.b.)"
-            ],
-            [
-              "Vannes OC – Concarneau",
-              "1-4"
-            ],
-            [
-              "St-P. Milizac – Pontivyen",
-              "3-2"
-            ]
-          ],
-          "color": "foot",
-          "foot": "breizh.tribuneouest.fr"
-        }
-      ],
-      "facebook": {
-        "message": "⚽ 3 clubs bretons en 32es de finale de la Coupe de France !\nConcarneau a remporté le derby à Vannes OC (1-4) et Saint-Pierre Milizac a battu le Stade Pontivyen (3-2), samedi 28 novembre.\nLannion a éliminé Laval, club de Ligue 2, aux tirs au but (1-1, 5-4).\nTirage au sort le lundi 30 novembre à 19h, avec l'entrée de Rennes, Brest et Lorient.\n#TribuneBreizh #FootBreton",
-        "link": "https://breizh.tribuneouest.fr/sport/foot-amateur",
-        "image": "first"
-      }
-    },
-    {
-      "id": "2026-11-29-actu-1719",
-      "at": "2026-11-29T17:35+01:00",
-      "type": "story",
-      "cards": [
-        {
-          "kicker": "Route du Rhum",
-          "title": "Rémy Gérin est arrivé",
-          "lines": [
-            "Le skipper de La Trinité-sur-Mer a franchi la ligne à Pointe-à-Pitre dimanche 29 novembre à 0h43 (heure de Paris), soit samedi 28 à 19h43 en Guadeloupe.",
-            "Il termine 11e en Vintage mono sur Faiaoahé, en 27 jours, 11 heures et 41 minutes."
-          ],
-          "color": "voile"
-        }
-      ]
-    },
-    {
-      "id": "2026-11-29-amateur",
-      "at": "2026-11-29T20:40+01:00",
-      "type": "carousel",
-      "caption": "⚽ Plouvorn prend le large en Régional 1 : victoire 2-0 à Saint-Renan ce dimanche 29 novembre et 4 points d'avance dans le groupe A.\nSamedi 28 novembre, en Coupe de France, Lannion, Saint-Pierre Milizac et Concarneau @usconcarneau se sont qualifiés pour les 32es de finale.\nQuel club de National 2, Lannion ou Milizac, ira le plus loin ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootAmateur #CoupeDeFrance #FootBreton",
-      "cards": [
-        {
-          "kicker": "Foot amateur · le bilan du week-end",
-          "title": "Plouvorn, 4 points d'avance en R1",
-          "lines": [
-            "Les 28 et 29 novembre : Régional 1 et 8e tour de la Coupe de France."
-          ],
-          "color": "amateur",
-          "foot": "breizh.tribuneouest.fr"
-        },
-        {
-          "kicker": "R1 · groupe A · 10e journée",
-          "title": "Plouvorn creuse l'écart",
-          "lines": [
-            "Dimanche 29 novembre, l'AG Plouvorn a gagné 2-0 à Saint-Renan et compte 25 points.",
-            "Les Kériolets Pluvigner (21 points) ont fait match nul 1-1 contre Plabennec."
-          ],
-          "color": "amateur",
-          "foot": "breizh.tribuneouest.fr"
-        },
-        {
-          "kicker": "R1 · groupe B · 10e journée",
-          "title": "Bains-sur-Oust reste devant",
-          "lines": [
-            "Dimanche 29 novembre, les Cadets Bains-sur-Oust ont fait match nul 1-1 contre Bréquigny et comptent 21 points.",
-            "Séné, vainqueur 4-1 à Dinard, rejoint son adversaire du jour à 19 points."
-          ],
-          "color": "amateur",
-          "foot": "breizh.tribuneouest.fr"
-        },
-        {
-          "kicker": "Coupe de France · 8e tour",
-          "title": "3 clubs bretons qualifiés",
-          "lines": [
-            "Samedi 28 novembre."
-          ],
-          "rows": [
-            [
-              "Lannion – Laval",
-              "1-1 (5-4 t.a.b.)"
-            ],
-            [
-              "Vannes OC – Concarneau",
-              "1-4"
-            ],
-            [
-              "St-P. Milizac – Pontivyen",
-              "3-2"
-            ]
-          ],
-          "color": "amateur",
-          "foot": "breizh.tribuneouest.fr"
-        },
-        {
-          "kicker": "Petits poucets",
-          "title": "Lannion et Milizac toujours là",
-          "lines": [
-            "Lannion (N2) a éliminé deux clubs de Ligue 2 : Guingamp le 14 novembre, puis Laval le 28 novembre.",
-            "Saint-Pierre Milizac (N2) a sorti Vitré, puis le Stade Pontivyen.",
-            "Tirage des 32es de finale lundi 30 novembre à 19h ; matchs les 19 et 20 décembre."
-          ],
-          "color": "amateur",
-          "foot": "breizh.tribuneouest.fr"
-        }
-      ]
-    },
-    {
       "id": "2026-11-30-story-saviez",
       "at": "2026-11-30T09:26+01:00",
       "type": "story",
@@ -1307,6 +996,22 @@
       ]
     },
     {
+      "id": "2026-12-07-story-saviez",
+      "at": "2026-12-07T09:12+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Le saviez-vous ?",
+          "title": "Rennes – Zagreb, une seule fois",
+          "lines": [
+            "Le 20 décembre 2007, en Coupe UEFA, le Stade Rennais et le Dinamo Zagreb ont fait match nul (1-1) à Rennes.",
+            "Stéphane Mbia avait égalisé en fin de match."
+          ],
+          "color": "accent"
+        }
+      ]
+    },
+    {
       "id": "2026-12-07-fb-amateur",
       "at": "2026-12-07T12:23+01:00",
       "type": "facebook",
@@ -1315,6 +1020,22 @@
         "link": "https://breizh.tribuneouest.fr/sport/foot-amateur"
       },
       "image": "none"
+    },
+    {
+      "id": "2026-12-07-weekend",
+      "at": "2026-12-07T12:34+01:00",
+      "type": "carousel",
+      "visuels": [
+        "resultats",
+        "classement"
+      ],
+      "caption": "⚽ 4-3 : Rennes (@staderennaisfc) remporte un derby à 7 buts face à Brest (@stadebrestois29) !\nLorient (@fclorient) s'impose à Strasbourg (2-0), Guingamp à Grenoble (2-1) et Concarneau bat Le Puy (1-0).\n🏉 Vannes (@rugbyclubvannes) domine Bayonne (38-22) et se classe 13e du Top 14.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #Bretagne #FootBreton #Rugby",
+      "facebook": {
+        "at": "2026-12-07T08:11+01:00",
+        "message": "⚽ 4-3 : Rennes remporte un derby à 7 buts face à Brest, dimanche 6 décembre !\nLorient s'impose à Strasbourg (2-0), Guingamp à Grenoble (2-1) et Concarneau bat Le Puy (1-0).\n🏉 Samedi 5 décembre, Vannes a dominé Bayonne (38-22) : le voilà 13e du Top 14.\n#TribuneBreizh #SportBreton #FootBreton",
+        "link": "https://breizh.tribuneouest.fr/",
+        "image": "all"
+      }
     },
     {
       "id": "2026-12-07-story-joueur",

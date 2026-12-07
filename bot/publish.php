@@ -200,6 +200,14 @@ foreach (tb_by_time($Q['posts']) as $p) {   // dans l'ordre des heures : si deux
     jwrite("$STATE/done.json", $D); logline("$id : abandonné (plus de 6 h de retard)."); continue;
   }
   $isStory = ($p['type'] ?? 'feed') === 'story';
+  if (!$isStory && tb_feed_today_count($D, date('Y-m-d', $now)) >= FEED_PAR_JOUR) {   // garde.php : 1 post du fil par jour (7 décembre 2026)
+    $D[$id] = ['status' => 'abandonné', 'tries' => $d['tries'], 'note' => 'plafond quotidien atteint (1 post du fil par jour)', 'time' => date('c')];
+    jwrite("$STATE/done.json", $D); logline("$id : abandonné (plafond d'un post du fil par jour déjà atteint)."); continue;
+  }
+  if (!$isStory && !empty($p['caption']) && tb_is_near_duplicate($p['caption'], $D, $now)) {   // garde.php : anti quasi-doublon (7 décembre 2026)
+    $D[$id] = ['status' => 'abandonné', 'tries' => $d['tries'], 'note' => 'quasi-doublon d\'un post des 10 derniers jours', 'time' => date('c')];
+    jwrite("$STATE/done.json", $D); logline("$id : abandonné (ressemble trop à un post publié dans les 10 derniers jours)."); alert("post Instagram écarté (quasi-doublon)", "Le post « $id » n'a pas été publié car son texte ressemble de trop près à un post déjà publié dans les 10 derniers jours. Il peut être réécrit puis remis en file si besoin.\n\nJournal complet : ~/insta/log.txt sur o2switch."); continue;
+  }
   if (empty($p['sans_garde']) && ($w = tb_garde_wait($D, time(), $isStory)) > 0) { logline("$id : attend, " . ($isStory ? 'une story est partie il y a moins de 25 minutes' : 'un post est parti il y a moins de 90 minutes') . " (encore " . ceil($w / 60) . " min)."); continue; }   // garde.php
   try {
     $type = $p['type'] ?? 'feed';
@@ -226,7 +234,9 @@ foreach (tb_by_time($Q['posts']) as $p) {   // dans l'ordre des heures : si deux
     // On note « à vérifier » avant de publier : si le script s'arrête pile ici, il ne republiera jamais deux fois.
     $D[$id] = ['status' => 'à vérifier', 'type' => $type, 'tries' => $d['tries'] + 1, 'time' => date('c')]; jwrite("$STATE/done.json", $D);
     $m = http('POST', API . "/{$T['user_id']}/media_publish", ['creation_id' => $cid, 'access_token' => $T['access_token']]);
-    $D[$id] = ['status' => 'publié', 'type' => $type, 'media_id' => $m['id'], 'time' => date('c')]; jwrite("$STATE/done.json", $D);
+    $D[$id] = ['status' => 'publié', 'type' => $type, 'media_id' => $m['id'], 'time' => date('c')]
+      + (!$isStory && !empty($p['caption']) ? ['caption_sig' => tb_caption_signature($p['caption'])] : []);   // garde.php : anti quasi-doublon
+    jwrite("$STATE/done.json", $D);
     logline("$id : publié ($type, média {$m['id']}).");
   } catch (Exception $e) {
     $tries = $d['tries'] + 1;

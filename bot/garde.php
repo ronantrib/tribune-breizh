@@ -37,6 +37,56 @@ function tb_garde_wait($D, $now, $story = false) {
   return ($last && $now - $last < $g) ? $g - ($now - $last) : 0;
 }
 
+/*
+ * Plafond d'un post du fil par jour (décision de Ronan, 7 décembre 2026) : la portée des posts Instagram s'était effondrée
+ * et le compte perdait des abonnés après être passé à 2 posts du fil (feed/carrousel/reel) par jour. Les stories ne sont
+ * pas concernées (leur propre garde de 25 minutes suffit, et plusieurs tâches en dépendent pour animer les jours creux).
+ */
+const FEED_PAR_JOUR = 1;
+
+/* Nombre de posts du fil déjà publiés ce jour civil (Europe/Paris) d'après l'historique. */
+function tb_feed_today_count($D, $day) {
+  $n = 0;
+  foreach ($D as $id => $d) {
+    if (tb_is_story($id, $d)) continue;
+    if (in_array($d['status'] ?? '', ['publié', 'à vérifier'], true) && substr((string)($d['time'] ?? ''), 0, 10) === $day) $n++;
+  }
+  return $n;
+}
+
+/*
+ * Anti quasi-doublon (décision de Ronan, 7 décembre 2026) : certaines tâches reprenaient presque mot pour mot un récapitulatif
+ * déjà publié quelques jours plus tôt (ex. classements inchangés), ce qui lassait les abonnés. On neutralise les chiffres, les
+ * hashtags et l'appel à l'action avant de comparer : un post dont le texte restant ressemble à plus de 70 % à un post du fil
+ * publié dans les 10 derniers jours est considéré comme un quasi-doublon.
+ */
+const DOUBLON_FENETRE_JOURS = 10;
+const DOUBLON_SEUIL = 70;
+
+function tb_caption_signature($caption) {
+  $c = mb_strtolower((string)$caption);
+  $c = preg_replace('/[0-9]+/', '#', $c);                 // scores, classements, dates : neutralisés
+  $c = preg_replace('/#[\p{L}\p{N}_]+/u', '', $c);        // hashtags retirés
+  $c = preg_replace('/@[\p{L}\p{N}_.]+/u', '', $c);       // mentions de comptes retirées
+  $c = preg_replace('/tout le d[ée]tail.*$/us', '', $c);  // appel à l'action final retiré
+  $c = preg_replace('/\s+/u', ' ', trim($c));
+  return $c;
+}
+
+/* true si $caption ressemble de trop près à un post du fil publié dans les DOUBLON_FENETRE_JOURS derniers jours. */
+function tb_is_near_duplicate($caption, $D, $now) {
+  $sig = tb_caption_signature((string)$caption);
+  if (mb_strlen($sig) < 20) return false;   // texte trop court pour une comparaison fiable
+  foreach ($D as $id => $d) {
+    if (tb_is_story($id, $d)) continue;
+    if (($d['status'] ?? '') !== 'publié' || empty($d['caption_sig'])) continue;
+    if ($now - (int)strtotime($d['time'] ?? '') > DOUBLON_FENETRE_JOURS * 86400) continue;
+    similar_text($sig, $d['caption_sig'], $pct);
+    if ($pct >= DOUBLON_SEUIL) return true;
+  }
+  return false;
+}
+
 /* Posts triés par heure de publication (celle du champ facebook pour Facebook si $fb), sans changer la file elle-même. */
 function tb_by_time($posts, $fb = false) {
   usort($posts, function ($a, $b) use ($fb) {

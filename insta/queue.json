@@ -994,6 +994,22 @@
       ]
     },
     {
+      "id": "2026-12-08-anniv",
+      "at": "2026-12-08T18:35+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Il y a 25 ans",
+          "title": "Guingamp fait tomber Lens",
+          "lines": [
+            "Le 8 décembre 2001, Guingamp bat le RC Lens 1-0 au stade du Roudourou, en première division.",
+            "Les Lensois termineront pourtant la saison à la 2e place du championnat."
+          ],
+          "color": "foot"
+        }
+      ]
+    },
+    {
       "id": "2026-12-08-libre",
       "at": "2026-12-08T20:17+01:00",
       "type": "carousel",

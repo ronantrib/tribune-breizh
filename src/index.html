@@ -562,7 +562,7 @@ const DATA={
 /* PAGES DES GROSSES AFFICHES (30 novembre 2026). MATCHS complète les pages /match/... du site, fabriquées depuis AGENDA : clé = adresse de l'affiche (« A – B » de AGENDA en minuscules, sans accents, tout signe remplacé par un tiret : « lannion-le-mans »). Champs, tous facultatifs sauf maj : maj « AAAA-MM-JJ », lieu, billetterie, diffusion, texte (1 à 3 phrases), parcours [[tour et date, résultat]], src [[nom, adresse https]]. Uniquement des faits confirmés par une source officielle ou deux sources sérieuses ; un champ inconnu est omis. Garder ce bloc en JSON strict lors des mises à jour ; retirer une entrée deux semaines après le match. */
 const MATCHS={
  "saint-pierre-milizac-paris-sg": {
-  "maj": "2026-12-04",
+  "maj": "2026-12-08",
   "diffusion": "beIN Sports 1, samedi 19 décembre à 21h",
   "texte": "La Saint-Pierre de Milizac (National 2) s'est qualifiée pour les 32es de finale pour la première fois de son histoire. Elle a été tirée contre le Paris SG.",
   "parcours": [
@@ -585,6 +585,10 @@ const MATCHS={
   ],
   "src": [
    [
+    "Paris SG (fiche du match)",
+    "https://www.psg.fr/matchs/football-masculin/20262027/st-p-milizac-vs-paris-2026-12-20"
+   ],
+   [
     "Paris SG",
     "https://www.psg.fr/content/milizac-paris-le-1912-a-21h-psg-coupe-de-france-2026-2027"
    ],
@@ -593,14 +597,11 @@ const MATCHS={
     "https://www.fff.fr/article/17878-les-32es-sont-affiches.html"
    ],
    [
-    "beIN Sports",
-    "https://www.beinsports.com/fr-fr/football/coupe-de-france/articles/coupe-de-france-des-clubs-de-n2-pour-le-psg-et-l-om-en-32es-de-finale-2026-11-30"
-   ],
-   [
     "Ligue de Bretagne",
     "https://footbretagne.fff.fr/simple/cdf-exploit-et-qualification-historique-pour-les-32%E1%B5%89%CB%A2-de-finale/"
    ]
-  ]
+  ],
+  "lieu": "Stade Francis-Le Blé, à Brest"
  },
  "lannion-le-mans": {
   "maj": "2026-12-04",
@@ -715,8 +716,8 @@ const MATCHS={
   ]
  },
  "stade-bordelais-lorient": {
-  "maj": "2026-12-04",
-  "lieu": "Stade Sainte-Germaine, à Bordeaux",
+  "maj": "2026-12-08",
+  "lieu": "Stade Sainte-Germaine, au Bouscat (près de Bordeaux)",
   "diffusion": "beIN Sports (multiplex), vendredi 18 décembre à 20h45",
   "texte": "Le FC Lorient (Ligue 1) entre en lice en 32es de finale. Il se déplacera chez le Stade Bordelais, club de Régional 1.",
   "src": [
@@ -727,6 +728,21 @@ const MATCHS={
    [
     "Jaime Radio",
     "https://www.jaimeradio.fr/2026/12/01/coupe-de-france-2026-le-fc-lorient-face-au-stade-bordelais-en-32es/"
+   ],
+   [
+    "Bouger à Bordeaux",
+    "https://www.bougerabordeaux.com/decouvrir/sortir/stade-bordelais-lorient-coupe-france-18-decembre-2026-bouscat/"
+   ]
+  ]
+ },
+ "rennes-ec-quimper-volley-29": {
+  "maj": "2026-12-08",
+  "lieu": "Salle Colette-Besson, à Rennes",
+  "texte": "Le Rennes EC reçoit le Quimper Volley 29 le samedi 12 décembre, en huitièmes de finale de la Coupe de France fédérale féminine.",
+  "src": [
+   [
+    "Quimper Volley 29",
+    "https://www.quimper-volley.bzh/derby-breton-quimper-rennes-ec-division-elite-feminine-2026/"
    ]
   ]
  }
@@ -1043,12 +1059,12 @@ function ILLU(k){
   return `<svg class="illu" viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="200" class="bg"/>${stripes}${art}</svg>`;
 }
 const BREVES=[
+  ["2026-12-08T12:51", "foot", "Ligue 1 : Sébastien Tambouret poursuit son intérim sur le banc du Stade Rennais pour les réceptions du Dinamo Zagreb, le jeudi 10 décembre, et de Monaco, le dimanche 13 décembre (L'Équipe, Ouest-France)."],
   ["2026-12-08", "foot", "Ligue 2 : Reims s'est imposé à Rodez (0-1), le lundi 7 décembre, en clôture de la 14e journée ; Guingamp reste 11e avec 17 points avant de recevoir Dijon le vendredi 11 décembre (Footeo, classement de l'AS Nancy-Lorraine)."],
   ["2026-12-08", "rugby", "Challenge Cup : la réception d'Edinburgh par le RC Vannes, le dimanche 13 décembre à 14h au stade de la Rabine, sera diffusée sur France 3, d'après France Télévisions."],
   ["2026-12-07T19:15", "basket", "Wonderligue : Landerneau recevra Bourges à 20h30 le mercredi 9 décembre, puis jouera à Angers le dimanche 13 décembre à 15h45 (sites des clubs)."],
   ["2026-12-06T19:35", "foot", "Ligue 1 : Rennes a battu Brest (4-3) dans un derby breton fou, ce dimanche 6 décembre, grâce à un doublé d'Estéban Lepaul, à Eliezer Mayenda et à Arnaud Nordin (90e+4) ; Brest avait marqué par Versini, Ajorque et Lloris (Footeo, Foot Mercato, Maxifoot)."],
   ["2026-12-06", "basket", "Wonderligue : Landerneau s'est incliné contre Basket Landes (56-71) à La Cimenterie, ce dimanche 6 décembre, malgré 13 points et 9 rebonds de Masseny Kaba ; 8e, il recevra Bourges le mercredi 9 décembre (Postup)."],
-  ["2026-12-06", "basket", "NM1 : le CEP Lorient s'est imposé à Laval (83-86), ce dimanche 6 décembre, et remonte au 8e rang de la poule B (FFBB)."],
 ];
 /* ---------- Brèves : [date ISO (avec heure si connue), sport, texte, "44" (facultatif : club de Loire-Atlantique, affichée seulement en mode Bretagne historique)] ; elles disparaissent après 48 h ---------- */
 function renderBreves(){
@@ -1455,5 +1471,7 @@ show(start);
 (async()=>{try{const u=window.claude&&window.claude.use?await window.claude.use("user"):null;OWNER=!!(u&&await u.isOwner());}catch(e){OWNER=false;}
   if(OWNER){const vl=document.getElementById("vislink");if(vl){vl.hidden=false;vl.querySelector("a").addEventListener("click",e=>{e.preventDefault();go("visuels");window.scrollTo({top:0,behavior:"smooth"});});}if(start==="visuels")show("visuels");}})();
 </script>
+
+
 
 </body></html>

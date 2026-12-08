@@ -1,80 +1,6 @@
 {
   "posts": [
     {
-      "id": "2026-11-30-story-saviez",
-      "at": "2026-11-30T09:26+01:00",
-      "type": "story",
-      "cards": [
-        {
-          "kicker": "Le saviez-vous ?",
-          "title": "Brest, 4-0 à Rennes",
-          "lines": [
-            "Le 20 septembre 1985, en Division 1, le Stade Brestois s'est imposé 4-0 sur la pelouse du Stade Rennais."
-          ],
-          "color": "accent",
-          "foot": "breizh.tribuneouest.fr"
-        }
-      ]
-    },
-    {
-      "id": "2026-11-30-fb-amateur",
-      "at": "2026-11-30T12:24+01:00",
-      "type": "facebook",
-      "facebook": {
-        "message": "Foot amateur : les résultats du week-end\n\nCoupe de France, 8e tour (samedi 28 novembre) : Lannion – Laval 1-1 (5-4 aux tirs au but), Saint-Pierre Milizac – Stade Pontivyen 3-2, TA Rennes – Rouen 1-2\nRégional 1, 10e journée (dimanche 29 novembre) :\nGroupe A : Saint-Renan – Plouvorn 0-2 (Plouvorn en tête, 25 points)\nGroupe A : US Montagnarde – Plougastel 7-1\nGroupe B : Dinard – Séné 1-4\nGroupe B : Bains-sur-Oust – Bréquigny 1-1 (Bains-sur-Oust en tête, 21 points)\n\nLe classement complet : https://breizh.tribuneouest.fr/sport/foot-amateur\n\n#TribuneBreizh",
-        "link": "https://breizh.tribuneouest.fr/sport/foot-amateur"
-      },
-      "image": "none"
-    },
-    {
-      "id": "2026-11-30-weekend",
-      "at": "2026-11-30T12:48+01:00",
-      "type": "carousel",
-      "caption": "⚽ 4 victoires de suite en Ligue 1 pour Brest (@stadebrestois29) : vainqueur du Paris FC (1-0), le voilà 4e avec 21 points.\nRennes (@staderennaisfc) s'incline à Toulouse (3-2) et Lorient (@fclorient) au Paris SG (2-0).\nEn Coupe de France, Lannion élimine Laval aux tirs au but et Concarneau (@usconcarneau) remporte le derby à Vannes OC (1-4).\n🏉 En Top 14, Vannes arrache le nul au Stade Français (28-28).\nLes résultats du vendredi 27 au dimanche 29 novembre et le classement en images.\nSwipez pour tous les résultats, sport par sport.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBretagne #FootballBretagne #Ligue1 #StadeBrestois",
-      "visuels": [
-        "resultats",
-        "resfoot",
-        "reshand",
-        "resbasket",
-        "resrugby",
-        "resvolley",
-        "classement"
-      ],
-      "facebook": {
-        "at": "2026-11-30T08:19+01:00",
-        "message": "⚽ 4 victoires de suite en Ligue 1 pour Brest : vainqueur du Paris FC (1-0), le voilà 4e avec 21 points.\nRennes s'incline à Toulouse (3-2) et Lorient au Paris SG (2-0). En Coupe de France, Lannion élimine Laval aux tirs au but.\n🏉 En Top 14, Vannes arrache le nul au Stade Français (28-28).\nLes résultats du 27 au 29 novembre et le classement en images.\nTous les sports suivis en images : football, handball, basket, rugby, volley.\n#TribuneBreizh #SportBretagne #FootballBretagne",
-        "link": "https://breizh.tribuneouest.fr/",
-        "image": "all"
-      }
-    },
-    {
-      "id": "2026-11-30-story-newsletter",
-      "at": "2026-11-30T18:30+01:00",
-      "type": "story",
-      "cards": [
-        {
-          "kicker": "Nouveau",
-          "title": "La lettre du lundi",
-          "lines": [
-            "Chaque lundi : résultats, classements et le programme de la semaine.",
-            "Par e-mail, gratuit.",
-            "Inscription en bio."
-          ],
-          "color": "accent",
-          "foot": "breizh.tribuneouest.fr"
-        }
-      ]
-    },
-    {
-      "id": "2026-11-30-buteurs",
-      "at": "2026-11-30T20:07+01:00",
-      "type": "feed",
-      "visuels": [
-        "buteurs"
-      ],
-      "caption": "Avec 9 buts en Ligue 1, Estéban Lepaul, du Stade Rennais @staderennaisfc, est en tête du classement des buteurs bretons. Son coéquipier Boulaye Dia suit avec 6 buts.\n\nQui sera le meilleur buteur breton à la trêve de Noël ?\n\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootballBretagne #Ligue1 #StadeRennais"
-    },
-    {
       "id": "2026-12-01-feed-newsletter",
       "at": "2026-12-01T11:00+01:00",
       "type": "feed",
@@ -1066,6 +992,66 @@
           "foot": "breizh.tribuneouest.fr"
         }
       ]
+    },
+    {
+      "id": "2026-12-08-libre",
+      "at": "2026-12-08T20:17+01:00",
+      "type": "carousel",
+      "caption": "🚴 6 titres mondiaux en 2026 pour les para-cyclistes bretons !\nAlexandre Léauté en compte 4 à lui seul : 2 sur route à Huntsville en septembre, 2 sur piste à Apeldoorn à l'automne.\nGatien Le Rousseau et Louis Hubert ont aussi été sacrés champions du monde du contre-la-montre, et Katell Alençon a décroché le bronze sur piste.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #Cyclisme #CyclismeBreton #Bretagne",
+      "cards": [
+        {
+          "kicker": "Paracyclisme",
+          "title": "6 titres mondiaux en 2026",
+          "lines": [
+            "Les Bretons au sommet, sur route et sur piste."
+          ],
+          "color": "velo",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Mondiaux sur route · septembre 2026",
+          "title": "Léauté, doublé à Huntsville",
+          "lines": [
+            "Alexandre Léauté, champion du monde du contre-la-montre et de la course en ligne."
+          ],
+          "color": "velo",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Mondiaux sur piste · Apeldoorn",
+          "title": "Léauté, encore 2 titres",
+          "lines": [
+            "Champion du monde du scratch et de l'élimination en C2, et médaillé d'argent du kilomètre."
+          ],
+          "color": "velo",
+          "foot": "Du 29 octobre au 1er novembre 2026"
+        },
+        {
+          "kicker": "Mondiaux sur route · septembre 2026",
+          "title": "Le Rousseau et Hubert sacrés",
+          "lines": [
+            "Gatien Le Rousseau, champion du monde du contre-la-montre en C4.",
+            "Louis Hubert, champion du monde du contre-la-montre en C3."
+          ],
+          "color": "velo",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Mondiaux sur piste · Apeldoorn",
+          "title": "Katell Alençon en bronze",
+          "lines": [
+            "3e de l'élimination et 7e du scratch en C4."
+          ],
+          "color": "velo",
+          "foot": "Du 29 octobre au 1er novembre 2026"
+        }
+      ],
+      "facebook": {
+        "at": "2026-12-08T12:46+01:00",
+        "message": "🚴 6 titres mondiaux en 2026 pour les para-cyclistes bretons !\nAlexandre Léauté en compte 4 à lui seul : 2 sur route en septembre, 2 sur piste à l'automne.\nGatien Le Rousseau et Louis Hubert ont aussi été sacrés champions du monde du contre-la-montre, et Katell Alençon a décroché le bronze sur piste.\n#TribuneBreizh #Cyclisme #CyclismeBreton",
+        "link": "https://breizh.tribuneouest.fr/",
+        "image": "all"
+      }
     },
     {
       "id": "2026-12-14-story-joueur",

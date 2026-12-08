@@ -994,6 +994,45 @@
       ]
     },
     {
+      "id": "2026-12-08-club-rennesvolley",
+      "at": "2026-12-08T12:23+01:00",
+      "type": "feed",
+      "caption": "Rennes Étudiants Club Volley @recvolleymasculin est 5e de Ligue B masculine avec 16 points après 9 journées.\nLes Rennais ont battu Harnes 3-2 le samedi 5 décembre.\nProchain match à Saint-Quentin le samedi 12 décembre à 19h30 (horaire à confirmer).\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #Rennes #Bretagne #SportBretagne",
+      "cards": [
+        {
+          "kicker": "Où en est Rennes Étudiants Club Volley ?",
+          "title": "Rennes Étudiants Club Volley",
+          "lines": [
+            "5e de Ligue B masculine avec 16 points après 9 journées."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Harnes",
+              "3-2"
+            ],
+            [
+              "28 nov.",
+              "Chalon",
+              "2-3"
+            ],
+            [
+              "20 nov.",
+              "Cambrai",
+              "2-3"
+            ],
+            [
+              "Prochain",
+              "Saint-Quentin",
+              "sam. 12 déc. 19h30 (à confirmer)"
+            ]
+          ],
+          "color": "volley",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
       "id": "2026-12-08-anniv",
       "at": "2026-12-08T18:35+01:00",
       "type": "story",
@@ -1008,6 +1047,49 @@
           "color": "foot"
         }
       ]
+    },
+    {
+      "id": "2026-12-08-fb-club-rennesvolley",
+      "at": "2026-12-08T19:11+01:00",
+      "type": "facebook",
+      "cards": [
+        {
+          "kicker": "Où en est Rennes Étudiants Club Volley ?",
+          "title": "Rennes Étudiants Club Volley",
+          "lines": [
+            "5e de Ligue B masculine avec 16 points après 9 journées."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Harnes",
+              "3-2"
+            ],
+            [
+              "28 nov.",
+              "Chalon",
+              "2-3"
+            ],
+            [
+              "20 nov.",
+              "Cambrai",
+              "2-3"
+            ],
+            [
+              "Prochain",
+              "Saint-Quentin",
+              "sam. 12 déc. 19h30 (à confirmer)"
+            ]
+          ],
+          "color": "volley",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ],
+      "facebook": {
+        "message": "🏐 Où en est Rennes Étudiants Club Volley ? 5e de Ligue B masculine avec 16 points après 9 journées.\nLes Rennais ont battu Harnes 3-2 le samedi 5 décembre.\nProchain match à Saint-Quentin le samedi 12 décembre à 19h30 (horaire à confirmer).\n#TribuneBreizh #Rennes",
+        "link": "https://breizh.tribuneouest.fr/club/rennes-etudiants-club-volley",
+        "image": "first"
+      }
     },
     {
       "id": "2026-12-08-libre",
@@ -1061,13 +1143,7 @@
           "color": "velo",
           "foot": "Du 29 octobre au 1er novembre 2026"
         }
-      ],
-      "facebook": {
-        "at": "2026-12-08T12:46+01:00",
-        "message": "🚴 6 titres mondiaux en 2026 pour les para-cyclistes bretons !\nAlexandre Léauté en compte 4 à lui seul : 2 sur route en septembre, 2 sur piste à l'automne.\nGatien Le Rousseau et Louis Hubert ont aussi été sacrés champions du monde du contre-la-montre, et Katell Alençon a décroché le bronze sur piste.\n#TribuneBreizh #Cyclisme #CyclismeBreton",
-        "link": "https://breizh.tribuneouest.fr/",
-        "image": "all"
-      }
+      ]
     },
     {
       "id": "2026-12-14-story-joueur",

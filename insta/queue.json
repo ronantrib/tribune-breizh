@@ -1146,6 +1146,15 @@
       ]
     },
     {
+      "id": "2026-12-09-fb-libre",
+      "at": "2026-12-09T12:47+01:00",
+      "type": "facebook",
+      "facebook": {
+        "message": "🏒 Les Albatros de Brest, deux fois champions de France\n\nLe club brestois de hockey sur glace a remporté la Ligue Magnus en 1996, puis de nouveau en 1997.\nIl joue au Rinkla Stadium.\n\nUn beau morceau de l'histoire du sport breton, loin des terrains de foot !\nAvez-vous déjà vu un match de hockey à Brest ?\n\nLa suite sur le site : https://breizh.tribuneouest.fr/\n\n#TribuneBreizh",
+        "link": "https://breizh.tribuneouest.fr/"
+      }
+    },
+    {
       "id": "2026-12-14-story-joueur",
       "at": "2026-12-14T20:30+01:00",
       "type": "story",

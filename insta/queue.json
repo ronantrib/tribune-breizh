@@ -1082,6 +1082,88 @@
    ]
   },
   {
+   "id": "2026-12-10-club-quimpervolley",
+   "at": "2026-12-10T12:34+01:00",
+   "type": "feed",
+   "caption": "Le Quimper Volley 29 @quimpervolley29 est 2e de la poule A de l'Élite féminine avec 17 points après 9 matchs.\nLe samedi 5 décembre, les Quimpéroises ont remporté le derby breton contre le Rennes EC (3-1).\nLes deux équipes se retrouvent le samedi 12 décembre à la salle Colette-Besson de Rennes, en 8es de finale de la Coupe de France fédérale.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #Bretagne #Breizh #SportBretagne",
+   "cards": [
+    {
+     "kicker": "Où en est Quimper Volley 29 ?",
+     "title": "Quimper Volley 29",
+     "lines": [
+      "2e de la poule A de l'Élite féminine avec 17 points après 9 matchs."
+     ],
+     "rows": [
+      [
+       "Dernier",
+       "Rennes EC",
+       "3-1"
+      ],
+      [
+       "28 nov.",
+       "Valenciennes",
+       "3-0"
+      ],
+      [
+       "21 nov.",
+       "Pays Viennois",
+       "2-3"
+      ],
+      [
+       "Prochain",
+       "Rennes EC",
+       "sam. 12 déc. · Coupe de France"
+      ]
+     ],
+     "color": "volley",
+     "foot": "breizh.tribuneouest.fr"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-fb-club-quimpervolley",
+   "at": "2026-12-10T19:23+01:00",
+   "type": "facebook",
+   "cards": [
+    {
+     "kicker": "Où en est Quimper Volley 29 ?",
+     "title": "Quimper Volley 29",
+     "lines": [
+      "2e de la poule A de l'Élite féminine avec 17 points après 9 matchs."
+     ],
+     "rows": [
+      [
+       "Dernier",
+       "Rennes EC",
+       "3-1"
+      ],
+      [
+       "28 nov.",
+       "Valenciennes",
+       "3-0"
+      ],
+      [
+       "21 nov.",
+       "Pays Viennois",
+       "2-3"
+      ],
+      [
+       "Prochain",
+       "Rennes EC",
+       "sam. 12 déc. · Coupe de France"
+      ]
+     ],
+     "color": "volley",
+     "foot": "breizh.tribuneouest.fr"
+    }
+   ],
+   "facebook": {
+    "message": "🏐 Où en est le Quimper Volley 29 ? 2e de la poule A de l'Élite féminine avec 17 points après 9 matchs.\nLe samedi 5 décembre, les Quimpéroises ont remporté le derby breton contre le Rennes EC (3-1).\nNouveau rendez-vous le samedi 12 décembre à Rennes, salle Colette-Besson, en 8es de finale de la Coupe de France fédérale.\n#TribuneBreizh #Bretagne",
+    "link": "https://breizh.tribuneouest.fr/club/quimper-volley-29",
+    "image": "first"
+   }
+  },
+  {
    "id": "2026-12-14-story-joueur",
    "at": "2026-12-14T20:30+01:00",
    "type": "story",

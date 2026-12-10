@@ -1,139 +1,6 @@
 {
  "posts": [
   {
-   "id": "2026-12-01-feed-newsletter",
-   "at": "2026-12-01T11:00+01:00",
-   "type": "feed",
-   "caption": "🏆 Coupe de France : six clubs bretons en 32es de finale, les 19 ou 20 décembre.\n\nSaint-Pierre Milizac reçoit le Paris SG, Lannion accueille Le Mans. Rennes @staderennaisfc va à Sablé-sur-Sarthe, Brest @stadebrestois29 joue à l'extérieur, Lorient @fclorient se déplace au Stade Bordelais et Concarneau @usconcarneau à Fleury.\n\nQuel club breton ira le plus loin ?\n\nRecevez le résumé du week-end avec la lettre du lundi : lien en bio, ou sur breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBreton #CoupeDeFrance #FootBreton",
-   "cards": [
-    {
-     "kicker": "Coupe de France",
-     "title": "Six Bretons en 32es",
-     "lines": [
-      "Milizac reçoit le Paris SG, Lannion accueille Le Mans.",
-      "Rennes à Sablé, Lorient au Stade Bordelais, Concarneau à Fleury, Brest en déplacement.",
-      "Les 19 ou 20 décembre. Le résumé dans la lettre du lundi."
-     ],
-     "color": "foot",
-     "foot": "Inscription sur breizh.tribuneouest.fr"
-    }
-   ],
-   "facebook": {
-    "message": "🏆 Coupe de France : six clubs bretons en 32es de finale, les 19 ou 20 décembre.\n\nSaint-Pierre Milizac reçoit le Paris SG, Lannion accueille Le Mans. Rennes va à Sablé-sur-Sarthe, Brest joue à l'extérieur, Lorient se déplace au Stade Bordelais et Concarneau à Fleury.\n\nQuel club breton ira le plus loin ?\n\nRecevez le résumé du week-end avec la lettre du lundi : https://breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBreton #CoupeDeFrance",
-    "link": "https://breizh.tribuneouest.fr",
-    "image": "first",
-    "at": "2026-12-01T11:00+01:00"
-   }
-  },
-  {
-   "id": "2026-12-01-club-lorient",
-   "at": "2026-12-01T12:38+01:00",
-   "type": "feed",
-   "caption": "Où en est le FC Lorient @fclorient ? Le club est 12e de Ligue 1 avec 16 points après 12 journées. Battu 2-0 sur le terrain du Paris SG samedi 28 novembre, il se déplace à Strasbourg samedi 5 décembre à 20h45 (Ligue 1+).\n\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FCLorient #Ligue1 #FootBreton",
-   "cards": [
-    {
-     "kicker": "Où en est le FC Lorient ?",
-     "title": "FC Lorient",
-     "lines": [
-      "12e de Ligue 1 avec 16 points après 12 journées."
-     ],
-     "rows": [
-      [
-       "Dernier",
-       "Paris SG (extérieur)",
-       "défaite 2-0"
-      ],
-      [
-       "Précédent",
-       "Rennes (domicile)",
-       "nul 1-1"
-      ],
-      [
-       "Avant",
-       "Le Havre (extérieur)",
-       "victoire 2-0"
-      ],
-      [
-       "Prochain",
-       "Strasbourg (extérieur)",
-       "sam. 5 déc., 20h45 · Ligue 1+"
-      ]
-     ],
-     "color": "foot",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-01-anniv",
-   "at": "2026-12-01T18:35+01:00",
-   "type": "story",
-   "cards": [
-    {
-     "kicker": "Il y a 5 ans",
-     "title": "Brest réussit la passe de cinq",
-     "lines": [
-      "Le 1er décembre 2021, Brest bat Saint-Étienne 1-0 en Ligue 1.",
-      "Romain Faivre marque le seul but du match, sur penalty, à la 64e minute.",
-      "Avec ce succès, les Brestois enchaînent une 5e victoire de rang en championnat."
-     ],
-     "color": "foot"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-02-fb-libre",
-   "at": "2026-12-02T12:38+01:00",
-   "type": "facebook",
-   "facebook": {
-    "message": "🏀 Fougères, trois Trophées Coupe de France d'affilée\nLe Pays de Fougères Basket a remporté le Trophée Coupe de France en 2022, 2023 et 2024.\nLe club est né en 2009 de la réunion de clubs de Fougères et de Luitré.\nIl évolue cette saison en NM1 (poule B), à la salle Justy-Specker.\nAvez-vous un souvenir de ces trois sacres ?\nLa suite sur le site : https://breizh.tribuneouest.fr/club/pays-de-fougeres-basket\n#TribuneBreizh",
-    "link": "https://breizh.tribuneouest.fr/club/pays-de-fougeres-basket"
-   }
-  },
-  {
-   "id": "2026-12-02-affiche",
-   "at": "2026-12-02T13:17+01:00",
-   "type": "carousel",
-   "visuels": [
-    "derby",
-    "face"
-   ],
-   "caption": "⚽ 2 sur 2 : Rennes (@staderennaisfc) a remporté les deux derbys de la saison 2025-2026 face à Brest (@stadebrestois29), 3-1 puis 4-3.\nRendez-vous dimanche 6 décembre à 17h15 au Roazhon Park, pour la 13e journée de Ligue 1 (Ligue 1+).\nBrest arrive avec 4 victoires de suite en championnat, sans encaisser de but.\nQuel score voyez-vous pour ce derby ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #Breizh #FootballBretagne #FootBreton #Ligue1"
-  },
-  {
-   "id": "2026-12-02-quiz",
-   "at": "2026-12-02T17:22+01:00",
-   "type": "feed",
-   "caption": "Un derby breton se cache dans notre quiz du mercredi !\nLa question : le 10 septembre 1983, sur quel score s'est achevé le premier derby entre le Stade Rennais et le Stade Brestois dans l'élite ?\nDites-nous en commentaire ce que vous pensez ! Réponse ce soir en story.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootballBretagne #FootBreton #Bretagne",
-   "cards": [
-    {
-     "kicker": "Le quiz du mercredi",
-     "title": "Rennes-Brest 1983 : quel score au 1er derby dans l'élite ?",
-     "lines": [
-      "Réponse ce soir en story."
-     ],
-     "color": "foot",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-02-story-quiz",
-   "at": "2026-12-02T20:43+01:00",
-   "type": "story",
-   "cards": [
-    {
-     "kicker": "La réponse du quiz",
-     "title": "1-1",
-     "lines": [
-      "Le 10 septembre 1983, le premier derby entre les deux clubs dans l'élite s'est achevé sur un nul devant 21 334 spectateurs."
-     ],
-     "color": "foot",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
    "id": "2026-12-03-fb-regional",
    "at": "2026-12-03T12:41+01:00",
    "type": "facebook",
@@ -1162,6 +1029,57 @@
     "derby"
    ],
    "caption": "⚽ 22e avec 6 points : Rennes (@staderennaisfc) a besoin de points jeudi 10 décembre, à 18h45 au Roazhon Park, face au Dinamo Zagreb (Ligue Europa, 6e journée, Canal+ Sport).\nLes Rennais restent sur un derby gagné contre Brest (4-3), après la défaite à NEC Nimègue (3-1).\nLes 24 premiers de la phase de ligue sont qualifiés pour les barrages.\nRennes – Zagreb : quel score pour vous ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBretagne #FootballBretagne #FootBreton #StadeRennais"
+  },
+  {
+   "id": "2026-12-10-libre",
+   "at": "2026-12-10T08:14+01:00",
+   "type": "carousel",
+   "caption": "🏀 2 victoires bretonnes après prolongation en 2 soirs !\nMercredi 9 décembre, Landerneau (@lbb_hn) a battu Bourges (89-86), 4e de la Wonderligue, et remonte au 7e rang.\nLa veille, les Béliers de Kemper (@beliersdekemper) ont battu Rouen (110-108) après deux prolongations : les voilà 6es d'Élite 2.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #Breizh #BasketBretagne #Basketball #LanderneauBretagneBasket",
+   "cards": [
+    {
+     "kicker": "Basket breton",
+     "title": "2 victoires en prolongation",
+     "lines": [
+      "Landerneau et les Béliers de Kemper, les 8 et 9 décembre 2026."
+     ],
+     "color": "basket",
+     "foot": "breizh.tribuneouest.fr"
+    },
+    {
+     "kicker": "Wonderligue · mercredi 9 décembre",
+     "title": "Landerneau 89-86 Bourges",
+     "lines": [
+      "Après prolongation, à La Cimenterie.",
+      "Landerneau remonte au 7e rang : 5 victoires, 7 défaites."
+     ],
+     "color": "basket",
+     "foot": "breizh.tribuneouest.fr"
+    },
+    {
+     "kicker": "Élite 2 · mardi 8 décembre",
+     "title": "Kemper 110-108 Rouen",
+     "lines": [
+      "Après deux prolongations, au Kostum Park.",
+      "Les Béliers sont 6es : 8 victoires, 5 défaites."
+     ],
+     "color": "basket",
+     "foot": "breizh.tribuneouest.fr"
+    }
+   ],
+   "facebook": {
+    "at": "2026-12-10T08:26+01:00",
+    "message": "🏀 2 victoires bretonnes après prolongation en 2 soirs !\nMercredi 9 décembre, Landerneau a battu Bourges (89-86) à La Cimenterie et remonte au 7e rang de la Wonderligue.\nLa veille, les Béliers de Kemper l'ont emporté face à Rouen (110-108) après deux prolongations : les voilà 6es d'Élite 2.\n#TribuneBreizh #BasketBretagne #LanderneauBretagneBasket",
+    "link": "https://breizh.tribuneouest.fr/sport/basket",
+    "image": "all"
+   }
+  },
+  {
+   "id": "2026-12-10-story",
+   "at": "2026-12-10T10:00+01:00",
+   "type": "story",
+   "visuels": [
+    "story"
+   ]
   },
   {
    "id": "2026-12-14-story-joueur",

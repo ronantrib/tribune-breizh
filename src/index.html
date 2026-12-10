@@ -1057,8 +1057,8 @@ function ILLU(k){
   return `<svg class="illu" viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="200" class="bg"/>${stripes}${art}</svg>`;
 }
 const BREVES=[
-  ["2026-12-08T12:51", "foot", "Ligue 1 : Sébastien Tambouret poursuit son intérim sur le banc du Stade Rennais pour les réceptions du Dinamo Zagreb, le jeudi 10 décembre, et de Monaco, le dimanche 13 décembre (L'Équipe, Ouest-France)."],
-  ["2026-12-08", "foot", "Ligue 2 : Reims s'est imposé à Rodez (0-1), le lundi 7 décembre, en clôture de la 14e journée ; Guingamp reste 11e avec 17 points avant de recevoir Dijon le vendredi 11 décembre (Footeo, classement de l'AS Nancy-Lorraine)."],
+  ["2026-12-10T12:50", "foot", "Ligue Europa : Rennes est privé de Brice Samba, Quentin Merlin, Henrick Do Marcolino et Mahdi Camara face au Dinamo Zagreb, ce jeudi 10 décembre ; les trois premiers sont absents jusqu'à la trêve (But Football Club, Stade Rennais Online)."],
+  ["2026-12-10T12:50", "foot", "Ligue 1 : Ludovic Ajorque (Brest) et Adrien Thomasson (Rennes) sont suspendus un match, à compter du mardi 15 décembre (commission de discipline de la LFP, 9 décembre)."],
   ["2026-12-08", "rugby", "Challenge Cup : la réception d'Edinburgh par le RC Vannes, le dimanche 13 décembre à 14h au stade de la Rabine, sera diffusée sur France 3, d'après France Télévisions."],
   ["2026-12-10", "basket", "Wonderligue : Landerneau a battu Bourges (89-86) après prolongation, le mercredi 9 décembre à La Cimenterie, et remonte au 7e rang avec cinq victoires et sept défaites (Postup, BeBasket)."],
   ["2026-12-09", "basket", "Élite 2 : les Béliers de Kemper ont battu Rouen (110-108) après deux prolongations, le mardi 8 décembre au Kostum Park ; ils comptent huit victoires et cinq défaites (presse rouennaise, via Beloud)."],
@@ -1469,7 +1469,5 @@ show(start);
 (async()=>{try{const u=window.claude&&window.claude.use?await window.claude.use("user"):null;OWNER=!!(u&&await u.isOwner());}catch(e){OWNER=false;}
   if(OWNER){const vl=document.getElementById("vislink");if(vl){vl.hidden=false;vl.querySelector("a").addEventListener("click",e=>{e.preventDefault();go("visuels");window.scrollTo({top:0,behavior:"smooth"});});}if(start==="visuels")show("visuels");}})();
 </script>
-
-
 
 </body></html>

@@ -1121,6 +1121,38 @@
    ]
   },
   {
+   "id": "2026-12-10-joueurs-1315",
+   "at": "2026-12-10T13:15+01:00",
+   "type": "story",
+   "cards": [
+    {
+     "kicker": "Info · football",
+     "title": "Rennes sans Samba ni Merlin face à Zagreb",
+     "lines": [
+      "Ce jeudi 10 décembre à 18h45, Rennes affronte le Dinamo Zagreb sans Samba, Merlin, Do Marcolino ni Camara.",
+      "Samba, Merlin et Do Marcolino sont absents jusqu’à la trêve."
+     ],
+     "color": "foot"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-joueurs-1320",
+   "at": "2026-12-10T13:20+01:00",
+   "type": "story",
+   "cards": [
+    {
+     "kicker": "Info · football",
+     "title": "Ajorque et Thomasson suspendus un match",
+     "lines": [
+      "Le Brestois Ludovic Ajorque et le Rennais Adrien Thomasson écopent d’un match de suspension.",
+      "La sanction prend effet le mardi 15 décembre."
+     ],
+     "color": "foot"
+    }
+   ]
+  },
+  {
    "id": "2026-12-10-fb-club-quimpervolley",
    "at": "2026-12-10T19:23+01:00",
    "type": "facebook",

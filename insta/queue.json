@@ -1258,6 +1258,23 @@
    ]
   },
   {
+   "id": "2026-12-11-entraineurs-1315",
+   "at": "2026-12-11T13:15+01:00",
+   "type": "story",
+   "cards": [
+    {
+     "kicker": "Info · football",
+     "title": "Rennes : accord avec Walid Regragui",
+     "lines": [
+      "Selon Le Parisien et RMC Sport, le Stade Rennais a trouvé un accord avec Walid Regragui pour le poste d’entraîneur.",
+      "Le club ne l’a pas encore officialisé.",
+      "Sébastien Tambouret dirigera l’équipe contre Monaco ce dimanche 13 décembre."
+     ],
+     "color": "foot"
+    }
+   ]
+  },
+  {
    "id": "2026-12-11-story-programme",
    "at": "2026-12-11T17:33+01:00",
    "type": "story",

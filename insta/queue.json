@@ -1333,6 +1333,22 @@
    ]
   },
   {
+   "id": "2026-12-10-story-score",
+   "at": "2026-12-11T19:45+01:00",
+   "type": "story",
+   "cards": [
+    {
+     "kicker": "Ligue Europa",
+     "title": "Rennes 2-1 Dinamo Zagreb",
+     "lines": [
+      "Jeudi 10 décembre, au Roazhon Park."
+     ],
+     "color": "foot",
+     "foot": "breizh.tribuneouest.fr"
+    }
+   ]
+  },
+  {
    "id": "2026-12-14-story-joueur",
    "at": "2026-12-14T20:30+01:00",
    "type": "story",

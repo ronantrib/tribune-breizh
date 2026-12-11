@@ -562,7 +562,9 @@ const DATA={
 /* PAGES DES GROSSES AFFICHES (30 novembre 2026). MATCHS complète les pages /match/... du site, fabriquées depuis AGENDA : clé = adresse de l'affiche (« A – B » de AGENDA en minuscules, sans accents, tout signe remplacé par un tiret : « lannion-le-mans »). Champs, tous facultatifs sauf maj : maj « AAAA-MM-JJ », lieu, billetterie, diffusion, texte (1 à 3 phrases), parcours [[tour et date, résultat]], src [[nom, adresse https]]. Uniquement des faits confirmés par une source officielle ou deux sources sérieuses ; un champ inconnu est omis. Garder ce bloc en JSON strict lors des mises à jour ; retirer une entrée deux semaines après le match. */
 const MATCHS={
  "saint-pierre-milizac-paris-sg": {
-  "maj": "2026-12-08",
+  "maj": "2026-12-11",
+  "lieu": "Stade Francis-Le Blé, à Brest",
+  "billetterie": "Billetterie en ligne du Stade Brestois (billetterie.sb29.bzh) : ouverture au grand public annoncée le vendredi 11 décembre au matin, 6 places au maximum par personne, de 10 à 30 € (pack VIP à 100 €). Une prévente prioritaire est prévue pour les licenciés de Milizac.",
   "diffusion": "beIN Sports 1, samedi 19 décembre à 21h",
   "texte": "La Saint-Pierre de Milizac (National 2) s'est qualifiée pour les 32es de finale pour la première fois de son histoire. Elle a été tirée contre le Paris SG.",
   "parcours": [
@@ -589,8 +591,8 @@ const MATCHS={
     "https://www.psg.fr/matchs/football-masculin/20262027/st-p-milizac-vs-paris-2026-12-20"
    ],
    [
-    "Paris SG",
-    "https://www.psg.fr/content/milizac-paris-le-1912-a-21h-psg-coupe-de-france-2026-2027"
+    "Saint-Pierre Milizac",
+    "https://spmilizac.fr/2026/12/07/coupe-de-france-milizac-psg/"
    ],
    [
     "FFF",
@@ -600,11 +602,11 @@ const MATCHS={
     "Ligue de Bretagne",
     "https://footbretagne.fff.fr/simple/cdf-exploit-et-qualification-historique-pour-les-32%E1%B5%89%CB%A2-de-finale/"
    ]
-  ],
-  "lieu": "Stade Francis-Le Blé, à Brest"
+  ]
  },
  "lannion-le-mans": {
-  "maj": "2026-12-04",
+  "maj": "2026-12-11",
+  "lieu": "Stade René-Guillou, à Lannion",
   "diffusion": "beIN Sports (multiplex), samedi 19 décembre à 18h",
   "texte": "Lannion (National 2) a éliminé deux clubs de Ligue 2 de suite aux tirs au but, Guingamp puis Laval, avant d'être tiré contre Le Mans.",
   "parcours": [
@@ -645,8 +647,9 @@ const MATCHS={
   ]
  },
  "paris-sg-cesson-rennes": {
-  "maj": "2026-12-01",
+  "maj": "2026-12-11",
   "lieu": "Stade Pierre-de-Coubertin, à Paris",
+  "billetterie": "Places à réserver sur la billetterie en ligne du PSG Handball (billetterie.psg.fr).",
   "texte": "Cesson-Rennes se déplace au Paris SG en quart de finale de la Coupe de France. L'affiche est issue du tirage au sort du 3 novembre.",
   "parcours": [
    [
@@ -666,12 +669,17 @@ const MATCHS={
    [
     "Tremblay Handball",
     "https://www.tremblayhandball.com/actualites/nouvel-article-11"
+   ],
+   [
+    "Paris SG (calendrier du mois)",
+    "https://www.psg.fr/content/berlin-veszprem-nantes-un-mois-xxl-a-venir-pour-nos-parisiens-paris-saint-germain-handball-2026-2027"
    ]
   ]
  },
  "sable-sur-sarthe-rennes": {
-  "maj": "2026-12-04",
-  "lieu": "À Sablé-sur-Sarthe",
+  "maj": "2026-12-11",
+  "lieu": "Stade Rémy-Lambert, à Sablé-sur-Sarthe",
+  "billetterie": "La billetterie a ouvert, avec une forte affluence. La Ville de Sablé fait aussi gagner 30 places : participation par un achat dans un commerce partenaire du centre-ville du 8 au 15 décembre, tirage au sort le 16.",
   "diffusion": "beIN Sports et France 3 (multiplex), dimanche 20 décembre à 14h45",
   "texte": "Le Sablé FC (National 2) recevra le Stade Rennais (Ligue 1) en 32es de finale. La rencontre se jouera à Sablé-sur-Sarthe.",
   "parcours": [
@@ -692,6 +700,10 @@ const MATCHS={
    [
     "beIN Sports",
     "https://www.beinsports.com/fr-fr/football/coupe-de-france/articles/coupe-de-france-a-quelle-heure-et-sur-quelle-cha%C3%AEne-suivre-les-32es-de-finale-2026-12-02"
+   ],
+   [
+    "Ville de Sablé-sur-Sarthe",
+    "https://www.sablesursarthe.fr/match-sable-fc-stade-rennais-fc-tentez-votre-chance-pour-gagner-des-places/"
    ]
   ]
  },
@@ -1057,12 +1069,12 @@ function ILLU(k){
   return `<svg class="illu" viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="200" class="bg"/>${stripes}${art}</svg>`;
 }
 const BREVES=[
+  ["2026-12-11T12:53", "foot", "Ligue 1 : le Stade Rennais a trouvé un accord avec Walid Regragui, ancien sélectionneur du Maroc, pour le poste d'entraîneur, selon Le Parisien et RMC Sport ; le club ne l'a pas encore officialisé. Sébastien Tambouret dirigera l'équipe contre Monaco dimanche 13 décembre."],
   ["2026-12-10", "foot", "Ligue Europa : mené à la pause, Rennes a battu le Dinamo Zagreb (2-1) le jeudi 10 décembre au Roazhon Park, grâce à Sebastian Szymański et à Estéban Lepaul, sur penalty ; il compte 9 points après six journées (Rennes Infos Autrement, Shango Media)."],
   ["2026-12-10T12:58", "foot", "Coupe de France : le 32e de finale entre Fleury et Concarneau se jouera le dimanche 20 décembre à 17h30 (US Concarneau)."],
   ["2026-12-10T12:50", "foot", "Ligue 1 : Ludovic Ajorque (Brest) et Adrien Thomasson (Rennes) sont suspendus un match, à compter du mardi 15 décembre (commission de discipline de la LFP, 9 décembre)."],
   ["2026-12-10", "basket", "Wonderligue : Landerneau a battu Bourges (89-86) après prolongation, le mercredi 9 décembre à La Cimenterie, et remonte au 7e rang avec cinq victoires et sept défaites (Postup, BeBasket)."],
   ["2026-12-10", "volley", "Ligue A masculine : Saint-Nazaire s'est incliné à Nice (3-1) le jeudi 10 décembre et reste 8e avec 11 points (SpikeLive).", "44"],
-  ["2026-12-09", "basket", "Élite 2 : les Béliers de Kemper ont battu Rouen (110-108) après deux prolongations, le mardi 8 décembre au Kostum Park ; ils comptent huit victoires et cinq défaites (presse rouennaise, via Beloud)."],
 ];
 /* ---------- Brèves : [date ISO (avec heure si connue), sport, texte, "44" (facultatif : club de Loire-Atlantique, affichée seulement en mode Bretagne historique)] ; elles disparaissent après 48 h ---------- */
 function renderBreves(){

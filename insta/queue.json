@@ -1,101 +1,6 @@
 {
  "posts": [
   {
-   "id": "2026-12-03-fb-regional",
-   "at": "2026-12-03T12:41+01:00",
-   "type": "facebook",
-   "facebook": {
-    "message": "Régional 2 · groupe C : où en sont les clubs ?\nAprès la 8e journée (29 novembre) :\n1. Auray FC, 19 pts\n2. AS Ménimur, 15 pts\n3. Baud FC, 13 pts\n4. Vannes OC (B), 12 pts\n5. Avenir Theix, 12 pts\n12. CS Bignan, 7 pts\nLe leader, Auray, s'est imposé 1-0 sur le terrain de l'Avenir Theix.\nVotre club tient-il son rang ? Racontez-nous en commentaire !\nTous les classements : https://breizh.tribuneouest.fr/sport/foot-amateur\n#TribuneBreizh",
-    "link": "https://breizh.tribuneouest.fr/sport/foot-amateur"
-   },
-   "image": "none"
-  },
-  {
-   "id": "2026-12-03-club-vannes",
-   "at": "2026-12-03T12:52+01:00",
-   "type": "feed",
-   "caption": "Où en est le RC Vannes @rugbyclubvannes ? Le club est 14e du Top 14 avec 11 points après 10 journées. Après le match nul arraché au Stade Français (28-28) samedi 28 novembre, il reçoit Bayonne samedi 5 décembre à 16h35 au stade de la Rabine (Canal+ Live).\n\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #RugbyBretagne #Rugby #Vannes",
-   "cards": [
-    {
-     "kicker": "Où en est le RC Vannes ?",
-     "title": "RC Vannes",
-     "lines": [
-      "14e du Top 14 avec 11 points après 10 journées."
-     ],
-     "rows": [
-      [
-       "Dernier",
-       "Stade Français (extérieur)",
-       "nul 28-28"
-      ],
-      [
-       "Précédent",
-       "Bordeaux-Bègles",
-       "victoire 23-14"
-      ],
-      [
-       "Avant",
-       "Lyon (extérieur)",
-       "défaite 48-25"
-      ],
-      [
-       "Prochain",
-       "Bayonne (domicile)",
-       "sam. 5 déc., 16h35 · Canal+ Live"
-      ]
-     ],
-     "color": "rugby",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-03-libre",
-   "at": "2026-12-03T20:11+01:00",
-   "type": "carousel",
-   "caption": "🚴 2 étapes du Tour de France 2027 passeront par la Bretagne !\nMercredi 7 juillet 2027, la 5e étape ira de Pontorson à Plumelec (178 km), avec la côte de Cadoudal gravie deux fois et l'arrivée à son sommet.\nJeudi 8 juillet 2027, le peloton partira de Vannes pour rejoindre Angers (193 km).\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #Breizh #Cyclisme #CyclismeBreton #TourDeFrance",
-   "cards": [
-    {
-     "kicker": "Tour de France 2027",
-     "title": "2 étapes passent en Bretagne",
-     "lines": [
-      "Les mercredi 7 et jeudi 8 juillet 2027."
-     ],
-     "color": "velo",
-     "foot": "breizh.tribuneouest.fr"
-    },
-    {
-     "kicker": "Mercredi 7 juillet 2027",
-     "title": "Pontorson → Plumelec",
-     "lines": [
-      "5e étape, 178 km.",
-      "Par Combourg, Bécherel, Saint-Méen-le-Grand, Ploërmel et Sérent."
-     ],
-     "color": "velo",
-     "foot": "breizh.tribuneouest.fr"
-    },
-    {
-     "kicker": "Le final",
-     "title": "La côte de Cadoudal",
-     "lines": [
-      "Gravie deux fois dans une boucle finale de 13 km, avec l'arrivée au sommet."
-     ],
-     "color": "velo",
-     "foot": "breizh.tribuneouest.fr"
-    },
-    {
-     "kicker": "Jeudi 8 juillet 2027",
-     "title": "Vannes → Angers",
-     "lines": [
-      "6e étape, 193 km, par Questembert, Rochefort-en-Terre et Redon.",
-      "Une étape pour les sprinteurs."
-     ],
-     "color": "velo",
-     "foot": "breizh.tribuneouest.fr"
-    }
-   ]
-  },
-  {
    "id": "2026-12-04-reel-programme",
    "at": "2026-12-04T10:41+01:00",
    "type": "reel",
@@ -1194,6 +1099,77 @@
     "link": "https://breizh.tribuneouest.fr/club/quimper-volley-29",
     "image": "first"
    }
+  },
+  {
+   "id": "2026-12-11-fb-score",
+   "at": "2026-12-11T12:22+01:00",
+   "type": "facebook",
+   "visuels": [
+    "derby"
+   ],
+   "facebook": {
+    "message": "⚽ Menés à la pause, les Rennais renversent le Dinamo Zagreb !\nJeudi 10 décembre au Roazhon Park, le Stade Rennais s’est imposé 2-1 en Ligue Europa, grâce à Sebastian Szymański et à Estéban Lepaul, sur penalty.\nIl compte désormais 9 points après six journées.\n#TribuneBreizh #StadeRennais #FootBreton",
+    "link": "https://breizh.tribuneouest.fr/club/stade-rennais",
+    "image": "first"
+   }
+  },
+  {
+   "id": "2026-12-11-story-programme",
+   "at": "2026-12-11T17:33+01:00",
+   "type": "story",
+   "cards": [
+    {
+     "kicker": "Le programme du week-end",
+     "title": "Samedi 12 et dimanche 13 décembre",
+     "lines": [
+      "Les Bretons en action, avec Rennes – Monaco dimanche."
+     ],
+     "rows": [
+      [
+       "Sam. 12 · 14h45",
+       "Versailles – Concarneau (Ligue 3)",
+       ""
+      ],
+      [
+       "Sam. 12 · 18h",
+       "Saint-Malo – Lens (Arkema Première Ligue)",
+       "YouTube Arkema Première Ligue"
+      ],
+      [
+       "Sam. 12 · 20h45",
+       "Brest – Troyes (Ligue 1)",
+       "Ligue 1+"
+      ],
+      [
+       "Sam. 12",
+       "Rennes EC – Quimper (Coupe de France, volley)",
+       ""
+      ],
+      [
+       "Dim. 13 · 14h",
+       "Vannes – Edinburgh (Challenge Cup)",
+       "France 3"
+      ],
+      [
+       "Dim. 13 · 15h",
+       "Lorient – Lille (Ligue 1)",
+       "Ligue 1+"
+      ],
+      [
+       "Dim. 13 · 15h45",
+       "Angers – Landerneau (Wonderligue)",
+       ""
+      ],
+      [
+       "Dim. 13 · 17h15",
+       "Rennes – Monaco (Ligue 1)",
+       "Ligue 1+"
+      ]
+     ],
+     "color": "accent",
+     "foot": "breizh.tribuneouest.fr"
+    }
+   ]
   },
   {
    "id": "2026-12-14-story-joueur",

@@ -1114,6 +1114,142 @@
    }
   },
   {
+   "id": "2026-12-11-hors-foot",
+   "at": "2026-12-11T12:41+01:00",
+   "type": "carousel",
+   "caption": "Brest Bretagne Handball @bbh_officiel est 2e de la Ligue Butagaz Énergie, Union Rennes @urb_off partage la tête de la poule B de NM1 avec Challans, Vannes @rugbyclubvannes est 13e du Top 14 et Quimper Volley @quimpervolley29 2e de la poule A de l'Élite féminine.\nCe week-end, Vannes reçoit Edinburgh dimanche à 14h en Challenge Cup, et Quimper retrouve le Rennes EC samedi en Coupe de France fédérale.\nQuel match breton allez-vous suivre ce week-end ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #HandballBretagne #BasketBretagne #RugbyBretagne",
+   "cards": [
+    {
+     "kicker": "Les Bretons hors foot",
+     "title": "Le point de la semaine",
+     "lines": [
+      "Hand, basket, rugby, volley : où en sont-ils ?"
+     ],
+     "color": "accent",
+     "foot": "breizh.tribuneouest.fr"
+    },
+    {
+     "kicker": "Handball",
+     "title": "Les clubs bretons",
+     "lines": [
+      "Brest BH est 2e de la Ligue Butagaz Énergie (29 pts) ; Cesson-Rennes est 15e de la StarLigue (3 pts)."
+     ],
+     "rows": [
+      [
+       "Dernier",
+       "Stella Saint-Maur – Brest BH",
+       "24-41"
+      ],
+      [
+       "Prochain",
+       "Strasbourg-Achenheim – Brest BH",
+       "dim. 3 janv., 15h"
+      ],
+      [
+       "Dernier",
+       "Cesson-Rennes – Saran",
+       "30-32"
+      ],
+      [
+       "Prochain",
+       "Chambéry – Cesson-Rennes",
+       "ven. 11 déc., 20h"
+      ]
+     ],
+     "color": "hand",
+     "foot": "breizh.tribuneouest.fr"
+    },
+    {
+     "kicker": "Basket",
+     "title": "Les clubs bretons",
+     "lines": [
+      "Union Rennes partage la tête de la poule B de NM1 avec Challans (9 V – 4 D) ; Landerneau est 7e de La Boulangère Wonderligue (5 V – 7 D)."
+     ],
+     "rows": [
+      [
+       "Dernier",
+       "Vitré – Rennes",
+       "91-83"
+      ],
+      [
+       "Prochain",
+       "Rennes – Toulouse",
+       "ven. 11 déc., 20h"
+      ],
+      [
+       "Dernier",
+       "Landerneau – Bourges",
+       "89-86"
+      ],
+      [
+       "Prochain",
+       "Angers – Landerneau",
+       "dim. 13 déc., 15h45"
+      ]
+     ],
+     "color": "basket",
+     "foot": "breizh.tribuneouest.fr"
+    },
+    {
+     "kicker": "Rugby",
+     "title": "Les clubs bretons",
+     "lines": [
+      "Vannes est 13e du Top 14 (16 pts) ; le REC est 12e de la Nationale (18 pts)."
+     ],
+     "rows": [
+      [
+       "Dernier",
+       "Vannes – Bayonne",
+       "38-22"
+      ],
+      [
+       "Prochain",
+       "Vannes – Edinburgh",
+       "dim. 13 déc., 14h"
+      ],
+      [
+       "Dernier",
+       "Rennes – Mont-de-Marsan",
+       "13-20"
+      ]
+     ],
+     "color": "rugby",
+     "foot": "breizh.tribuneouest.fr"
+    },
+    {
+     "kicker": "Volley",
+     "title": "Les clubs bretons",
+     "lines": [
+      "Rennes Volley est 5e de la Ligue B masculine (16 pts) ; Quimper Volley est 2e de la poule A de l’Élite féminine (17 pts)."
+     ],
+     "rows": [
+      [
+       "Dernier",
+       "Rennes – Harnes",
+       "3-2"
+      ],
+      [
+       "Prochain",
+       "Saint-Quentin – Rennes",
+       "sam. 12 déc., 19h30 (à confirmer)"
+      ],
+      [
+       "Dernier",
+       "Quimper – Rennes EC",
+       "3-1"
+      ],
+      [
+       "Prochain",
+       "Rennes EC – Quimper",
+       "sam. 12 déc."
+      ]
+     ],
+     "color": "accent",
+     "foot": "breizh.tribuneouest.fr"
+    }
+   ]
+  },
+  {
    "id": "2026-12-11-story-programme",
    "at": "2026-12-11T17:33+01:00",
    "type": "story",

@@ -1059,12 +1059,12 @@ function ILLU(k){
   return `<svg class="illu" viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="200" class="bg"/>${stripes}${art}</svg>`;
 }
 const BREVES=[
+  ["2026-12-12T12:50", "foot", "Ligue 1 : le défenseur lorientais Nathaniel Adjei est forfait pour la réception de Lille, dimanche 13 décembre à 15h ; Noah Mbamba, ménagé en début de semaine, est disponible (Ouest-France, Le Petit Lillois)."],
   ["2026-12-12T12:40", "basket", "NM1 : le vendredi 11 décembre, l'Union Rennes Basket a dominé Toulouse (99-69) et le CEP Lorient a battu Tours (83-74) ; Fougères s'est incliné aux Sables d'Olonne (73-70), d'après la FFBB."],
   ["2026-12-11T22:00", "hand", "StarLigue : Cesson-Rennes s'est imposé à Chambéry (35-36) le vendredi 11 décembre, grâce à un dernier but de Josep Folqués ; deuxième victoire de la saison pour les Irréductibles, 15es avec 5 points (Handnews)."],
   ["2026-12-11T22:00", "foot", "Ligue 2 : Guingamp a été battu par Dijon (0-1) au Roudourou le vendredi 11 décembre, lors de la 15e journée (Maxifoot, Foot Mercato)."],
   ["2026-12-11T12:53", "foot", "Ligue 1 : le Stade Rennais a trouvé un accord avec Walid Regragui, ancien sélectionneur du Maroc, pour le poste d'entraîneur, selon Le Parisien et RMC Sport ; le club ne l'a pas encore officialisé. Sébastien Tambouret dirigera l'équipe contre Monaco dimanche 13 décembre."],
-  ["2026-12-10", "foot", "Ligue Europa : mené à la pause, Rennes a battu le Dinamo Zagreb (2-1) le jeudi 10 décembre au Roazhon Park, grâce à Sebastian Szymański et à Estéban Lepaul, sur penalty ; il compte 9 points après six journées (Rennes Infos Autrement, Shango Media)."],
-  ["2026-12-10T12:50", "foot", "Ligue 1 : Ludovic Ajorque (Brest) et Adrien Thomasson (Rennes) sont suspendus un match, à compter du mardi 15 décembre (commission de discipline de la LFP, 9 décembre)."]
+  ["2026-12-10", "foot", "Ligue Europa : mené à la pause, Rennes a battu le Dinamo Zagreb (2-1) le jeudi 10 décembre au Roazhon Park, grâce à Sebastian Szymański et à Estéban Lepaul, sur penalty ; il compte 9 points après six journées (Rennes Infos Autrement, Shango Media)."]
 ];
 /* ---------- Brèves : [date ISO (avec heure si connue), sport, texte, "44" (facultatif : club de Loire-Atlantique, affichée seulement en mode Bretagne historique)] ; elles disparaissent après 48 h ---------- */
 function renderBreves(){
@@ -1471,5 +1471,6 @@ show(start);
 (async()=>{try{const u=window.claude&&window.claude.use?await window.claude.use("user"):null;OWNER=!!(u&&await u.isOwner());}catch(e){OWNER=false;}
   if(OWNER){const vl=document.getElementById("vislink");if(vl){vl.hidden=false;vl.querySelector("a").addEventListener("click",e=>{e.preventDefault();go("visuels");window.scrollTo({top:0,behavior:"smooth"});});}if(start==="visuels")show("visuels");}})();
 </script>
+
 
 </body></html>

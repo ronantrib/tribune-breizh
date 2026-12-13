@@ -42,17 +42,18 @@ function tb_garde_wait($D, $now, $story = false) {
  * et le compte perdait des abonnés après être passé à 2 posts du fil (feed/carrousel/reel) par jour. Les stories ne sont
  * pas concernées (leur propre garde de 25 minutes suffit, et plusieurs tâches en dépendent pour animer les jours creux).
  *
- * 13 décembre 2026 : deux posts du fil le vendredi (le Reel programme et les Bretons hors foot). Jour ISO (5 = vendredi).
+ * 13 décembre 2026 : deux posts du fil le vendredi (Reel programme et Bretons hors foot) et le dimanche (récap et foot amateur
+ * du soir). Jour ISO (5 = vendredi, 7 = dimanche). Un exploit (tb_est_exploit) part en plus, un par jour au maximum.
  */
 const FEED_PAR_JOUR = 1;
-const FEED_PAR_JOUR_EXCEPTIONS = [5 => 2];
+const FEED_PAR_JOUR_EXCEPTIONS = [5 => 2, 7 => 2];
 function tb_feed_max($now) { return FEED_PAR_JOUR_EXCEPTIONS[(int)date('N', $now)] ?? FEED_PAR_JOUR; }
 
 /* Nombre de posts du fil déjà publiés ce jour civil (Europe/Paris) d'après l'historique. */
 function tb_feed_today_count($D, $day) {
   $n = 0;
   foreach ($D as $id => $d) {
-    if (tb_is_story($id, $d)) continue;
+    if (tb_is_story($id, $d) || !empty($d['exploit'])) continue;   // l'exploit part en plus du quota
     if (in_array($d['status'] ?? '', ['publié', 'à vérifier'], true) && substr((string)($d['time'] ?? ''), 0, 10) === $day) $n++;
   }
   return $n;
@@ -60,7 +61,7 @@ function tb_feed_today_count($D, $day) {
 
 /*
  * Rendez-vous fixes (demande de Ronan, 13 décembre 2026) : chaque jour, le post du fil Instagram revient au rendez-vous
- * du jour (le vendredi, deux rendez-vous). Un autre post du fil attend si ce rendez-vous est dans la file (ni annulé ni abandonné), ou s'il n'est pas encore
+ * du jour (vendredi et dimanche, deux rendez-vous). Un autre post du fil attend si ce rendez-vous est dans la file (ni annulé ni abandonné), ou s'il n'est pas encore
  * HEURE_LIMITE (le temps que la tâche le programme). Passé cette heure sans rendez-vous, les autres posts peuvent partir.
  * Exception : un post portant "prioritaire": true (évènement ponctuel) passe devant le rendez-vous.
  * Jour ISO (1 = lundi) => motif de l'identifiant.
@@ -72,7 +73,7 @@ const RENDEZ_VOUS = [
   4 => '/-club-/',             // club du jour
   5 => '/-(hors-foot|reel-programme)$/',   // les Bretons hors foot et le Reel programme
   6 => '/-pronostic$/',        // pronostic du week-end
-  7 => '/-libre$/',            // le récap du dimanche
+  7 => '/-(libre|amateur)$/',  // le récap du dimanche et le foot amateur du soir
 ];
 const HEURE_LIMITE = '11:00';
 
@@ -162,5 +163,45 @@ function tb_fb_auto($Q) {
       'image' => 'first',
     ];
   }
+  return $Q;
+}
+
+/*
+ * Exploit (13 décembre 2026) : post du fil préparé par les vérifications ou l'actu éclair (identifiant -urgent-, -actu- ou
+ * -soir-HHMM, ou -exploit) dont une carte est intitulée « Exploit… » ou qui est repris sur Facebook. Il part en plus du
+ * rendez-vous du jour et du quota, un par jour au maximum ; la garde de 90 minutes reste appliquée.
+ */
+function tb_est_exploit($p) {
+  if (($p['type'] ?? 'feed') === 'story') return false;
+  if (!preg_match('/-((urgent|actu|soir)-\d{4}|exploit)$/', (string)($p['id'] ?? ''))) return false;
+  if (!empty($p['facebook'])) return true;
+  foreach ((array)($p['cards'] ?? []) as $c) if (stripos((string)($c['kicker'] ?? ''), 'Exploit') === 0) return true;
+  return false;
+}
+function tb_exploit_deja($D, $day) {
+  foreach ($D as $d) if (!empty($d['exploit']) && in_array($d['status'] ?? '', ['publié', 'à vérifier'], true) && substr((string)($d['time'] ?? ''), 0, 10) === $day) return true;
+  return false;
+}
+
+/*
+ * L'affiche du mercredi part en story (13 décembre 2026), le quiz gardant le post du fil. Le match et le face-à-face deviennent
+ * deux stories envoyées à la suite. Appelé par publish.php juste après la lecture de la file (queue.json n'est pas réécrit).
+ */
+function tb_affiche_en_story($Q, $D) {
+  $out = [];
+  foreach ($Q['posts'] ?? [] as $p) {
+    $id = (string)($p['id'] ?? ''); $type = $p['type'] ?? 'feed'; $d = $D[$id] ?? [];
+    $dejaFil = in_array($d['status'] ?? '', ['publié', 'à vérifier'], true) && ($d['type'] ?? '') !== 'story';
+    if (!preg_match('/-affiche$/', $id) || in_array($type, ['story', 'facebook'], true) || $dejaFil) { $out[] = $p; continue; }
+    $p['type'] = 'story';
+    $vis = array_values((array)($p['visuels'] ?? []));
+    if (count($vis) < 2) { $out[] = $p; continue; }
+    foreach ($vis as $k => $v) {
+      $q = $p; $q['visuels'] = [$v];
+      if ($k > 0) { $q['id'] = "$id-" . ($k + 1); $q['sans_garde'] = true; unset($q['facebook']); }
+      $out[] = $q;
+    }
+  }
+  $Q['posts'] = $out;
   return $Q;
 }

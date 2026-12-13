@@ -44,6 +44,7 @@ function post_images($p, $REPO) {
       $v = preg_replace('/[^a-z]/', '', (string)$v);
       $f = 'insta/gen/' . preg_replace('/[^a-z0-9-]/', '', $p['id']) . '-' . ($k + 1) . "-$v-$sum.jpg";
       if (!is_file("$REPO/$f")) tb_render_visuel($v, $page, "$REPO/$f");
+      if (($p['type'] ?? '') === 'story' && $v !== 'story') $f = tb_en_format_story($REPO, $f);
       $rel[] = $f;
     }
   } elseif (!empty($p['cards']) && is_array($p['cards'])) {
@@ -56,6 +57,19 @@ function post_images($p, $REPO) {
     }
   } else $rel = $p['images'] ?? [];
   return array_map(fn($f) => SITE . ltrim($f, '/') . '?v=' . rawurlencode($p['id']), $rel);
+}
+
+/* Pose un visuel carré au centre d'un fond 1080×1920 pour qu'une story ne le rogne pas. */
+function tb_en_format_story($REPO, $f) {
+  $s = preg_replace('/\.jpg$/', '-story.jpg', $f);
+  if (is_file("$REPO/$s")) return $s;
+  $src = @imagecreatefromjpeg("$REPO/$f"); if (!$src) throw new Exception("visuel illisible : $f");
+  $im = imagecreatetruecolor(1080, 1920);
+  imagefill($im, 0, 0, imagecolorallocate($im, 0x12, 0x14, 0x17));
+  $h = (int)round(imagesy($src) * 1080 / imagesx($src));
+  imagecopyresampled($im, $src, 0, (int)((1920 - $h) / 2), 0, 0, 1080, $h, imagesx($src), imagesy($src));
+  imagejpeg($im, "$REPO/$s", 90);
+  return $s;
 }
 
 function logline($m) { global $STATE; file_put_contents("$STATE/log.txt", date('Y-m-d H:i:s') . " $m\n", FILE_APPEND); if (PHP_SAPI === 'cli') echo "$m\n"; }
@@ -146,7 +160,8 @@ if (time() - $T['refreshed_at'] > 5 * 86400) {
   }
 }
 
-$Q = tb_fb_auto(jread("$REPO/insta/queue.json", ['posts' => []]));   // garde.php : le post Rhum du jour est aussi repris sur Facebook
+$Q = tb_fb_auto(jread("$REPO/insta/queue.json", ['posts' => []]));
+$Q = tb_affiche_en_story($Q, jread("$STATE/done.json", []));   // garde.php : l'affiche du mercredi part en story   // garde.php : le post Rhum du jour est aussi repris sur Facebook
 $D = jread("$STATE/done.json", []);
 $now = time();
 
@@ -200,10 +215,11 @@ foreach (tb_by_time($Q['posts']) as $p) {   // dans l'ordre des heures : si deux
     jwrite("$STATE/done.json", $D); logline("$id : abandonné (plus de 6 h de retard)."); continue;
   }
   $isStory = ($p['type'] ?? 'feed') === 'story';
-  if (!$isStory && tb_jour_reserve($p, $Q['posts'], $D, $now)) {   // garde.php : rendez-vous fixes
+  $exploit = !$isStory && tb_est_exploit($p) && !tb_exploit_deja($D, date('Y-m-d', $now));   // garde.php : part en plus
+  if (!$isStory && !$exploit && tb_jour_reserve($p, $Q['posts'], $D, $now)) {   // garde.php : rendez-vous fixes
     logline("$id : attend, le post du fil du jour est réservé au rendez-vous du jour."); continue;
   }
-  if (!$isStory && tb_feed_today_count($D, date('Y-m-d', $now)) >= tb_feed_max($now)) {   // garde.php : 1 post du fil par jour, 2 le vendredi
+  if (!$isStory && !$exploit && tb_feed_today_count($D, date('Y-m-d', $now)) >= tb_feed_max($now)) {   // garde.php : 1 post du fil par jour, 2 le vendredi et le dimanche
     $D[$id] = ['status' => 'abandonné', 'tries' => $d['tries'], 'note' => 'plafond quotidien atteint (' . tb_feed_max($now) . ' post(s) du fil ce jour)', 'time' => date('c')];
     jwrite("$STATE/done.json", $D); logline("$id : abandonné (plafond quotidien de posts du fil déjà atteint)."); continue;
   }
@@ -235,10 +251,11 @@ foreach (tb_by_time($Q['posts']) as $p) {   // dans l'ordre des heures : si deux
     }
     }
     // On note « à vérifier » avant de publier : si le script s'arrête pile ici, il ne republiera jamais deux fois.
-    $D[$id] = ['status' => 'à vérifier', 'type' => $type, 'tries' => $d['tries'] + 1, 'time' => date('c')]; jwrite("$STATE/done.json", $D);
+    $D[$id] = ['status' => 'à vérifier', 'type' => $type, 'tries' => $d['tries'] + 1, 'time' => date('c')] + ($exploit ? ['exploit' => true] : []); jwrite("$STATE/done.json", $D);
     $m = http('POST', API . "/{$T['user_id']}/media_publish", ['creation_id' => $cid, 'access_token' => $T['access_token']]);
     $D[$id] = ['status' => 'publié', 'type' => $type, 'media_id' => $m['id'], 'time' => date('c')]
-      + (!$isStory && !empty($p['caption']) ? ['caption_sig' => tb_caption_signature($p['caption'])] : []);   // garde.php : anti quasi-doublon
+      + (!$isStory && !empty($p['caption']) ? ['caption_sig' => tb_caption_signature($p['caption'])] : [])
+      + ($exploit ? ['exploit' => true] : []);   // garde.php : anti quasi-doublon
     jwrite("$STATE/done.json", $D);
     logline("$id : publié ($type, média {$m['id']}).");
   } catch (Exception $e) {

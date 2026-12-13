@@ -1059,6 +1059,16 @@
       }
     },
     {
+      "id": "2026-12-13-feminin",
+      "at": "2026-12-13T13:34+01:00",
+      "type": "carousel",
+      "visuels": [
+        "feminin",
+        "femininb"
+      ],
+      "caption": "Les Bretonnes en vue : Landerneau (@lbb_hn) a fait tomber Bourges 89-86 après prolongation, le mercredi 9 décembre en Wonderligue 🏀\nQuimper Volley (@quimpervolley29) s'est imposé 3-0 au Rennes EC le samedi 12 décembre et file en quarts de la Coupe de France fédérale.\nCe dimanche 13 décembre à 16h, Landerneau joue à Angers. Le dimanche 20 décembre, en D3 féminine, Bréquigny reçoit la réserve du Stade Rennais ⚽\nSwipez pour toutes les Bretonnes.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #SportFeminin #BasketBretagne #VolleyBretagne"
+    },
+    {
       "id": "2026-12-14-story-joueur",
       "at": "2026-12-14T20:30+01:00",
       "type": "story",

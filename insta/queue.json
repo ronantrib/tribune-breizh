@@ -1090,6 +1090,65 @@
       ]
     },
     {
+      "id": "2026-12-13-amateur",
+      "at": "2026-12-13T20:40+01:00",
+      "type": "carousel",
+      "caption": "⚽ Samedi 12 décembre, la réserve du FC Lorient (@fclorient) a battu Angoulême, leader de National 1 (2-1).\nDimanche 13 décembre, Plabennec a fait tomber Plouvorn, leader du groupe A de R1 (2-1).\nCoupe de France : Saint-Pierre Milizac, Lannion ou Concarneau (@usconcarneau), qui ira le plus loin ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootAmateur #CoupeDeFrance #FootBreton",
+      "cards": [
+        {
+          "kicker": "Foot amateur · le bilan du week-end",
+          "title": "2 leaders battus par des Bretons",
+          "lines": [
+            "Les 12 et 13 décembre : National 1, National 2, Régional 1 et petits poucets de la Coupe de France."
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "National 1 · poule Ouest · 12e journée",
+          "title": "Lorient II bat le leader",
+          "lines": [
+            "Samedi 12 décembre, la réserve de Lorient a battu Angoulême (2-1), la GSI Pontivy a tenu Bayonne en échec (0-0) et Dinan Léhon s'est incliné à Granville (3-1).",
+            "La veille : Stade Briochin–Chauray 2-2 et Saint-Malo–Avranches 2-3."
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "National 2 · poule Bretagne-Normandie · 10e journée",
+          "title": "La réserve rennaise et Vire en tête",
+          "lines": [
+            "Samedi 12 décembre, la réserve rennaise s'est imposée à Cesson (2-1) et Vire a battu Saint-Pierre Milizac (2-0).",
+            "Toutes deux ont 23 points, avec une meilleure différence de buts pour les Rennais (+18 contre +9). Cesson suit avec 19 points.",
+            "Aussi : Vitré–Ginglin-Cesson 4-1 et Brest II–TA Rennes 1-2."
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Régional 1 · 12e journée",
+          "title": "Plouvorn tombe à Plabennec",
+          "lines": [
+            "Dimanche 13 décembre, Plabennec a battu Plouvorn (2-1). Le leader du groupe A garde 4 points d'avance (28 contre 24).",
+            "Groupe B : Bréquigny et Bains-sur-Oust sont à égalité en tête (24 points), devant Dinard (23)."
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Petits poucets · 32es de finale",
+          "title": "Milizac, Lannion et Concarneau",
+          "lines": [
+            "Samedi 19 décembre : Lannion (N2) recevra Le Mans (L1) à 18h, puis Saint-Pierre Milizac (N2) recevra le Paris SG (L1) à 21h.",
+            "Dimanche 20 décembre à 17h30, Concarneau (L3) ira à Fleury (L3).",
+            "Lannion a déjà éliminé Guingamp et Laval, deux clubs de Ligue 2."
+          ],
+          "color": "amateur",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
       "id": "2026-12-14-story-joueur",
       "at": "2026-12-14T20:30+01:00",
       "type": "story",

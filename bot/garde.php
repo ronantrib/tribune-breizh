@@ -185,14 +185,15 @@ function tb_exploit_deja($D, $day) {
 
 /*
  * L'affiche du mercredi part en story (13 décembre 2026), le quiz gardant le post du fil. Le match et le face-à-face deviennent
- * deux stories envoyées à la suite. Appelé par publish.php juste après la lecture de la file (queue.json n'est pas réécrit).
+ * deux stories envoyées à la suite. Même règle pour le face-à-face d'avant-derby (-face), la veille tombant souvent un jour pris.
+ * Appelé par publish.php juste après la lecture de la file (queue.json n'est pas réécrit).
  */
 function tb_affiche_en_story($Q, $D) {
   $out = [];
   foreach ($Q['posts'] ?? [] as $p) {
     $id = (string)($p['id'] ?? ''); $type = $p['type'] ?? 'feed'; $d = $D[$id] ?? [];
     $dejaFil = in_array($d['status'] ?? '', ['publié', 'à vérifier'], true) && ($d['type'] ?? '') !== 'story';
-    if (!preg_match('/-affiche$/', $id) || in_array($type, ['story', 'facebook'], true) || $dejaFil) { $out[] = $p; continue; }
+    if (!preg_match('/-(affiche|face)$/', $id) || in_array($type, ['story', 'facebook'], true) || $dejaFil) { $out[] = $p; continue; }
     $p['type'] = 'story';
     $vis = array_values((array)($p['visuels'] ?? []));
     if (count($vis) < 2) { $out[] = $p; continue; }

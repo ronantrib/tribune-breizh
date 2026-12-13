@@ -1149,6 +1149,22 @@
       ]
     },
     {
+      "id": "2026-12-13-story-score",
+      "at": "2026-12-13T21:45+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Ligue 1",
+          "title": "Rennes 4-2 Monaco",
+          "lines": [
+            "Dimanche 13 décembre, au Roazhon Park."
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
       "id": "2026-12-14-story-joueur",
       "at": "2026-12-14T20:30+01:00",
       "type": "story",

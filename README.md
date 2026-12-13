@@ -87,7 +87,7 @@ de `src/index.html` au moment de publier. Test à la main : `php bot/visuels.php
   précédent, urgents et stories compris. Un post qui attend n'est ni abandonné ni compté comme un essai ; il part au premier passage du cron
   où les 90 minutes sont écoulées (sinon, abandon au bout de la fenêtre de 6 h). Les posts attendent dans l'ordre de leur heure. Un statut
   « à vérifier » compte comme une publication. `php bot/publish.php check` affiche l'état de la garde.
-- **Jour réservé aux Bretonnes** (13 décembre 2026, `tb_jour_reserve` dans `bot/garde.php`) : un post « -feminin » prévu aujourd'hui prend l'unique post du fil du jour ; les autres posts du fil ne partent pas. La tâche « Les Bretonnes » le programme le mardi.
+- **Rendez-vous fixes** (13 décembre 2026, `RENDEZ_VOUS` dans `bot/garde.php`) : un post du fil par jour. Lundi résultats du week-end, mardi Les Bretonnes, mercredi quiz, jeudi club du jour, vendredi Bretons hors foot, samedi pronostic, dimanche récap. Les autres posts du fil attendent ; ils ne partent que si le rendez-vous n'est pas dans la file à 11h00. `"prioritaire": true` sur un post le fait passer devant.
 - **Rythme** (consignes des tâches planifiées) : au moins 1 et au plus 2 posts Instagram par jour (les stories sont en plus), Facebook : voir la règle du 12 novembre 2026 ci-dessous ;
   les sujets forts en trop sont reportés aux jours creux ; heures variées par créneaux 8h-10h, 12h-14h et 18h-21h, 3 h au moins entre deux posts.
 - **Facebook, règle du 12 novembre 2026** : 1 post Facebook par jour par défaut ; un second est permis seulement s'il existe un second sujet fort (jour de

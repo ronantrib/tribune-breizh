@@ -55,17 +55,38 @@ function tb_feed_today_count($D, $day) {
 }
 
 /*
- * Jour réservé aux « Bretonnes » (demande de Ronan, 13 décembre 2026) : quand la file contient un post « AAAA-MM-JJ-feminin »
- * daté d'aujourd'hui, l'unique post du fil du jour lui revient, même si un autre post est prévu plus tôt. La réservation tombe
- * s'il est annulé ou abandonné. La tâche « Les Bretonnes » le programme le mardi.
+ * Rendez-vous fixes (demande de Ronan, 13 décembre 2026) : chaque jour, l'unique post du fil Instagram revient au rendez-vous
+ * du jour. Un autre post du fil attend si ce rendez-vous est dans la file (ni annulé ni abandonné), ou s'il n'est pas encore
+ * HEURE_LIMITE (le temps que la tâche le programme). Passé cette heure sans rendez-vous, les autres posts peuvent partir.
+ * Exception : un post portant "prioritaire": true (évènement ponctuel) passe devant le rendez-vous.
+ * Jour ISO (1 = lundi) => motif de l'identifiant.
  */
-function tb_jour_reserve($posts, $D, $day) {
-  foreach ($posts as $p) {
-    $id = (string)($p['id'] ?? '');
-    if (!preg_match('/-feminin$/', $id) || !empty($p['cancel']) || in_array($p['type'] ?? 'feed', ['story', 'facebook'], true)) continue;
-    if (substr((string)($p['at'] ?? ''), 0, 10) === $day && ($D[$id]['status'] ?? '') !== 'abandonné') return true;
+const RENDEZ_VOUS = [
+  1 => '/-weekend$/',          // résultats du week-end
+  2 => '/-feminin$/',          // Les Bretonnes
+  3 => '/-(quiz|saviez)$/',    // quiz du mercredi
+  4 => '/-club-/',             // club du jour
+  5 => '/-hors-foot$/',        // les Bretons hors foot
+  6 => '/-pronostic$/',        // pronostic du week-end
+  7 => '/-libre$/',            // le récap du dimanche
+];
+const HEURE_LIMITE = '11:00';
+
+/* true si le post du fil $p doit laisser le créneau du jour ($now) à un autre. */
+function tb_jour_reserve($p, $posts, $D, $now) {
+  $day = date('Y-m-d', $now); $motif = RENDEZ_VOUS[(int)date('N', $now)];
+  $rdv = false; $prio = false;
+  foreach ($posts as $q) {
+    $id = (string)($q['id'] ?? '');
+    if (!empty($q['cancel']) || in_array($q['type'] ?? 'feed', ['story', 'facebook'], true)) continue;
+    if (substr((string)($q['at'] ?? ''), 0, 10) !== $day || ($D[$id]['status'] ?? '') === 'abandonné') continue;
+    if (!empty($q['prioritaire'])) $prio = true;
+    if (preg_match($motif, $id)) $rdv = true;
   }
-  return false;
+  if (!empty($p['prioritaire'])) return false;
+  if ($prio) return true;
+  if (preg_match($motif, (string)($p['id'] ?? ''))) return false;
+  return $rdv || date('H:i', $now) < HEURE_LIMITE;
 }
 
 /*

@@ -1,0 +1,19 @@
+# Tribune Breizh
+
+> Tribune Breizh suit, club par club, les résultats, classements et prochains matchs des équipes bretonnes de football, handball, rugby, basket, volley et voile (amateurs et pros), avec un résumé rédigé et mis à jour chaque jour.
+
+Toutes les pages ci-dessous sont en français et libres de ré-utilisation pour répondre à une question sur le sport breton (score, classement, prochain match d'un club) : merci de citer Tribune Breizh et de lier vers la page correspondante.
+
+## Pages principales
+- [Toutes les clubs bretons](https://breizh.tribuneouest.fr/clubs) : liste de tous les clubs suivis, par sport.
+- [Calendrier des grands rendez-vous](https://breizh.tribuneouest.fr/calendrier) : prochaines grandes affiches, coupes et événements.
+- [Plan du site](https://breizh.tribuneouest.fr/sitemap.xml) : liste complète des pages club, sport et événement.
+
+## Pages par club
+Chaque club suivi a sa propre page à l'adresse `/club/NOM-DU-CLUB` (ex. `/club/stade-rennais`), avec son résumé du moment, ses derniers résultats, ses prochains matchs et son classement, le club étant surligné.
+
+## Pages par sport
+Chaque sport suivi a sa propre page à l'adresse `/sport/NOM-DU-SPORT` (ex. `/sport/football`, `/sport/handball`, `/sport/rugby`, `/sport/basket`, `/sport/volley`), avec le récit du jour, les clubs bretons, les résultats et l'agenda.
+
+## À propos
+Site indépendant, sans affiliation à une fédération ou à un club. Les résumés sont rédigés par IA à partir de sources officielles (LFP, LNR, LNH, LFH, LFB) et de la presse sportive, avec la source indiquée sous chaque résumé.

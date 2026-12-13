@@ -200,6 +200,9 @@ foreach (tb_by_time($Q['posts']) as $p) {   // dans l'ordre des heures : si deux
     jwrite("$STATE/done.json", $D); logline("$id : abandonné (plus de 6 h de retard)."); continue;
   }
   $isStory = ($p['type'] ?? 'feed') === 'story';
+  if (!$isStory && !preg_match('/-feminin$/', $id) && tb_jour_reserve($Q['posts'], $D, date('Y-m-d', $now))) {   // garde.php : jour réservé aux Bretonnes
+    logline("$id : attend, le post du fil du jour est réservé aux Bretonnes."); continue;
+  }
   if (!$isStory && tb_feed_today_count($D, date('Y-m-d', $now)) >= FEED_PAR_JOUR) {   // garde.php : 1 post du fil par jour (7 décembre 2026)
     $D[$id] = ['status' => 'abandonné', 'tries' => $d['tries'], 'note' => 'plafond quotidien atteint (1 post du fil par jour)', 'time' => date('c')];
     jwrite("$STATE/done.json", $D); logline("$id : abandonné (plafond d'un post du fil par jour déjà atteint)."); continue;

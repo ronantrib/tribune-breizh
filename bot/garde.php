@@ -55,6 +55,20 @@ function tb_feed_today_count($D, $day) {
 }
 
 /*
+ * Jour réservé aux « Bretonnes » (demande de Ronan, 13 décembre 2026) : quand la file contient un post « AAAA-MM-JJ-feminin »
+ * daté d'aujourd'hui, l'unique post du fil du jour lui revient, même si un autre post est prévu plus tôt. La réservation tombe
+ * s'il est annulé ou abandonné. La tâche « Les Bretonnes » le programme le mardi.
+ */
+function tb_jour_reserve($posts, $D, $day) {
+  foreach ($posts as $p) {
+    $id = (string)($p['id'] ?? '');
+    if (!preg_match('/-feminin$/', $id) || !empty($p['cancel']) || in_array($p['type'] ?? 'feed', ['story', 'facebook'], true)) continue;
+    if (substr((string)($p['at'] ?? ''), 0, 10) === $day && ($D[$id]['status'] ?? '') !== 'abandonné') return true;
+  }
+  return false;
+}
+
+/*
  * Anti quasi-doublon (décision de Ronan, 7 décembre 2026) : certaines tâches reprenaient presque mot pour mot un récapitulatif
  * déjà publié quelques jours plus tôt (ex. classements inchangés), ce qui lassait les abonnés. On neutralise les chiffres, les
  * hashtags et l'appel à l'action avant de comparer : un post dont le texte restant ressemble à plus de 70 % à un post du fil

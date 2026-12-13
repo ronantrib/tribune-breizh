@@ -1,98 +1,6 @@
 {
   "posts": [
     {
-      "id": "2026-12-05-pronostic",
-      "at": "2026-12-05T10:38+01:00",
-      "type": "feed",
-      "caption": "Derby breton ce dimanche 6 décembre au Roazhon Park : le Stade Rennais @staderennaisfc reçoit le Stade Brestois @stadebrestois29 à 17h15, en Ligue 1, sur Ligue 1+.\nVotre score ? Dites-le en commentaire !\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #Ligue1 #StadeRennais #StadeBrestois",
-      "cards": [
-        {
-          "kicker": "Pronostic du week-end",
-          "title": "Rennes – Brest",
-          "lines": [
-            "Dimanche 6 décembre · 17h15 · Ligue 1 · Ligue 1+"
-          ],
-          "color": "foot",
-          "foot": "breizh.tribuneouest.fr"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-05-fb-face",
-      "at": "2026-12-05T12:47+01:00",
-      "type": "facebook",
-      "visuels": [
-        "face"
-      ],
-      "facebook": {
-        "message": "Derby breton : Rennes – Brest\nLigue 1, 13e journée : demain, dimanche 6 décembre à 17h15, au Roazhon Park, sur Ligue 1+.\nForme récente et classement : https://breizh.tribuneouest.fr/sport/football\n#TribuneBreizh #SportBreton",
-        "link": "https://breizh.tribuneouest.fr/sport/football",
-        "image": "first"
-      }
-    },
-    {
-      "id": "2026-12-05-face",
-      "at": "2026-12-05T18:34+01:00",
-      "type": "feed",
-      "visuels": [
-        "face"
-      ],
-      "caption": "Derby breton demain, dimanche 6 décembre, au Roazhon Park : Rennes @staderennaisfc reçoit Brest @stadebrestois29 à 17h15, en Ligue 1, sur Ligue 1+.\nQui l'emporte ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootBreton #Ligue1 #StadeRennais"
-    },
-    {
-      "id": "2026-12-05-libre",
-      "at": "2026-12-05T20:12+01:00",
-      "type": "carousel",
-      "caption": "3 victoires bretonnes à retenir du vendredi 4 décembre ⚽🏀\nGuingamp (@eaguingamp) a renversé Grenoble (1-2) en Ligue 2. En NM1, Vitré (@aurore_vitre_basket) a remporté le derby contre l'Union Rennes (91-83) et Fougères (@paysdefougeresbasket) a battu Challans (92-90).\nEn EuroCup féminine, Landerneau (@lbb_hn) se qualifie aussi pour le premier tour des play-offs.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #BasketBretagne #FootBreton #Ligue2",
-      "cards": [
-        {
-          "kicker": "Vendredi 4 décembre",
-          "title": "3 victoires à retenir",
-          "lines": [
-            "Guingamp en Ligue 2, Vitré et Fougères en NM1."
-          ],
-          "color": "accent",
-          "foot": "breizh.tribuneouest.fr"
-        },
-        {
-          "kicker": "Football · Ligue 2",
-          "title": "Grenoble 1-2 Guingamp",
-          "lines": [
-            "Buts d'Averlant et de Gomis : En Avant remonte au 11e rang provisoire."
-          ],
-          "color": "foot",
-          "foot": "breizh.tribuneouest.fr"
-        },
-        {
-          "kicker": "Basket · NM1",
-          "title": "Vitré 91-83 Union Rennes",
-          "lines": [
-            "L'Aurore remporte le derby à La Poultière contre un co-leader."
-          ],
-          "color": "basket",
-          "foot": "breizh.tribuneouest.fr"
-        },
-        {
-          "kicker": "Basket · NM1",
-          "title": "Fougères 92-90 Challans",
-          "lines": [
-            "Les Fougerais font tomber l'autre co-leader de la poule B."
-          ],
-          "color": "basket",
-          "foot": "breizh.tribuneouest.fr"
-        },
-        {
-          "kicker": "EuroCup féminine",
-          "title": "Landerneau en play-offs",
-          "lines": [
-            "Qualifié parmi les meilleurs troisièmes, d'après la FIBA (suivi du 3 décembre)."
-          ],
-          "color": "basket",
-          "foot": "breizh.tribuneouest.fr"
-        }
-      ]
-    },
-    {
       "id": "2026-12-06-story-resultats",
       "at": "2026-12-06T08:30+01:00",
       "type": "story",
@@ -1043,6 +951,40 @@
       ]
     },
     {
+      "id": "2026-12-13-story-resultats",
+      "at": "2026-12-13T08:30+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Week-end du 12 décembre",
+          "title": "Les résultats",
+          "lines": [
+            "Vendredi 11 et samedi 12 décembre."
+          ],
+          "rows": [
+            ["Ligue 1", "Brest – Troyes", "0-1"],
+            ["StarLigue", "Chambéry – Cesson-Rennes", "35-36"],
+            ["Arkema Première Ligue", "Saint-Malo – Lens", "1-1"],
+            ["Ligue B", "Saint-Quentin – Rennes", "2-3"],
+            ["NM1", "Rennes – Toulouse", "99-69"],
+            ["Ligue 2", "Guingamp – Dijon", "0-1"],
+            ["Ligue 3", "Versailles – Concarneau", "1-0"],
+            ["Rugby · Nationale", "Chambéry – Rennes", "34-12"]
+          ],
+          "color": "accent",
+          "foot": "Source : breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13-story",
+      "at": "2026-12-13T10:00+01:00",
+      "type": "story",
+      "visuels": [
+        "story"
+      ]
+    },
+    {
       "id": "2026-12-13-fb-pronostic",
       "at": "2026-12-13T10:08+01:00",
       "type": "facebook",
@@ -1062,6 +1004,50 @@
         "link": "https://breizh.tribuneouest.fr/sport/football",
         "image": "first"
       }
+    },
+    {
+      "id": "2026-12-13-libre",
+      "at": "2026-12-13T11:42+01:00",
+      "type": "carousel",
+      "caption": "Samedi 12 décembre : 2 victoires en volley et 1 nul arraché 🏐⚽\nQuimper Volley (@quimpervolley29) gagne 3-0 chez le Rennes EC et file en quarts de la Coupe de France fédérale, 2e succès en 8 jours face aux Rennaises.\nEn Ligue B, Rennes (@recvolleymasculin) s'impose 3-2 au tie-break à Saint-Quentin.\nL'US Saint-Malo (@ussaintmalo35) égalise dans le temps additionnel contre Lens (1-1).\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #Breizh #ActuSport #FootballBretagne",
+      "cards": [
+        {
+          "kicker": "Samedi 12 décembre",
+          "title": "2 victoires et 1 nul arraché",
+          "lines": [
+            "Volley à Quimper et à Rennes, football à Saint-Malo."
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Volley · Coupe de France fédérale",
+          "title": "Quimper file en quarts",
+          "lines": [
+            "Rennes EC 0-3 Quimper Volley 29 (18-25, 16-25, 18-25), à la salle Colette-Besson."
+          ],
+          "color": "accent",
+          "foot": "Source : Ouest-France"
+        },
+        {
+          "kicker": "Volley · Ligue B masculine",
+          "title": "Saint-Quentin 2-3 Rennes",
+          "lines": [
+            "Le REC Volley mène deux sets à zéro, puis conclut au tie-break (15-11)."
+          ],
+          "color": "accent",
+          "foot": "Source : Ouest-France"
+        },
+        {
+          "kicker": "Arkema Première Ligue",
+          "title": "Saint-Malo 1-1 Lens",
+          "lines": [
+            "Belkhiter égalise dans le temps additionnel."
+          ],
+          "color": "foot",
+          "foot": "Source : Lensois.com"
+        }
+      ]
     },
     {
       "id": "2026-12-13-fb-dim-agenda",

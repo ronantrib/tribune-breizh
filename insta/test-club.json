@@ -1,0 +1,9 @@
+{
+  "debut": "2026-12-24",
+  "reels_voulus": 4,
+  "format": "reel",
+  "termine": false,
+  "regle": "Reel conservé si sa portée médiane atteint au moins 1,25 fois la portée médiane des autres posts du fil (hors Reels) sur la même période ; sinon retour au post classique.",
+  "reels": [],
+  "temoins": []
+}

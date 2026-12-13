@@ -41,8 +41,12 @@ function tb_garde_wait($D, $now, $story = false) {
  * Plafond d'un post du fil par jour (décision de Ronan, 7 décembre 2026) : la portée des posts Instagram s'était effondrée
  * et le compte perdait des abonnés après être passé à 2 posts du fil (feed/carrousel/reel) par jour. Les stories ne sont
  * pas concernées (leur propre garde de 25 minutes suffit, et plusieurs tâches en dépendent pour animer les jours creux).
+ *
+ * 13 décembre 2026 : deux posts du fil le vendredi (le Reel programme et les Bretons hors foot). Jour ISO (5 = vendredi).
  */
 const FEED_PAR_JOUR = 1;
+const FEED_PAR_JOUR_EXCEPTIONS = [5 => 2];
+function tb_feed_max($now) { return FEED_PAR_JOUR_EXCEPTIONS[(int)date('N', $now)] ?? FEED_PAR_JOUR; }
 
 /* Nombre de posts du fil déjà publiés ce jour civil (Europe/Paris) d'après l'historique. */
 function tb_feed_today_count($D, $day) {
@@ -55,8 +59,8 @@ function tb_feed_today_count($D, $day) {
 }
 
 /*
- * Rendez-vous fixes (demande de Ronan, 13 décembre 2026) : chaque jour, l'unique post du fil Instagram revient au rendez-vous
- * du jour. Un autre post du fil attend si ce rendez-vous est dans la file (ni annulé ni abandonné), ou s'il n'est pas encore
+ * Rendez-vous fixes (demande de Ronan, 13 décembre 2026) : chaque jour, le post du fil Instagram revient au rendez-vous
+ * du jour (le vendredi, deux rendez-vous). Un autre post du fil attend si ce rendez-vous est dans la file (ni annulé ni abandonné), ou s'il n'est pas encore
  * HEURE_LIMITE (le temps que la tâche le programme). Passé cette heure sans rendez-vous, les autres posts peuvent partir.
  * Exception : un post portant "prioritaire": true (évènement ponctuel) passe devant le rendez-vous.
  * Jour ISO (1 = lundi) => motif de l'identifiant.
@@ -66,7 +70,7 @@ const RENDEZ_VOUS = [
   2 => '/-feminin$/',          // Les Bretonnes
   3 => '/-(quiz|saviez)$/',    // quiz du mercredi
   4 => '/-club-/',             // club du jour
-  5 => '/-hors-foot$/',        // les Bretons hors foot
+  5 => '/-(hors-foot|reel-programme)$/',   // les Bretons hors foot et le Reel programme
   6 => '/-pronostic$/',        // pronostic du week-end
   7 => '/-libre$/',            // le récap du dimanche
 ];

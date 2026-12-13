@@ -1116,10 +1116,28 @@
       "caption": "🏆 Coupe de France : les six affiches des clubs bretons en 32es de finale, les 19 ou 20 décembre.\n\nVotre pronostic : combien de Bretons en 16es ?\n\nÀ suivre sur breizh.tribuneouest.fr (lien en bio)\n\n#TribuneBreizh #SportBreton #CoupeDeFrance #FootBreton"
     },
     {
-      "id": "2026-12-21-feed-newsletter",
+      "id": "2026-12-21-story-newsletter",
       "at": "2026-12-21T11:00+01:00",
-      "type": "feed",
-      "caption": "📬 Après les 32es de finale de la Coupe de France, quel club breton vous a le plus marqué ?\n\nChaque lundi, la lettre de Tribune Breizh résume le week-end sportif breton : résultats, classements et programme.\n\nC'est gratuit : lien en bio, ou sur breizh.tribuneouest.fr\n\n#TribuneBreizh #SportBreton #CoupeDeFrance",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "La lettre du lundi",
+          "title": "Le week-end breton résumé",
+          "lines": [
+            "Résultats, classements et programme de la semaine.",
+            "Foot, hand, rugby, basket, volley.",
+            "Gratuit, chaque lundi, par e-mail.",
+            "Abonnement : lien en bio."
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-fb-newsletter",
+      "at": "2026-12-21T11:00+01:00",
+      "type": "facebook",
       "cards": [
         {
           "kicker": "La lettre du lundi",

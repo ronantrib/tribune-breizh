@@ -203,9 +203,9 @@ foreach (tb_by_time($Q['posts']) as $p) {   // dans l'ordre des heures : si deux
   if (!$isStory && tb_jour_reserve($p, $Q['posts'], $D, $now)) {   // garde.php : rendez-vous fixes
     logline("$id : attend, le post du fil du jour est réservé au rendez-vous du jour."); continue;
   }
-  if (!$isStory && tb_feed_today_count($D, date('Y-m-d', $now)) >= FEED_PAR_JOUR) {   // garde.php : 1 post du fil par jour (7 décembre 2026)
-    $D[$id] = ['status' => 'abandonné', 'tries' => $d['tries'], 'note' => 'plafond quotidien atteint (1 post du fil par jour)', 'time' => date('c')];
-    jwrite("$STATE/done.json", $D); logline("$id : abandonné (plafond d'un post du fil par jour déjà atteint)."); continue;
+  if (!$isStory && tb_feed_today_count($D, date('Y-m-d', $now)) >= tb_feed_max($now)) {   // garde.php : 1 post du fil par jour, 2 le vendredi
+    $D[$id] = ['status' => 'abandonné', 'tries' => $d['tries'], 'note' => 'plafond quotidien atteint (' . tb_feed_max($now) . ' post(s) du fil ce jour)', 'time' => date('c')];
+    jwrite("$STATE/done.json", $D); logline("$id : abandonné (plafond quotidien de posts du fil déjà atteint)."); continue;
   }
   if (!$isStory && !empty($p['caption']) && tb_is_near_duplicate($p['caption'], $D, $now)) {   // garde.php : anti quasi-doublon (7 décembre 2026)
     $D[$id] = ['status' => 'abandonné', 'tries' => $d['tries'], 'note' => 'quasi-doublon d\'un post des 10 derniers jours', 'time' => date('c')];

@@ -954,12 +954,17 @@
       "type": "carousel",
       "visuels": [
         "resultats",
+        "resfoot",
+        "reshand",
+        "resbasket",
+        "resrugby",
+        "resvolley",
         "classement"
       ],
-      "caption": "🏆 5 victoires bretonnes sur les 8 matchs à l'image !\nDimanche 13 décembre, Rennes (@staderennaisfc) a battu Monaco (4-2), Lorient (@fclorient) a battu Lille (2-0) et Vannes (@rugbyclubvannes) a battu Edinburgh (22-20) en Challenge Cup.\nCesson-Rennes (@crmhb) s'est imposé à Chambéry (35-36) le vendredi 11, le REC Volley à Saint-Quentin (2-3) le samedi 12.\nÀ la trêve, Rennes est 6e de Ligue 1, Lorient 8e et Brest 9e.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #Breizh #SportBretagne #FootballBretagne #Rugby",
+      "caption": "🏆 5 victoires bretonnes sur les 8 matchs de la première image !\nDimanche 13 décembre, Rennes (@staderennaisfc) a battu Monaco (4-2), Lorient (@fclorient) a battu Lille (2-0) et Vannes (@rugbyclubvannes) a battu Edinburgh (22-20) en Challenge Cup.\nCesson-Rennes (@crmhb) s'est imposé à Chambéry (35-36) le vendredi 11, le REC Volley à Saint-Quentin (2-3) le samedi 12.\nÀ la trêve, Rennes est 6e de Ligue 1, Lorient 8e et Brest 9e.\nSwipez pour tous les résultats, sport par sport.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #Breizh #SportBretagne #FootballBretagne #Rugby",
       "facebook": {
         "at": "2026-12-14T08:17+01:00",
-        "message": "🏆 5 victoires bretonnes sur les 8 matchs à l'image !\nDimanche 13 décembre, Rennes a battu Monaco (4-2), Lorient a battu Lille (2-0) et Vannes a battu Edinburgh (22-20) en Challenge Cup.\nCesson-Rennes s'est imposé à Chambéry (35-36) le vendredi 11, le REC Volley à Saint-Quentin (2-3) le samedi 12.\nÀ la trêve, Rennes est 6e de Ligue 1, Lorient 8e et Brest 9e.\n#TribuneBreizh #SportBreton #FootBreton",
+        "message": "🏆 5 victoires bretonnes sur les 8 matchs de la première image !\nDimanche 13 décembre, Rennes a battu Monaco (4-2), Lorient a battu Lille (2-0) et Vannes a battu Edinburgh (22-20) en Challenge Cup.\nCesson-Rennes s'est imposé à Chambéry (35-36) le vendredi 11, le REC Volley à Saint-Quentin (2-3) le samedi 12.\nÀ la trêve, Rennes est 6e de Ligue 1, Lorient 8e et Brest 9e.\n#TribuneBreizh #SportBreton #FootBreton",
         "link": "https://breizh.tribuneouest.fr/",
         "image": "all"
       }

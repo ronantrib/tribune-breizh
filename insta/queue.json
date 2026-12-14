@@ -730,14 +730,46 @@
             "Vendredi 11 et samedi 12 décembre."
           ],
           "rows": [
-            ["Ligue 1", "Brest – Troyes", "0-1"],
-            ["StarLigue", "Chambéry – Cesson-Rennes", "35-36"],
-            ["Arkema Première Ligue", "Saint-Malo – Lens", "1-1"],
-            ["Ligue B", "Saint-Quentin – Rennes", "2-3"],
-            ["NM1", "Rennes – Toulouse", "99-69"],
-            ["Ligue 2", "Guingamp – Dijon", "0-1"],
-            ["Ligue 3", "Versailles – Concarneau", "1-0"],
-            ["Rugby · Nationale", "Chambéry – Rennes", "34-12"]
+            [
+              "Ligue 1",
+              "Brest – Troyes",
+              "0-1"
+            ],
+            [
+              "StarLigue",
+              "Chambéry – Cesson-Rennes",
+              "35-36"
+            ],
+            [
+              "Arkema Première Ligue",
+              "Saint-Malo – Lens",
+              "1-1"
+            ],
+            [
+              "Ligue B",
+              "Saint-Quentin – Rennes",
+              "2-3"
+            ],
+            [
+              "NM1",
+              "Rennes – Toulouse",
+              "99-69"
+            ],
+            [
+              "Ligue 2",
+              "Guingamp – Dijon",
+              "0-1"
+            ],
+            [
+              "Ligue 3",
+              "Versailles – Concarneau",
+              "1-0"
+            ],
+            [
+              "Rugby · Nationale",
+              "Chambéry – Rennes",
+              "34-12"
+            ]
           ],
           "color": "accent",
           "foot": "Source : breizh.tribuneouest.fr"
@@ -850,8 +882,16 @@
             "Vannes s'impose sur une pénalité à la 78e minute."
           ],
           "rows": [
-            ["Ligue 1", "Lorient – Lille", "2-0"],
-            ["Challenge Cup", "Vannes – Édimbourg", "22-20"]
+            [
+              "Ligue 1",
+              "Lorient – Lille",
+              "2-0"
+            ],
+            [
+              "Challenge Cup",
+              "Vannes – Édimbourg",
+              "22-20"
+            ]
           ],
           "color": "accent"
         }
@@ -981,6 +1021,15 @@
       "image": "none"
     },
     {
+      "id": "2026-12-14-face",
+      "at": "2026-12-14T18:43+01:00",
+      "type": "feed",
+      "visuels": [
+        "face"
+      ],
+      "caption": "Derby breton demain en NM1 : Vitré @aurore_vitre_basket reçoit le CEP Lorient @ceplorientbreizhbasket, mardi 15 décembre à 20h30, salle de la Poultière.\n\nQui l’emporte ?\n\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #BasketBretagne #Basketball #Bretagne"
+    },
+    {
       "id": "2026-12-14-story-joueur",
       "at": "2026-12-14T20:30+01:00",
       "type": "story",
@@ -996,6 +1045,19 @@
           "foot": "breizh.tribuneouest.fr"
         }
       ]
+    },
+    {
+      "id": "2026-12-15-fb-face",
+      "at": "2026-12-15T08:17+01:00",
+      "type": "facebook",
+      "visuels": [
+        "face"
+      ],
+      "facebook": {
+        "message": "Derby breton : Vitré – CEP Lorient\n\nNM1 : ce mardi 15 décembre à 20h30, salle de la Poultière.\n\nQui l’emporte ? Dites-le en commentaire !\n\nForme récente et classement : https://breizh.tribuneouest.fr/sport/basket\n\n#TribuneBreizh #SportBreton",
+        "link": "https://breizh.tribuneouest.fr/sport/basket",
+        "image": "first"
+      }
     },
     {
       "id": "2026-12-17-reel-coupe",

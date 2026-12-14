@@ -1021,6 +1021,22 @@
       "image": "none"
     },
     {
+      "id": "2026-12-14-entraineurs-1315",
+      "at": "2026-12-14T13:15+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Info · football",
+          "title": "Changement d'entraîneur à Rennes",
+          "lines": [
+            "Le Stade Rennais a officialisé ce lundi 14 décembre la nomination de Walid Regragui au poste d’entraîneur.",
+            "Il succède à Sébastien Tambouret, qui assurait l’intérim."
+          ],
+          "color": "foot"
+        }
+      ]
+    },
+    {
       "id": "2026-12-14-face",
       "at": "2026-12-14T18:43+01:00",
       "type": "feed",

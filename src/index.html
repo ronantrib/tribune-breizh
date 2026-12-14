@@ -981,18 +981,18 @@ function renderDerbyMini(tag){
     <p>Deux clubs bretons de NM1 se retrouvent à la Poultière : l'Aurore Vitré, 4e de la poule B avec neuf victoires et cinq défaites, reçoit le CEP Lorient, 7e avec sept victoires et sept défaites, d'après le classement officiel de la FFBB. Les Vitréens, qui ont déjà battu l'Union Rennes dans un derby le vendredi 4 décembre (91-83), restent sur une victoire lors de la 15e journée ; les Lorientais ont enchaîné deux succès, à Laval (83-86) puis contre Tours (83-74). Une victoire rapprocherait Vitré du duo de tête, Rennes et Challans. À suivre aussi : Saint-Pierre Milizac (N2) – Paris SG en 32es de finale de la Coupe de France, le samedi 19 décembre à 21h au stade Francis-Le Blé (beIN Sports 1), et Sablé-sur-Sarthe – Rennes, le dimanche 20 décembre à 14h45 (beIN Sports et France 3).</p>
     </section>`;
 }
-/* NOTE POUR LES MISES À JOUR (demande de l'utilisateur, 9 novembre 2026) : AFFICHAGE DES DERBYS BRETONS EN FOOT. Les derbys ne sont plus affichés en permanence sur « À la une » et sur l'onglet Football : ils n'apparaissent que dans une fenêtre autour du match (fonction derbyUne, ne la modifie pas). J−7 à J−1 : carte avec compte à rebours sous le récit du jour ; jour J : carte en tête de page (masquée si le bloc LIVE est actif sur un derby, car il affiche déjà le match) ; J+1 à J+3 : résultat et réactions ; le reste du temps : rien en vitrine, tout est dans la section « Les derbys bretons de la saison » en bas de l'onglet Football (renderDerbies, historique et calendrier, Ligue 1 seulement). Ce que les mises à jour doivent tenir à jour : (1) le derby de la carte renderDerbyMini() est décrit par la constante DERBY_UNE {a,b,when:"AAAA-MM-JJ",res} : quand tu changes le derby de renderDerbyMini(), change aussi a, b et when, et remets res à null ; (2) dès le lendemain du match, renseigne res={sc:[buts de a,buts de b],txt:"résumé et réactions en 2 ou 3 phrases, sources lues"} (sans res, la carte disparaît à J+1 plutôt que d'afficher un texte d'avant-match) ; (3) les derbys de Ligue 1 de la liste DERBIES sont repris automatiquement, sans rien écrire dans DERBY_UNE : après le match, déplace-le dans DERBYRES avec le champ w:"AAAA-MM-JJ" (date du match) en plus des champs habituels ; (4) ne mets jamais de derby « en vitrine » en dehors de ces dates. */
-const DERBY_UNE={a:"Vitré",b:"CEP Lorient",when:"2026-12-15",res:null};
+/* NOTE POUR LES MISES À JOUR (demande de l'utilisateur, 9 novembre 2026) : AFFICHAGE DES DERBYS BRETONS EN FOOT. Les derbys ne sont plus affichés en permanence sur « À la une » et sur l'onglet Football : ils n'apparaissent que dans une fenêtre autour du match (fonction derbyUne, ne la modifie pas). J−7 à J−1 : carte avec compte à rebours sous le récit du jour ; jour J : carte en tête de page (masquée si le bloc LIVE est actif sur un derby, car il affiche déjà le match) ; J+1 à J+3 : résultat et réactions ; le reste du temps : rien en vitrine, tout est dans la section « Les derbys bretons de la saison » en bas de l'onglet Football (renderDerbies, historique et calendrier, Ligue 1 seulement). Ce que les mises à jour doivent tenir à jour : (1) le derby de la carte renderDerbyMini() est décrit par la constante DERBY_UNE {a,b,when:"AAAA-MM-JJ",sport,res} : quand tu changes le derby de renderDerbyMini(), change aussi a, b, when et sport (le nom technique de l'onglet sportif concerné : foot, hand, rugby, basket ou volley, pour que la carte ne s'affiche que sur ce seul onglet, en plus de la page d'accueil), et remets res à null ; (2) dès le lendemain du match, renseigne res={sc:[buts de a,buts de b],txt:"résumé et réactions en 2 ou 3 phrases, sources lues"} (sans res, la carte disparaît à J+1 plutôt que d'afficher un texte d'avant-match) ; (3) les derbys de Ligue 1 de la liste DERBIES sont repris automatiquement, sans rien écrire dans DERBY_UNE : après le match, déplace-le dans DERBYRES avec le champ w:"AAAA-MM-JJ" (date du match) en plus des champs habituels ; (4) ne mets jamais de derby « en vitrine » en dehors de ces dates. */
+const DERBY_UNE={a:"Vitré",b:"CEP Lorient",when:"2026-12-15",sport:"basket",res:null};
 /* Écart en jours calendaires entre aujourd'hui et une date AAAA-MM-JJ (positif : à venir ; 0 : aujourd'hui ; négatif : passé). */
 function derbyDays(when){const n=new Date();return Math.round((new Date(when+"T12:00:00")-new Date(n.getFullYear(),n.getMonth(),n.getDate(),12))/86400000);}
 /* Les derbys à mettre en avant aujourd'hui (2 au plus) : jour J, puis résumés (J+1 à J+3), puis prochains matchs (J−1 à J−7). */
 function derbyUne(){
-  const c=[{a:DERBY_UNE.a,b:DERBY_UNE.b,when:DERBY_UNE.when,k:"une"}];
-  DERBIES.forEach(x=>c.push({a:x.a,b:x.b,when:x.when,k:"l1",x}));
-  DERBYRES.forEach(r=>{if(r.w)c.push({a:r.g[0],b:r.g[3],when:r.w,k:"res",r});});
+  const c=[{a:DERBY_UNE.a,b:DERBY_UNE.b,when:DERBY_UNE.when,k:"une",sport:DERBY_UNE.sport||"foot"}];
+  DERBIES.forEach(x=>c.push({a:x.a,b:x.b,when:x.when,k:"l1",sport:"foot",x}));
+  DERBYRES.forEach(r=>{if(r.w)c.push({a:r.g[0],b:r.g[3],when:r.w,k:"res",sport:"foot",r});});
   const seen=new Set(), rk=e=>e.d===0?0:e.d<0?1:2;
   return c.map(e=>({...e,d:derbyDays(e.when)})).filter(e=>e.d>=-3&&e.d<=7&&(e.d>=0||e.k!=="l1")).filter(e=>{const key=e.a+"|"+e.b+"|"+e.when;if(seen.has(key))return false;seen.add(key);return true;})
-    .sort((p,q)=>rk(p)-rk(q)||(rk(p)===1?q.d-p.d:p.d-q.d)).map(e=>({e,h:derbyCard(e)})).filter(x=>x.h).slice(0,2).map(x=>({d:x.e.d,h:x.h}));
+    .sort((p,q)=>rk(p)-rk(q)||(rk(p)===1?q.d-p.d:p.d-q.d)).map(e=>({e,h:derbyCard(e)})).filter(x=>x.h).slice(0,2).map(x=>({d:x.e.d,h:x.h,k:x.e.k,sport:x.e.sport}));
 }
 function derbyCard(e){
   const d=e.d, tag=d>1?"Dans "+d+" jours":d===1?"Demain":d===0?"Aujourd'hui":"Résumé du match";
@@ -1011,8 +1011,14 @@ function derbyCard(e){
   return `<section class="derby"><div class="kicker">Derby breton · ${tag} · ${esc(r.comp)}</div>${row(r.g[0],sc(r.g[1]+"–"+r.g[2]),"Score final",r.g[3])}${r.s?`<p>${esc(r.s)}</p>`:""}</section>`;
 }
 /* slot : "haut" (jour J), "milieu" (J−7 à J−1 et J+1 à J+3, sous le récit du jour) ou "tout" (onglet Football) */
-function renderDerbyUne(slot){
-  return derbyUne().filter(x=>slot==="tout"||(slot==="haut")===(x.d===0)).filter(x=>!(x.d===0&&LIVE.on&&/derby/i.test(LIVE.comp))).map(x=>x.h).join("");
+function renderDerbyUne(slot,sport){
+  /* Regle generalisee a tous les sports le 14 decembre 2026 (demande de l'utilisateur) : sur un onglet de sport
+     (slot "tout", avec le sport de cet onglet en 2e argument), on n'affiche que les derbys de ce sport : le
+     derby de la semaine toutes disciplines (DERBY_UNE, k "une") seulement si son champ sport correspond, et
+     les derbys de Ligue 1 (DERBIES/DERBYRES, k "l1"/"res", toujours sport "foot") seulement sur l'onglet
+     Football. Sur la page d'accueil (slots "haut" et "milieu"), le derby de la semaine s'affiche quel que
+     soit son sport. */
+  return derbyUne().filter(x=>slot==="tout"?x.sport===sport:(slot==="haut")===(x.d===0)).filter(x=>!(x.d===0&&LIVE.on&&/derby/i.test(LIVE.comp))).map(x=>x.h).join("");
 }
 /* NOTE POUR LES MISES À JOUR (demande de l'utilisateur, 8 novembre 2026) : LIENS VERS LES FICHES CLUBS. Sur le site public, le serveur (bot/clublinks.php) ajoute les liens « Page du club → » et les noms de clubs cliquables en cherchant 10 morceaux de code exacts de cette page ; si UN SEUL change, plus aucun lien n'apparaît (tout ou rien, sans message). Ne modifie, ne reformate et ne réécris JAMAIS ces lignes ni leur ordre : la règle CSS de survol `.club:hover` ; `const disp=n=>...` ; la fonction `tableHTML` (son en-tête) et la cellule du club dans ses lignes ; `function clubCard` (le bouton `class="club"` et la ligne « À venir ») ; `const tbl=c.tbl?tableHTML(...)` dans la fiche club ; l'écouteur `view.addEventListener("click",...)` (sa première ligne `const dp=...`) et l'écouteur `keydown` ; la ligne `<div class="what">` de l'agenda. Ne change que les données (tableaux, textes, notes). Les ajouts de fonctionnalités se font dans de NOUVELLES lignes, sans toucher à celles-ci. Vérification possible dans le dépôt : `php bot/clublinks.php src/index.html` doit répondre « appliqués ». */
 /* ---------- Derbys bretons (Ligue 1) ---------- */
@@ -1441,7 +1447,7 @@ function show(k){
   else if(k==="velo"){head=`<h2>Cyclisme</h2><span class="round">Coureurs, courses et Tour de France en Bretagne</span>`;body=renderVelo();}
   else if(k==="voile"){head=`<h2>Voile</h2><span class="round">Route du Rhum 2026</span>`;body=renderVoile()+renderRhumDetail();}
   else if(k==="agenda"){head=`<h2>Agenda</h2>${br}<span class="round">Les rendez-vous des clubs bretons</span>`;body=renderAgenda();}
-  else {head=`<h2>${esc(DATA[k].title)}</h2>${br}<span class="round">${esc(DATA[k].round)}</span>`;body=renderSport(k);if(k==="foot")body=renderLive()+renderDerbyUne("tout")+body.replace(/<\/div>\s*$/,`<div class="wide" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px">${renderButeurs()}${renderMercato()}</div><div class="wide">${renderDerbies()}</div></div>`);}
+  else {head=`<h2>${esc(DATA[k].title)}</h2>${br}<span class="round">${esc(DATA[k].round)}</span>`;body=renderSport(k);if(k==="foot")body=renderLive()+renderDerbyUne("tout","foot")+body.replace(/<\/div>\s*$/,`<div class="wide" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px">${renderButeurs()}${renderMercato()}</div><div class="wide">${renderDerbies()}</div></div>`);else body=renderDerbyUne("tout",k)+body;}
   view.innerHTML=`<div class="view" style="--c:${s.c}"><div class="head">${head}${cpBtn(k)}</div>${body}</div>`;
   if(k==="visuels")drawVisuels();
   if(k==="monclub")syncPushUI();

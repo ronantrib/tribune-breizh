@@ -1165,6 +1165,16 @@
       ]
     },
     {
+      "id": "2026-12-14-fb-amateur",
+      "at": "2026-12-14T12:38+01:00",
+      "type": "facebook",
+      "facebook": {
+        "message": "Foot amateur : les résultats du week-end\n\nNational 1 (samedi 12 décembre)\nLa réserve du FC Lorient fait tomber le leader Angoulême (2-1)\nLa GSI Pontivy tient Bayonne en échec (0-0)\nDinan Léhon s’incline 3-1 à Granville\n\nNational 2 (samedi 12 décembre)\nLa réserve du Stade Rennais gagne le choc à Cesson (2-1)\nVitré bat Ginglin-Cesson 4-1\nLa réserve de Guingamp domine Vannes 3-0\n\nRégional 1 (dimanche 13 décembre)\nPlabennec bat le leader Plouvorn (2-1)\nBréquigny s’impose 4-0 face à Quessoy\n\nLe classement complet : https://breizh.tribuneouest.fr/sport/foot-amateur\n\n#TribuneBreizh",
+        "link": "https://breizh.tribuneouest.fr/sport/foot-amateur"
+      },
+      "image": "none"
+    },
+    {
       "id": "2026-12-14-story-joueur",
       "at": "2026-12-14T20:30+01:00",
       "type": "story",

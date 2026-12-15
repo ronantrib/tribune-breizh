@@ -944,7 +944,7 @@ function renderClub(id){
     <div class="rank"><span class="r" style="font-size:3rem">${esc(c.r)}</span><small>${esc(c.pts)}</small>${c.res&&c.res.length>1?`<span style="margin-left:10px">${formHTML(c)}</span>`:""}</div>
     <div class="hl3">${meta.map(([k,v])=>`<div><small>${esc(k)}</small><b style="font-size:1.15rem">${esc(v)}</b></div>`).join("")}</div>
     ${c.note?`<p class="note">${esc(c.note)}</p>`:""}${c.wiki?`<p class="src">Repères du club : <a href="${esc(c.wiki)}" target="_blank" rel="noopener">Wikipédia</a></p>`:""}</section>
-  <div class="grid2"><section class="block"><h3>Derniers résultats</h3>${res}</section><section class="block"><h3>Prochains matchs</h3>${nx}</section>${tbl}</div>`;
+  <div class="grid2"><section class="block"><h3>Derniers résultats</h3>${res}</section><section class="block"><h3>Prochains matchs</h3>${nx}</section>${tbl}${clubStatsHTML(c)}</div>`;
 }
 function renderMonClub(){
   const list=clubsNow();
@@ -1123,6 +1123,88 @@ function renderButeurs(){
   if(!BUTEURS.length)return "";
   const l=[...BUTEURS].sort((a,b)=>b[3]-a[3]);
   return `<section class="block"><h3>${esc(BUT_TITLE)}</h3>${l.map((b,i)=>`<div class="buteur"><span class="g">${b[3]}</span><div><b>${esc(b[0])}</b><small>${esc(b[1])} · ${esc(b[2])}</small></div><span class="note" style="margin:0">${i===0||l[i-1][3]!==b[3]?(i+1)+(i?"e":"er"):""}</span></div>`).join("")}<p class="note">${esc(BUT_NOTE)}</p></section>`;
+}
+/* ---------- Stats de club : pages de fond (buteurs, série en cours, confrontations bretonnes, histoire). Ajout du 15 décembre 2026, demande de l'utilisateur. Foot uniquement pour l'instant, clubs masculins non « Bretagne historique » (ALLCLUBS en a d'autres : étendre plus tard aux autres sports en suivant le même principe). ---------- */
+const clubButeurs=c=>BUTEURS.filter(b=>b[1]===(c.short||c.n));
+function renderClubButeurs(c){
+  const l=clubButeurs(c); if(!l.length)return "";
+  return `<section class="block wide"><h3>Buteurs ${esc(c.short||c.n)} · saison 2026-2027</h3>${l.map(b=>`<div class="buteur"><span class="g">${b[3]}</span><div><b>${esc(b[0])}</b><small>${esc(b[2])}</small></div></div>`).join("")}<p class="note">${esc(BUT_NOTE)}</p></section>`;
+}
+// Série en cours : calculée à partir des derniers résultats connus de la fiche (c.res, du plus récent au plus ancien) ; jamais au-delà de ce que la fiche affiche déjà
+function clubSeries(c){
+  if(!c.res||c.res.length<2)return null;
+  const r=c.res.map(g=>{const [h,sh,sa,a]=g;const home=h===(c.nm||c.short);const my=home?sh:sa,op=home?sa:sh;return my>op?"V":my<op?"D":"N";});
+  let n=0;while(n<r.length&&r[n]===r[0])n++;
+  let unb=0;while(unb<r.length&&r[unb]!=="D")unb++;
+  let winl=0;while(winl<r.length&&r[winl]!=="V")winl++;
+  return {type:r[0],n,unb,winl,total:r.length};
+}
+function renderClubSerie(c){
+  const s=clubSeries(c); if(!s)return "";
+  const lbl=s.type==="V"?"victoire":s.type==="D"?"défaite":"match nul";
+  let txt;
+  if(s.unb>=3&&s.unb===s.total)txt=`Invaincu sur ses ${s.unb} derniers matchs connus de cette fiche`;
+  else if(s.unb>=3)txt=`${s.unb} matchs sans défaite`;
+  else if(s.winl>=3)txt=`${s.winl} matchs sans victoire`;
+  else if(s.n>=2)txt=`${s.n} ${lbl}${s.n>1?"s":""} de suite`;
+  else txt=`Dernier match connu : ${lbl}`;
+  return `<section class="block wide"><h3>Série en cours</h3><p class="note" style="margin-top:0">${esc(txt)} (sur les derniers résultats affichés dans cette fiche, toutes compétitions confondues).</p></section>`;
+}
+// Confrontations bretonnes : reprend DERBYRES/DERBIES (Ligue 1, Rennes–Brest–Lorient) pour le club de la fiche affichée
+function renderClubFace(c){
+  const name=c.nm||c.short;
+  const past=DERBYRES.filter(r=>r.g[0]===name||r.g[3]===name);
+  const future=DERBIES.filter(x=>x.a===name||x.b===name);
+  if(!past.length&&!future.length)return "";
+  const byOpp={};
+  past.forEach(r=>{const [h]=r.g;const opp=h===name?r.g[3]:h;(byOpp[opp]=byOpp[opp]||[]).push(r);});
+  const sections=Object.entries(byOpp).map(([opp,rows])=>{
+    let va=0,vb=0,n=0;rows.forEach(r=>{const [h,sh,sa]=r.g;const w=sh>sa?h:sa>sh?r.g[3]:null;if(!w)n++;else if(w===name)va++;else vb++;});
+    return `<div style="margin-bottom:14px"><div class="face-tally"><div><b>${va}</b><small>victoire${va>1?"s":""} ${esc(name)}</small></div><div><b>${n}</b><small>nul${n>1?"s":""}</small></div><div><b>${vb}</b><small>victoire${vb>1?"s":""} ${esc(opp)}</small></div></div>${rows.map(r=>`${matchRow(r.g)}<p class="note" style="margin:2px 0 8px">${esc(r.comp)}, ${esc(r.d)}.</p>`).join("")}</div>`;
+  }).join("");
+  const nxt=future.length?`<p class="note">Prochain rendez-vous : ${esc(future[0].a)} – ${esc(future[0].b)}, ${esc(future[0].lbl.charAt(0).toLowerCase()+future[0].lbl.slice(1))}.</p>`:"";
+  return `<section class="block wide"><h3>Confrontations bretonnes · Ligue 1</h3>${sections}${nxt}</section>`;
+}
+// Histoire du club : quelques repères (titres, montées, descentes), sourcés sur la page Wikipédia déjà liée dans la fiche (c.wiki)
+const HISTOIRE={
+  rennes:[{d:"1901",t:"Fondation du club",s:"Le Stade Rennais est fondé le 10 mars 1901 par d'anciens étudiants."},
+    {d:"1965",t:"Premier titre : la Coupe de France",s:"Rennes bat l'UA Sedan-Torcy en finale, après match rejoué, et dispute sa première Coupe des coupes en 1965-1966."},
+    {d:"1971",t:"Deuxième Coupe de France",s:"Victoire 1-0 face à Lyon en finale. Le club prend le nom de Stade Rennais Football Club en 1972."},
+    {d:"1936-1958",t:"Descente puis retour en D1",s:"Relégué en Division 2 en 1936-1937, Rennes remonte en Division 1 en 1958."},
+    {d:"2019",t:"Troisième Coupe de France",s:"Victoire aux tirs au but (6 à 5) contre le PSG ; la même saison, élimination en 8es de finale de l'Europa League par Arsenal."},
+    {d:"2019-2020",t:"Meilleur classement de l'histoire",s:"3e de Ligue 1, qualification pour sa première Ligue des champions, disputée en 2020-2021."}],
+  brest:[{d:"1903-1950",t:"Des origines multiples",s:"L'Armoricaine de Brest est fondée en 1903 ; le Stade Brestois actuel naît en 1950 de la fusion de cinq patronages locaux."},
+    {d:"1979",t:"Première montée en D1",s:"Brest atteint la Division 1 pour la première fois, puis y reste au début des années 1980."},
+    {d:"1987",t:"Meilleur classement d'alors",s:"8e de Division 1, un classement égalé seulement en 2024."},
+    {d:"1991",t:"Dépôt de bilan",s:"Relégué administrativement après une 11e place, le club dépose le bilan en décembre, avec un passif estimé à 150 millions de francs."},
+    {d:"2010 et 2019",t:"Deux retours en Ligue 1",s:"2e de Ligue 2 en 2009-2010, puis promotion après la saison 2018-2019 de Ligue 2."},
+    {d:"2024",t:"Première campagne européenne",s:"3e de Ligue 1 en 2023-2024 : qualification pour la Ligue des champions, puis élimination au tour de barrage face au PSG (défaite 10-0 sur l'ensemble des deux matchs)."}],
+  lorient:[{d:"1926",t:"Fondation du club",s:"Le Football Club Lorient est fondé le 2 avril 1926."},
+    {d:"1998-1999",t:"Première saison en Ligue 1",s:"Lorient découvre l'élite, avant d'être relégué dès la première saison."},
+    {d:"2002",t:"Coupe de France",s:"Victoire 1-0 face à Bastia en finale, puis participation à la Coupe de l'UEFA 2002-2003, où le club est éliminé par Denizlispor aux buts marqués à l'extérieur."},
+    {d:"2010",t:"Meilleur classement en Ligue 1",s:"7e de Ligue 1 en 2009-2010."},
+    {d:"2017",t:"Fin de onze ans dans l'élite",s:"Relégué en Ligue 2 après une défaite en barrage contre Troyes (2-1 sur l'ensemble des deux matchs)."},
+    {d:"2025",t:"Retour en Ligue 1",s:"Titre de champion de Ligue 2 obtenu le 10 mai 2025."}],
+  guingamp:[{d:"1912",t:"Fondation du club",s:"En Avant Guingamp voit le jour."},
+    {d:"1995",t:"Première montée en Ligue 1",s:"Première accession à l'élite du club costarmoricain."},
+    {d:"1996",t:"Première campagne européenne",s:"Victoire en Coupe Intertoto, synonyme de première participation européenne."},
+    {d:"2009",t:"Coupe de France en Ligue 2",s:"Victoire 2-1 en finale contre le Stade Rennais, alors que Guingamp évolue en Ligue 2."},
+    {d:"2014",t:"Deuxième Coupe de France",s:"Victoire 2-0 en finale, de nouveau contre Rennes, cette fois en Ligue 1."},
+    {d:"2019",t:"Descente en Ligue 2",s:"Relégué après un match nul (1-1) contre Rennes, qui met fin à six saisons consécutives dans l'élite."}],
+  concarneau:[{d:"1911",t:"Fondation du club",s:"L'Union Sportive Concarnoise est fondée."},
+    {d:"1968-1969",t:"Premier titre régional",s:"Champion de Division d'Honneur."},
+    {d:"2005-2006 et 2015-2016",t:"Deux titres amateurs",s:"Championnat de France Amateur 2 en 2005-2006, puis Championnat de France Amateur en 2015-2016."},
+    {d:"2014-2015",t:"Quarts de finale de la Coupe de France",s:"Élimination par Guingamp (1-2), le 5 mars 2015."},
+    {d:"2023",t:"Première montée en Ligue 2",s:"Titre de champion de National, confirmé le 26 mai 2023 : première accession du club au deuxième échelon professionnel."}]
+};
+function renderClubHistoire(c){
+  const h=HISTOIRE[c.id]; if(!h||!h.length)return "";
+  return `<section class="block wide"><h3>Histoire du club</h3>${factsHTML(h)}${c.wiki?`<p class="src">Source : <a href="${esc(c.wiki)}" target="_blank" rel="noopener">Wikipédia</a></p>`:""}</section>`;
+}
+// Rassemble les quatre blocs ci-dessus pour la fiche d'un club ; vide (et sans rien casser) pour les sports ou les clubs pas encore couverts
+function clubStatsHTML(c){
+  if(c.sport!=="foot"||c.fem||c.hist)return "";
+  return `${renderClubButeurs(c)}${renderClubSerie(c)}${renderClubFace(c)}${renderClubHistoire(c)}`;
 }
 const SAVIEZ={t:"En 2009, la finale de la Coupe de France était 100 % bretonne.",txt:"Le 9 mai 2009, au Stade de France, devant 80 056 spectateurs, En Avant Guingamp, alors en Ligue 2, a battu le Stade Rennais (2-1) en finale de la Coupe de France. Mené après un but de la tête de Carlos Bocanegra sur coup franc, il a renversé la situation grâce à un doublé du Brésilien Eduardo en seconde période, et remporté le premier titre de son histoire, synonyme de qualification pour la Ligue Europa.",src:["2009 Coupe de France final (Wikipédia)","https://en.wikipedia.org/wiki/2009_Coupe_de_France_final"]};
 /* ---------- Le saviez-vous ? et liens directs ---------- */

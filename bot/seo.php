@@ -175,7 +175,7 @@ function tb_seo_amateur(string $raw): ?array {
   $am = TbJs::constant($raw, 'AMATEUR');
   if (!is_array($am) || !$am) return null;
   $clean = fn($s) => trim((string)preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string)$s), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
-  $ok = fn($s) => is_string($s) && $s !== '' && !str_contains($s, '${');
+  $ok = fn($s) => is_string($s) && $s !== '' && strpos($s, '${') === false;   // strpos, pas str_contains (PHP 8.0+) : certains environnements d'hébergement exécutent encore ce script avec un PHP plus ancien
 
   $f = strpos($raw, 'function renderAmateur()');
   $region = '';
@@ -275,7 +275,7 @@ function tb_seo_rhum(string $raw): ?array {
   $r = TbJs::constant($raw, 'RHUM');
   if (!is_array($r) || empty($r['skippers']) || !is_array($r['skippers']) || !preg_match('/^(\d{4})-\d{2}-\d{2}/', (string)($r['start'] ?? ''), $y) || !strtotime((string)$r['start'])) return null;
   $clean = fn($s) => trim((string)preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string)$s), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
-  $ok = fn($s) => is_string($s) && $s !== '' && !str_contains($s, '${');
+  $ok = fn($s) => is_string($s) && $s !== '' && strpos($s, '${') === false;   // strpos, pas str_contains (PHP 8.0+) : certains environnements d'hébergement exécutent encore ce script avec un PHP plus ancien
   $slug = 'route-du-rhum-' . $y[1];
   $out = ['slug' => $slug, 'name' => 'Route du Rhum ' . $y[1], 'url' => '/evenement/' . $slug, 'start' => (string)$r['start'], 'fin' => (string)($r['fin'] ?? ''),
     'maj' => $ok($clean($r['maj'] ?? '')) ? $clean($r['maj']) : '', 'skippers' => $r['skippers'], 'classement' => is_array($r['classement'] ?? null) ? $r['classement'] : [],
@@ -363,7 +363,7 @@ function tb_seo_amateur_f(string $raw): ?array {
   $f = strpos($raw, 'function renderAmateurF()');
   if ($f === false) return null;
   $clean = fn($s) => trim((string)preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string)$s), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
-  $ok = fn($s) => is_string($s) && $s !== '' && !str_contains($s, '${');
+  $ok = fn($s) => is_string($s) && $s !== '' && strpos($s, '${') === false;   // strpos, pas str_contains (PHP 8.0+) : certains environnements d'hébergement exécutent encore ce script avec un PHP plus ancien
   $end = strpos($raw, '/* ---------- ', $f);
   $region = substr($raw, $f, ($end !== false && $end > $f) ? $end - $f : 9000);
   $out = ['title' => 'Foot amateur féminin', 'recit' => null, 'cdf' => null, 'suite' => null, 'tables' => []];
@@ -1426,7 +1426,7 @@ function tb_seo_match_page(array $d, string $slug, ?int $now = null): ?string {
         $b .= '<section><h2>' . tb_h($r[0]) . (!empty($r[1]) ? ' (' . tb_h($r[1]) . ')' : '') . '</h2><p>' . tb_h(mb_strtoupper(mb_substr((string)$r[2], 0, 1)) . mb_substr((string)$r[2], 1)) . '</p></section>';
     }
   }
-  $src = array_filter(is_array($info['src'] ?? null) ? $info['src'] : [], fn($x) => is_array($x) && isset($x[0], $x[1]) && str_starts_with((string)$x[1], 'https://'));
+  $src = array_filter(is_array($info['src'] ?? null) ? $info['src'] : [], fn($x) => is_array($x) && isset($x[0], $x[1]) && strncmp((string)$x[1], 'https://', 8) === 0);   // strncmp, pas str_starts_with (PHP 8.0+)
   if ($src) $b .= '<p class="tn">Sources : ' . implode(' · ', array_map(fn($x) => '<a href="' . tb_h($x[1]) . '" rel="noopener">' . tb_h($x[0]) . '</a>', $src)) . '</p>';
   foreach (tb_seo_clubs($d) as $c) {
     if (($c['sport'] ?? '') !== $m['sport']) continue;

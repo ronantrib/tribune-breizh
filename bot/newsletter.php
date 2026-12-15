@@ -280,7 +280,7 @@ function tb_newsletter_banner(): string {
     ev.preventDefault();
     var msg=document.getElementById('tb-nl-top-msg'), email=document.getElementById('tb-nl-top-email').value, hp=f.elements.site.value;
     msg.style.color=''; msg.textContent='Envoi…';
-    fetch('/abonnement.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,site:hp})})
+    fetch('/abonnement.php',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'email='+encodeURIComponent(email)+'&site='+encodeURIComponent(hp)})
       .then(function(r){return r.json()})
       .then(function(j){ if(j.ok){ msg.textContent='Merci, vous êtes inscrit·e !'; f.reset(); } else { msg.style.color='#ffb3b3'; msg.textContent=j.error||"L'inscription n'a pas pu être enregistrée."; } })
       .catch(function(){ msg.style.color='#ffb3b3'; msg.textContent="L'inscription n'a pas pu être enregistrée (réseau)."; });
@@ -340,7 +340,7 @@ function tb_newsletter_slidein(): string {
     ev.preventDefault();
     var msg = document.getElementById('tb-nl-slide-msg'), email = document.getElementById('tb-nl-slide-email').value, hp = f.elements.site.value;
     msg.style.color = ''; msg.textContent = 'Envoi…';
-    fetch('/abonnement.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, site: hp }) })
+    fetch('/abonnement.php', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'email=' + encodeURIComponent(email) + '&site=' + encodeURIComponent(hp) })
       .then(function(r){ return r.json() })
       .then(function(j){
         if (j.ok) {
@@ -380,7 +380,7 @@ function tb_newsletter_banner_discreet(): string {
     ev.preventDefault();
     var msg=document.getElementById('tb-nl-seo-msg'), email=document.getElementById('tb-nl-seo-email').value, hp=f.elements.site.value;
     msg.style.color=''; msg.textContent='Envoi…';
-    fetch('/abonnement.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,site:hp})})
+    fetch('/abonnement.php',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'email='+encodeURIComponent(email)+'&site='+encodeURIComponent(hp)})
       .then(function(r){return r.json()})
       .then(function(j){ if(j.ok){ msg.textContent='Merci, vous êtes inscrit·e !'; f.reset(); } else { msg.style.color='#b3261e'; msg.textContent=j.error||"L'inscription n'a pas pu être enregistrée."; } })
       .catch(function(){ msg.style.color='#b3261e'; msg.textContent="L'inscription n'a pas pu être enregistrée (réseau)."; });
@@ -415,7 +415,7 @@ function tb_newsletter_form(): string {
     ev.preventDefault();
     var msg=document.getElementById('tb-nl-msg'), email=document.getElementById('tb-nl-email').value, hp=f.elements.site.value;
     msg.style.color=''; msg.textContent='Envoi…';
-    fetch('/abonnement.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,site:hp})})
+    fetch('/abonnement.php',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'email='+encodeURIComponent(email)+'&site='+encodeURIComponent(hp)})
       .then(function(r){return r.json()})
       .then(function(j){ if(j.ok){ msg.textContent='Merci, vous êtes inscrit·e !'; f.reset(); } else { msg.style.color='#c8102e'; msg.textContent=j.error||"L'inscription n'a pas pu être enregistrée."; } })
       .catch(function(){ msg.style.color='#c8102e'; msg.textContent="L'inscription n'a pas pu être enregistrée (réseau)."; });

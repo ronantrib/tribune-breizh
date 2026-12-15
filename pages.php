@@ -39,7 +39,7 @@ if ($t === 'sitemap') {
   // Match passé : l'adresse renvoie vers la fiche d'un des deux clubs, s'il est suivi
   if ($body === null && $t === 'match') {
     foreach (tb_seo_clubs($d) as $c) foreach (array_keys(tb_club_names($c)) as $k) {
-      if (str_starts_with($id, "$k-") || str_ends_with($id, "-$k")) { header('Location: ' . $c['url'], true, 302); exit; }
+      if (strncmp($id, "$k-", strlen("$k-")) === 0 || substr($id, -strlen("-$k")) === "-$k") { header('Location: ' . $c['url'], true, 302); exit; }   // strncmp/substr, pas str_starts_with/str_ends_with (PHP 8.0+)
     }
   }
   if ($body === null) tb_pages_fallback();

@@ -3,13 +3,15 @@
  * Tribune Breizh · déclenchement du numéro hebdomadaire de la newsletter par requête web.
  *
  * Pourquoi ce fichier (ajouté le 15 décembre 2026) : la commande "php bot/newsletter.php cron" (voir
- * README, section Newsletter) est censée être branchée sur une tâche cron hebdomadaire côté cPanel
- * (Tâches Cron), mais le numéro du lundi ne s'est pas créé malgré une tâche existante — vraisemblablement
- * un souci de paramétrage côté serveur (par exemple un binaire PHP de cron plus ancien que celui du site,
- * incompatible avec certaines fonctions utilisées par bot/seo.php). Ce fichier fait exactement la même
- * chose que la commande CLI "cron", mais via une simple requête HTTP sur ce point d'entrée, servie par le
- * même PHP (version du site) que le reste des pages — donc indépendante de la configuration du cron cPanel.
- * Un appel hebdomadaire est fait depuis une tâche planifiée Claude (voir le dépôt / l'historique des tâches).
+ * README, section Newsletter) ne s'exécutait pas de façon fiable via la tâche cron cPanel (probablement
+ * une tâche programmée à "* 8 * * 1", donc 60 fois dans l'heure, silencieusement limitée par un système
+ * anti-abus de l'hébergeur — corrigé depuis côté cPanel en passant à une minute fixe). Ce fichier fait
+ * exactement la même chose que la commande CLI "cron", mais via une simple requête HTTP sur ce point
+ * d'entrée, servie par le même PHP que le reste des pages — donc comme filet de sécurité indépendant de
+ * la tâche cron cPanel. Un appel hebdomadaire est fait depuis une tâche planifiée Claude (voir le dépôt /
+ * l'historique des tâches), en plus du cron cPanel. tb_newsletter_run_weekly() (bot/newsletter.php)
+ * protège contre le doublon : si l'un des deux déclencheurs a déjà créé la newsletter de la semaine ISO
+ * en cours, l'autre se contente de le constater sans rien recréer.
  *
  * Protégé par une clé secrète (même principe que le paramètre ?apercu= de gate.php) : sans la bonne clé,
  * ce fichier ne fait rien d'autre que répondre 403. Ne jamais retirer cette vérification.
@@ -39,15 +41,6 @@ $num = tb_newsletter_build($raw, $seo);
 $cfg = tb_newsletter_config();
 if (!$cfg) { http_response_code(500); echo "Config absente ou incomplète : ~/newsletter/brevo.json\n"; exit; }
 
-$r = tb_newsletter_create_draft($num['subject'], $num['html'], $cfg);
-@mkdir("$root/cache", 0755, true);
-if ($r['ok'] && $cfg['auto_send']) {
-  $s = tb_newsletter_send_now((int)$r['id'], $cfg);
-  $status = $s['ok'] ? "envoyée (id {$r['id']})" : "créée (id {$r['id']}) mais ÉCHEC d'envoi : {$s['error']}";
-} else {
-  $status = $r['ok'] ? "brouillon créé (id {$r['id']})" : "ÉCHEC : {$r['error']}";
-}
-$line = gmdate('c') . ' [web] ' . $status . " : {$num['subject']}\n";
-@file_put_contents("$root/cache/newsletter.log", $line, FILE_APPEND | LOCK_EX);
+$line = tb_newsletter_run_weekly($root, $num, $cfg, 'web');
 echo $line;
-http_response_code($r['ok'] ? 200 : 500);
+http_response_code(strpos($line, 'ÉCHEC') !== false ? 500 : 200);

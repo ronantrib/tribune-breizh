@@ -256,6 +256,46 @@ function tb_newsletter_send_now(int $campaignId, array $cfg): array {
   }
 }
 
+/** Identifiant de semaine ISO (année-semaine, Europe/Paris), ex. "2026-W51". Sert à éviter les doublons :
+ * le cron cPanel (lundi 8h) et le filet de sécurité (newsletter-cron.php, déclenché par une tâche Claude)
+ * peuvent tous les deux essayer de créer la newsletter de la même semaine ; un seul doit aboutir. */
+function tb_newsletter_week_id(): string {
+  $d = new DateTime('now', new DateTimeZone('Europe/Paris'));
+  return $d->format('o') . '-W' . $d->format('W');
+}
+
+/**
+ * Crée (et envoie si auto_send) la newsletter de la semaine, sauf si une newsletter a déjà été
+ * créée/envoyée avec succès cette semaine ISO (fichier cache/newsletter-last-week.txt) — appelé à la
+ * fois par la commande CLI "cron" et par newsletter-cron.php, pour que les deux partagent la même
+ * protection anti-doublon. $cfg doit déjà avoir été validé par l'appelant (non vide).
+ * Renvoie la ligne de log (déjà écrite dans cache/newsletter.log).
+ */
+function tb_newsletter_run_weekly(string $root, array $num, array $cfg, string $source = 'cli'): string {
+  @mkdir("$root/cache", 0755, true);
+  $markerFile = "$root/cache/newsletter-last-week.txt";
+  $week = tb_newsletter_week_id();
+  $already = is_file($markerFile) ? trim((string)@file_get_contents($markerFile)) : '';
+
+  if ($already === $week) {
+    $line = gmdate('c') . " [$source] [ignoré] une newsletter a déjà été créée pour la semaine $week : {$num['subject']}\n";
+    @file_put_contents("$root/cache/newsletter.log", $line, FILE_APPEND | LOCK_EX);
+    return $line;
+  }
+
+  $r = tb_newsletter_create_draft($num['subject'], $num['html'], $cfg);
+  if ($r['ok'] && $cfg['auto_send']) {
+    $s = tb_newsletter_send_now((int)$r['id'], $cfg);
+    $status = $s['ok'] ? "envoyée (id {$r['id']})" : "créée (id {$r['id']}) mais ÉCHEC d'envoi : {$s['error']}";
+  } else {
+    $status = $r['ok'] ? "brouillon créé (id {$r['id']})" : "ÉCHEC : {$r['error']}";
+  }
+  $line = gmdate('c') . " [$source] " . $status . " : {$num['subject']}\n";
+  @file_put_contents("$root/cache/newsletter.log", $line, FILE_APPEND | LOCK_EX);
+  if ($r['ok']) { @file_put_contents($markerFile, $week); }
+  return $line;
+}
+
 /* ───────────── Bannière compacte (haut de page, juste après <header>), même formulaire condensé ───────────── */
 
 function tb_newsletter_banner(): string {
@@ -454,18 +494,9 @@ if (PHP_SAPI === 'cli' && realpath($argv[0] ?? '') === __FILE__) {
   }
 
   if ($cmd === 'cron') {
-    $r = tb_newsletter_create_draft($num['subject'], $num['html'], $cfg);
-    @mkdir("$root/cache", 0755, true);
-    if ($r['ok'] && $cfg['auto_send']) {
-      $s = tb_newsletter_send_now((int)$r['id'], $cfg);
-      $status = $s['ok'] ? "envoyée (id {$r['id']})" : "créée (id {$r['id']}) mais ÉCHEC d'envoi : {$s['error']}";
-    } else {
-      $status = $r['ok'] ? "brouillon créé (id {$r['id']})" : "ÉCHEC : {$r['error']}";
-    }
-    $line = gmdate('c') . ' ' . $status . " : {$num['subject']}\n";
-    @file_put_contents("$root/cache/newsletter.log", $line, FILE_APPEND | LOCK_EX);
+    $line = tb_newsletter_run_weekly($root, $num, $cfg);
     echo $line;
-    exit($r['ok'] ? 0 : 1);
+    exit(strpos($line, 'ÉCHEC') !== false ? 1 : 0);
   }
 
   fwrite(STDERR, "Commande inconnue : $cmd (apercu | cron | abonnes)\n");

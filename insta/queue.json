@@ -1096,6 +1096,22 @@
       }
     },
     {
+      "id": "2026-12-15-story-score",
+      "at": "2026-12-16T19:40+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Derby breton · NM1",
+          "title": "Vitré 75-77 CEP Lorient",
+          "lines": [
+            "Mardi 15 décembre, salle de la Poultière, Vitré."
+          ],
+          "color": "basket",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
       "id": "2026-12-17-reel-coupe",
       "prioritaire": true,
       "at": "2026-12-17T18:30+01:00",

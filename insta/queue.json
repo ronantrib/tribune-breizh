@@ -1270,6 +1270,64 @@
       ]
     },
     {
+      "id": "2026-12-18-story-programme",
+      "at": "2026-12-18T17:36+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Le programme du week-end",
+          "title": "Du vendredi 18 au dimanche 20 décembre",
+          "lines": [
+            "Les Bretons en action, avec Milizac – Paris SG samedi."
+          ],
+          "rows": [
+            [
+              "Ven. 18 · 20h",
+              "Paris SG – Cesson-Rennes (Coupe de France, hand)",
+              "Handball TV"
+            ],
+            [
+              "Ven. 18 · 20h45",
+              "Stade Bordelais – Lorient (Coupe de France)",
+              "beIN Sports 2 (multiplex)"
+            ],
+            [
+              "Sam. 19 · 16h35",
+              "Racing 92 – Vannes (Top 14)",
+              "Canal+"
+            ],
+            [
+              "Sam. 19 · 18h",
+              "Lannion – Le Mans (Coupe de France)",
+              "beIN Sports (multiplex)"
+            ],
+            [
+              "Sam. 19 · 20h30",
+              "REC Volley – Reims (Ligue B masculine)",
+              "LNVtv"
+            ],
+            [
+              "Sam. 19 · 21h",
+              "Saint-Pierre Milizac – Paris SG (Coupe de France)",
+              "beIN Sports 1"
+            ],
+            [
+              "Dim. 20 · 14h45",
+              "Sablé-sur-Sarthe – Rennes (Coupe de France)",
+              "beIN Sports et France 3 (multiplex)"
+            ],
+            [
+              "Dim. 20 · 15h30",
+              "Landerneau – Villeneuve d'Ascq (La Boulangère Wonderligue)",
+              "YouTube"
+            ]
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
       "id": "2026-12-18-fb-hors-foot",
       "at": "2026-12-18T19:12+01:00",
       "type": "facebook",

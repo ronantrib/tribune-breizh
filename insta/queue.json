@@ -1510,6 +1510,22 @@
       }
     },
     {
+      "id": "2026-12-20-actu-1735",
+      "at": "2026-12-20T17:35+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Résultat · Coupe de France",
+          "title": "Sablé 0-6 Rennes",
+          "lines": [
+            "Dimanche 20 décembre, en 32es de finale.",
+            "Rennes se qualifie pour les 16es de finale, avec un triplé d’Estéban Lepaul, pour la première de Walid Regragui sur le banc."
+          ],
+          "color": "foot"
+        }
+      ]
+    },
+    {
       "id": "2026-12-21-story-newsletter",
       "at": "2026-12-21T11:00+01:00",
       "type": "story",

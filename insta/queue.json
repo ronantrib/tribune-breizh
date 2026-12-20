@@ -1501,6 +1501,15 @@
       }
     },
     {
+      "id": "2026-12-20-fb-dim-resultats",
+      "at": "2026-12-20T13:08+01:00",
+      "type": "facebook",
+      "facebook": {
+        "message": "🏐🏉 Le week-end des clubs bretons : les résultats de samedi\n\nVolley, Ligue B masculine (11e journée) : le REC Volley a battu Reims, le leader, 3-2 (27-25, 14-25, 25-21, 16-25, 15-11). C'est sa troisième victoire de suite, toutes au tie-break. Il est 4e avec 20 points.\nRugby, Top 14 (12e journée) : le RC Vannes s'est incliné au Racing 92 (44-34). Il retrouve la dernière place avec 16 points, à égalité avec Perpignan.\n\nQuel match avez-vous suivi ce samedi ?\n\nLa suite sur le site : https://breizh.tribuneouest.fr/sport/volley\n\n#TribuneBreizh #SportBreton",
+        "link": "https://breizh.tribuneouest.fr/sport/volley"
+      }
+    },
+    {
       "id": "2026-12-21-story-newsletter",
       "at": "2026-12-21T11:00+01:00",
       "type": "story",

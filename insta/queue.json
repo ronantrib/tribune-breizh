@@ -1569,6 +1569,22 @@
       }
     },
     {
+      "id": "2026-12-21-coupes-1310",
+      "at": "2026-12-21T13:10+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Coupe de France",
+          "title": "Brest – Rennes en 16es de finale",
+          "lines": [
+            "Le derby breton se jouera les 9 ou 10 janvier 2027 ; jour et horaire à confirmer.",
+            "Concarneau (Ligue 3) accueillera le Paris SG lors du même week-end."
+          ],
+          "color": "foot"
+        }
+      ]
+    },
+    {
       "id": "2026-12-21-story-joueur",
       "at": "2026-12-21T20:30+01:00",
       "type": "story",

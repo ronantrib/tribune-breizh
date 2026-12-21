@@ -1584,6 +1584,16 @@
           "foot": "breizh.tribuneouest.fr"
         }
       ]
+    },
+    {
+      "id": "2026-12-22-fb-amateur",
+      "at": "2026-12-22T08:07+01:00",
+      "type": "facebook",
+      "facebook": {
+        "message": "Foot amateur : les résultats du week-end\n\nCoupe de France, 32es de finale\nSamedi 19 décembre : Saint-Pierre Milizac (N2) s’incline 6-0 face au Paris SG\nSamedi 19 décembre : Lannion (N2), tombeur de Guingamp et de Laval, battu 2-0 par Le Mans\nDimanche 20 décembre : Concarneau (L3) s’impose à Fleury (2-1) et affrontera le Paris SG en 16es de finale\n\nTous les résultats et classements : https://breizh.tribuneouest.fr/sport/foot-amateur\n\n#TribuneBreizh",
+        "link": "https://breizh.tribuneouest.fr/sport/foot-amateur"
+      },
+      "image": "none"
     }
   ]
 }

@@ -1639,6 +1639,16 @@
       ]
     },
     {
+      "id": "2026-12-23-fb-libre",
+      "at": "2026-12-23T12:58+01:00",
+      "type": "facebook",
+      "facebook": {
+        "message": "🏓 Hennebont en quarts de finale de la Ligue des champions\n\nLe GV Hennebont TT a battu deux fois les Tchèques d'Ostrov 3-0, la seconde le vendredi 18 décembre.\nLe club morbihannais est ainsi qualifié pour les quarts de finale.\nIl y retrouvera le Borussia Düsseldorf de l'ancien numéro un mondial Fan Zhendong.\nEn Pro A, il avait terminé finaliste la saison dernière, battu par Rouen (3-2) le 29 mai.\n\nUne belle fin d'année pour le tennis de table breton !\nConnaissiez-vous Hennebont ?\n\nLa suite sur le site : https://breizh.tribuneouest.fr/\n\n#TribuneBreizh",
+        "link": "https://breizh.tribuneouest.fr/",
+        "image": "first"
+      }
+    },
+    {
       "id": "2026-12-23-story-quiz",
       "at": "2026-12-23T19:47+01:00",
       "type": "story",

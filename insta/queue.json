@@ -1620,6 +1620,39 @@
         "femininb"
       ],
       "caption": "Les Bretonnes en vue : Landerneau (@lbb_hn) enchaîne ! Succès 67-60 au Pays Voironnais le mercredi 16 décembre, puis 77-72 contre Villeneuve d'Ascq le dimanche 20 décembre 🏀\nLe même jour, Lorient (@fclorient) a battu Caen 2-1 en D3 féminine ⚽\nÀ suivre : Saint-Grégoire (@sgrmhhandball) reçoit Chambéry le samedi 9 janvier à 20h30 en D2F, et Landerneau est à Charleville le même soir à 20h. Votre match du moment ?\nSwipez pour toutes les Bretonnes.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #SportFeminin #BasketBretagne #HandballBretagne"
+    },
+    {
+      "id": "2026-12-23-quiz",
+      "at": "2026-12-23T12:43+01:00",
+      "type": "feed",
+      "caption": "🧠 C'est mercredi : place au quiz !\nQuestion : en 2014-2015, l'US Concarneau s'est hissée jusqu'en quarts de finale de la Coupe de France. Quel club breton l'a éliminée, et à quelle date ?\nDites-nous en commentaire ce que vous pensez ! Réponse ce soir en story.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootballBretagne #FootBreton #Bretagne",
+      "cards": [
+        {
+          "kicker": "Le quiz du mercredi",
+          "title": "Qui a éliminé Concarneau en quarts de Coupe de France 2015 ?",
+          "lines": [
+            "Réponse ce soir en story."
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-story-quiz",
+      "at": "2026-12-23T19:47+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "La réponse du quiz",
+          "title": "En Avant Guingamp, 1-2",
+          "lines": [
+            "En 2015, Concarneau a été éliminé en quarts de la Coupe de France par En Avant Guingamp (1-2), le 5 mars."
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
     }
   ]
 }

@@ -1681,6 +1681,242 @@
         "link": "https://breizh.tribuneouest.fr/sport/foot-amateur-feminin",
         "image": "first"
       }
+    },
+    {
+      "id": "2026-12-25-hors-foot",
+      "at": "2026-12-25T12:52+01:00",
+      "type": "carousel",
+      "caption": "Brest Bretagne Handball @bbh_officiel est 2e de la Ligue Butagaz Énergie, Union Rennes @urb_off est 1er de la poule B de NM1, Vannes @rugbyclubvannes est 14e du Top 14 et Rennes Volley 7e de la Ligue B masculine.\nCesson-Rennes s'est imposé à Caen (32-36) mercredi en StarLigue, et Vannes reçoit La Rochelle dimanche à 16h.\nQuel match breton attendez-vous ce week-end ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #HandballBretagne #BasketBretagne #RugbyBretagne",
+      "cards": [
+        {
+          "kicker": "Les Bretons hors foot",
+          "title": "Le point de la semaine",
+          "lines": [
+            "Hand, basket, rugby, volley : où en sont-ils ?"
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Handball",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Brest BH est 2e de la Ligue Butagaz Énergie (29 pts) ; Cesson-Rennes est 15e de la StarLigue (7 pts)."
+          ],
+          "rows": [
+            [
+              "Prochain",
+              "Strasbourg-Achenheim – Brest BH",
+              "dim. 3 janv., 15h"
+            ],
+            [
+              "Dernier",
+              "Caen – Cesson-Rennes",
+              "32-36"
+            ]
+          ],
+          "color": "hand",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Basket",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Union Rennes est 1er de la poule B de NM1 (12 V – 4 D) ; les Béliers de Kemper sont 8es de l'Élite 2 (10 V – 6 D)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Union Rennes – Chartres",
+              "107-73"
+            ],
+            [
+              "Prochain",
+              "Les Sables d'Olonne – Union Rennes",
+              "ven. 8 janv., 20h"
+            ],
+            [
+              "Dernier",
+              "Béliers de Kemper – Denain",
+              "75-74"
+            ],
+            [
+              "Prochain",
+              "La Rochelle – Béliers de Kemper",
+              "dim. 27 déc., 17h"
+            ]
+          ],
+          "color": "basket",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Rugby",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Vannes est 14e du Top 14 (16 pts) ; le REC est 12e de la Nationale (18 pts)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Racing 92 – Vannes",
+              "44-34"
+            ],
+            [
+              "Prochain",
+              "Vannes – La Rochelle",
+              "dim. 27 déc., 16h"
+            ],
+            [
+              "Dernier",
+              "Chambéry – Rennes",
+              "34-12"
+            ],
+            [
+              "Prochain",
+              "Rennes – Vienne",
+              "sam. 9 janv., 18h"
+            ]
+          ],
+          "color": "rugby",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Volley",
+          "title": "Rennes Volley",
+          "lines": [
+            "Rennes Volley est 7e de la Ligue B masculine (16 pts, 7 V – 5 D)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Martigues – Rennes",
+              "3-1"
+            ]
+          ],
+          "color": "volley",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-fb-hors-foot",
+      "at": "2026-12-25T19:07+01:00",
+      "type": "facebook",
+      "facebook": {
+        "message": "Brest Bretagne Handball est 2e de la Ligue Butagaz Énergie, Union Rennes est 1er de la poule B de NM1, Vannes est 14e du Top 14 et Rennes Volley 7e de la Ligue B masculine.\nCesson-Rennes s'est imposé à Caen (32-36) mercredi en StarLigue, et Vannes reçoit La Rochelle dimanche à 16h.\nQuel match breton attendez-vous ce week-end ?\nTout le détail sur breizh.tribuneouest.fr\n#TribuneBreizh #SportBreton",
+        "link": "https://breizh.tribuneouest.fr/",
+        "image": "all"
+      },
+      "cards": [
+        {
+          "kicker": "Les Bretons hors foot",
+          "title": "Le point de la semaine",
+          "lines": [
+            "Hand, basket, rugby, volley : où en sont-ils ?"
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Handball",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Brest BH est 2e de la Ligue Butagaz Énergie (29 pts) ; Cesson-Rennes est 15e de la StarLigue (7 pts)."
+          ],
+          "rows": [
+            [
+              "Prochain",
+              "Strasbourg-Achenheim – Brest BH",
+              "dim. 3 janv., 15h"
+            ],
+            [
+              "Dernier",
+              "Caen – Cesson-Rennes",
+              "32-36"
+            ]
+          ],
+          "color": "hand",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Basket",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Union Rennes est 1er de la poule B de NM1 (12 V – 4 D) ; les Béliers de Kemper sont 8es de l'Élite 2 (10 V – 6 D)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Union Rennes – Chartres",
+              "107-73"
+            ],
+            [
+              "Prochain",
+              "Les Sables d'Olonne – Union Rennes",
+              "ven. 8 janv., 20h"
+            ],
+            [
+              "Dernier",
+              "Béliers de Kemper – Denain",
+              "75-74"
+            ],
+            [
+              "Prochain",
+              "La Rochelle – Béliers de Kemper",
+              "dim. 27 déc., 17h"
+            ]
+          ],
+          "color": "basket",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Rugby",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Vannes est 14e du Top 14 (16 pts) ; le REC est 12e de la Nationale (18 pts)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Racing 92 – Vannes",
+              "44-34"
+            ],
+            [
+              "Prochain",
+              "Vannes – La Rochelle",
+              "dim. 27 déc., 16h"
+            ],
+            [
+              "Dernier",
+              "Chambéry – Rennes",
+              "34-12"
+            ],
+            [
+              "Prochain",
+              "Rennes – Vienne",
+              "sam. 9 janv., 18h"
+            ]
+          ],
+          "color": "rugby",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Volley",
+          "title": "Rennes Volley",
+          "lines": [
+            "Rennes Volley est 7e de la Ligue B masculine (16 pts, 7 V – 5 D)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Martigues – Rennes",
+              "3-1"
+            ]
+          ],
+          "color": "volley",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
     }
   ]
 }

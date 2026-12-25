@@ -557,11 +557,16 @@ const DATA={
 /* PAGES DES GROSSES AFFICHES (30 novembre 2026). MATCHS complète les pages /match/... du site, fabriquées depuis AGENDA : clé = adresse de l'affiche (« A – B » de AGENDA en minuscules, sans accents, tout signe remplacé par un tiret : « lannion-le-mans »). Champs, tous facultatifs sauf maj : maj « AAAA-MM-JJ », lieu, billetterie, diffusion, texte (1 à 3 phrases), parcours [[tour et date, résultat]], src [[nom, adresse https]]. Uniquement des faits confirmés par une source officielle ou deux sources sérieuses ; un champ inconnu est omis. Garder ce bloc en JSON strict lors des mises à jour ; retirer une entrée deux semaines après le match. */
 const MATCHS={
  "brest-rennes": {
-  "maj": "2026-12-22",
+  "maj": "2026-12-25",
   "lieu": "Stade Francis-Le Blé, à Brest",
+  "billetterie": "Le Stade Brestois a annoncé l'ouverture de la vente « très prochainement » (page du club du 23 décembre) ; les abonnés bénéficient d'une période d'achat prioritaire. Billetterie en ligne : billetterie.sb29.bzh.",
   "diffusion": "beIN Sports (multiplex), samedi 9 janvier à 18h",
   "texte": "Le tirage au sort du dimanche 20 décembre a réservé un derby breton en 16es de finale de la Coupe de France : le Stade Brestois, qualifié à Châteaubriant (0-1), reçoit le Stade Rennais, vainqueur à Sablé-sur-Sarthe (0-6). Les deux clubs se sont déjà affrontés en Ligue 1 le dimanche 6 décembre, au Roazhon Park : Rennes s'était imposé 4-3.",
   "src": [
+   [
+    "Stade Brestois (billetterie)",
+    "https://www.sb29.bzh/23-12-26-cdf-brest-rennes-informations-billetterie.php"
+   ],
    [
     "Ouest-France (programme des 16es)",
     "https://www.ouest-france.fr/sport/football/coupe-de-france/coupe-de-france-le-calendrier-et-le-programme-tv-complet-des-16es-de-finale-5f29eb4c-fd53-11f1-ac39-07ca3283b1bc"
@@ -787,9 +792,10 @@ const MATCHS={
   ]
  },
  "concarneau-paris-sg": {
-  "maj": "2026-12-22",
+  "maj": "2026-12-25",
+  "lieu": "Stade du Roudourou, à Guingamp (et non au stade Guy-Piriou de Concarneau)",
   "diffusion": "beIN Sports 1, samedi 9 janvier à 21h",
-  "texte": "Le tirage au sort du dimanche 20 décembre a envoyé le Paris SG (Ligue 1) à Concarneau (Ligue 3), en 16es de finale de la Coupe de France. Qualifié à Fleury (1-2) le dimanche 20 décembre, l'US Concarneau, 7e de Ligue 3, vise un nouvel exploit. Le stade qui accueillera la rencontre n'a pas encore été officialisé.",
+  "texte": "Le tirage au sort du dimanche 20 décembre a envoyé le Paris SG (Ligue 1) à Concarneau (Ligue 3), en 16es de finale de la Coupe de France. Qualifié à Fleury (1-2) le dimanche 20 décembre, l'US Concarneau, 7e de Ligue 3, vise un nouvel exploit. Pour des raisons de sécurité et de flux de spectateurs, le club a choisi de recevoir la rencontre au Roudourou, grâce à l'En Avant Guingamp.",
   "parcours": [
    [
     "7e tour, 14 novembre",
@@ -805,6 +811,10 @@ const MATCHS={
    ]
   ],
   "src": [
+   [
+    "US Concarneau (stade)",
+    "https://www.usc-concarneau.com/coupe-de-france-us-concarneau-paris-saint-germain-se-jouera-au-stade-de-roudourou/"
+   ],
    [
     "Paris SG (tirage)",
     "https://www.psg.fr/content/les-parisiens-iront-defier-concarneau-en-16e-de-finale-coupe-de-france-2026-2027/"
@@ -869,7 +879,7 @@ const AGENDA=[
   ["2027-01-08","basket","Les Sables d'Olonne – Union Rennes","NM1, poule B, 18e journée","20h00",0,"","35"],
   ["2027-01-08","basket","Vitré – Tours","NM1, poule B, 18e journée · La Poultière","20h30",0,"","35"],
   ["2027-01-09","foot","Brest – Rennes","Coupe de France, 16es de finale · stade Francis-Le Blé · derby breton","18h00",1,"beIN Sports (multiplex)","29,35"],
-  ["2027-01-09","foot","Concarneau – Paris SG","Coupe de France, 16es de finale · stade Guy-Piriou","21h00",1,"beIN Sports 1","29"],
+  ["2027-01-09","foot","Concarneau – Paris SG","Coupe de France, 16es de finale · stade du Roudourou, à Guingamp","21h00",1,"beIN Sports 1","29"],
   ["2027-01-10","foot","Les Ulis – Lorient","Coupe de France, 16es de finale","15h00",0,"beIN Sports (multiplex)","56"],
   ["2027-01-09","foot","US Saint-Malo – FC Nantes (F)","Coupe de France féminine, 16es de finale (horaire à confirmer)","17h30",0,"","35,44"],
   ["2027-01-09","rugby","Rennes EC – Vienne","Nationale, 15e journée","18h00",0,"","35"],

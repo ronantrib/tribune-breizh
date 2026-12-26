@@ -1917,6 +1917,44 @@
           "foot": "breizh.tribuneouest.fr"
         }
       ]
+    },
+    {
+      "id": "2026-12-26-pronostic",
+      "at": "2026-12-26T10:37+01:00",
+      "type": "feed",
+      "caption": "Le RC Vannes (@rugbyclubvannes) reçoit La Rochelle dimanche à 16h au stade de la Rabine, en Top 14.\nVotre score ? Dites-le en commentaire !\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #RugbyBretagne #Bretagne #Breizh",
+      "cards": [
+        {
+          "kicker": "Pronostic du week-end",
+          "title": "Vannes – La Rochelle",
+          "lines": [
+            "Dimanche 27 décembre · 16h · Top 14 · Canal+ Live 4"
+          ],
+          "color": "rugby",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-fb-pronostic",
+      "at": "2026-12-27T12:23+01:00",
+      "type": "facebook",
+      "cards": [
+        {
+          "kicker": "Pronostic du week-end",
+          "title": "Vannes – La Rochelle",
+          "lines": [
+            "Dimanche 27 décembre · 16h · Top 14 · Canal+ Live 4"
+          ],
+          "color": "rugby",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ],
+      "facebook": {
+        "message": "Pronostic du week-end : Vannes – La Rochelle\nDimanche 27 décembre · 16h · Top 14 · Canal+ Live 4\nQuel sera le score à la Rabine ? Donnez-nous votre pronostic en commentaire !\nLe programme complet : https://breizh.tribuneouest.fr/sport/rugby\n#TribuneBreizh #SportBreton",
+        "link": "https://breizh.tribuneouest.fr/sport/rugby",
+        "image": "first"
+      }
     }
   ]
 }

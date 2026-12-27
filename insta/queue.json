@@ -1955,6 +1955,22 @@
         "link": "https://breizh.tribuneouest.fr/sport/rugby",
         "image": "first"
       }
+    },
+    {
+      "id": "2026-12-27-story-score",
+      "at": "2026-12-27T19:45+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Top 14",
+          "title": "Vannes 32-30 La Rochelle",
+          "lines": [
+            "Dimanche 27 décembre, au Stade de la Rabine."
+          ],
+          "color": "rugby",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
     }
   ]
 }

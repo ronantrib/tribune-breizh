@@ -1971,6 +1971,49 @@
           "foot": "breizh.tribuneouest.fr"
         }
       ]
+    },
+    {
+      "id": "2026-12-29-fb-club-rennes",
+      "at": "2026-12-29T19:17+01:00",
+      "type": "facebook",
+      "cards": [
+        {
+          "kicker": "Où en est le Stade Rennais ?",
+          "title": "Stade Rennais",
+          "lines": [
+            "6e de Ligue 1 avec 23 points après 14 journées."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Sablé-sur-Sarthe",
+              "6-0 · Coupe de France"
+            ],
+            [
+              "13 déc.",
+              "Monaco",
+              "4-2"
+            ],
+            [
+              "6 déc.",
+              "Brest",
+              "4-3"
+            ],
+            [
+              "Prochain",
+              "Troyes",
+              "sam. 2 janv. à 21h · Ligue 1+"
+            ]
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ],
+      "facebook": {
+        "message": "⚽ Où en est le Stade Rennais ? 6e de Ligue 1 avec 23 points après 14 journées.\nLe dimanche 20 décembre, les Rennais se sont imposés 6-0 à Sablé-sur-Sarthe en Coupe de France, après leur victoire 4-2 contre Monaco le dimanche 13 décembre.\nProchain rendez-vous : à Troyes, le samedi 2 janvier à 21h, pour la 15e journée.\n#TribuneBreizh #Ligue1 #StadeRennais",
+        "link": "https://breizh.tribuneouest.fr/club/stade-rennais",
+        "image": "first"
+      }
     }
   ]
 }

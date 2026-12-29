@@ -4,6 +4,20 @@
   "format": "reel",
   "termine": false,
   "regle": "Reel conservé si sa portée médiane atteint au moins 1,25 fois la portée médiane des autres posts du fil (hors Reels) sur la même période ; sinon retour au post classique.",
-  "reels": [],
-  "temoins": []
+  "reels": [
+    {
+      "date": "2026-12-24",
+      "lien": "https://www.instagram.com/reel/DhVHthgTfr_/",
+      "portee": 4,
+      "engagement": 0
+    }
+  ],
+  "temoins": [
+    {
+      "date": "2026-12-25",
+      "lien": "https://www.instagram.com/p/DhXTJrNDk65/",
+      "portee": 2,
+      "engagement": 0
+    }
+  ]
 }

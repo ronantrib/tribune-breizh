@@ -2026,6 +2026,16 @@
       }
     },
     {
+      "id": "2026-12-30-fb-libre",
+      "at": "2026-12-30T12:27+01:00",
+      "type": "facebook",
+      "facebook": {
+        "message": "🏀 Pays de Fougères Basket : trois Trophées Coupe de France\n\nLe club est né en 2009 de la réunion de clubs de Fougères et de Luitré.\nIl a remporté le Trophée Coupe de France en 2022, en 2023 et en 2024.\nIl joue à la salle Justy-Specker, en NM1.\n\nUn beau palmarès pour le basket breton !\nConnaissiez-vous Fougères ?\n\nLa suite sur le site : https://breizh.tribuneouest.fr/club/pays-de-fougeres-basket\n\n#TribuneBreizh",
+        "link": "https://breizh.tribuneouest.fr/club/pays-de-fougeres-basket",
+        "image": "first"
+      }
+    },
+    {
       "id": "2026-12-30-quiz",
       "at": "2026-12-30T12:41+01:00",
       "type": "feed",

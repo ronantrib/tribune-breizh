@@ -2024,6 +2024,39 @@
         "link": "https://breizh.tribuneouest.fr/club/stade-rennais",
         "image": "first"
       }
+    },
+    {
+      "id": "2026-12-30-quiz",
+      "at": "2026-12-30T12:41+01:00",
+      "type": "feed",
+      "caption": "🧠 C'est mercredi : place au quiz !\nQuestion : en 2021, le Stade Brestois a signé la plus longue série de victoires de son histoire en Ligue 1. Combien de matchs de suite a-t-il gagnés ?\nDites-nous en commentaire ce que vous pensez ! Réponse ce soir en story.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootballBretagne #Ligue1 #Bretagne",
+      "cards": [
+        {
+          "kicker": "Le quiz du mercredi",
+          "title": "Combien de victoires de suite pour Brest en 2021 ?",
+          "lines": [
+            "Réponse ce soir en story."
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-story-quiz",
+      "at": "2026-12-30T19:52+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "La réponse du quiz",
+          "title": "Six victoires de suite",
+          "lines": [
+            "Du 31 octobre au 4 décembre 2021, le Stade Brestois a enchaîné six victoires de suite en Ligue 1."
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
     }
   ]
 }

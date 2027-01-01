@@ -2075,6 +2075,252 @@
       "video": "insta/reels/2026-12-31-club-vannes.mp4",
       "cover": "insta/reels/2026-12-31-club-vannes.jpg",
       "caption": "Où en est le RC Vannes ?\nLe RC Vannes (@rugbyclubvannes) est 13e du Top 14 avec 20 points après 13 journées, à égalité avec Perpignan et un point devant Castres. Les Vannetais ont battu La Rochelle (32-30) le 27 décembre, après une défaite au Racing 92 (44-34) le 19 décembre.\nProchain rendez-vous : à Clermont, le samedi 2 janvier à 16h35, sur Canal+.\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #Top14 #Rugby #Vannes"
+    },
+    {
+      "id": "2027-01-01-hors-foot",
+      "at": "2027-01-01T12:33+01:00",
+      "type": "carousel",
+      "caption": "Brest Bretagne Handball @bbh_officiel est 2e de la Ligue Butagaz Énergie, Union Rennes @urb_off est 1er de la poule B de NM1, Vannes @rugbyclubvannes est 13e du Top 14 et Rennes Volley @recvolleymasculin 7e de la Ligue B masculine.\nBrest BH joue à Strasbourg-Achenheim dimanche à 15h, et Vannes à Clermont samedi à 16h35.\nQuel club breton suivrez-vous ce week-end ?\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #HandballBretagne #BasketBretagne #RugbyBretagne",
+      "cards": [
+        {
+          "kicker": "Les Bretons hors foot",
+          "title": "Le point de la semaine",
+          "lines": [
+            "Hand, basket, rugby, volley : où en sont-ils ?"
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Handball",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Brest BH est 2e de la Ligue Butagaz Énergie (29 pts) ; Cesson-Rennes est 15e de la StarLigue (7 pts)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Stella Saint-Maur – Brest BH",
+              "24-41"
+            ],
+            [
+              "Prochain",
+              "Strasbourg-Achenheim – Brest BH",
+              "dim. 3 janv., 15h"
+            ],
+            [
+              "Dernier",
+              "Caen – Cesson-Rennes",
+              "32-36"
+            ]
+          ],
+          "color": "hand",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Basket",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Union Rennes est 1er de la poule B de NM1 (12 V – 4 D) ; Fougères est 3e (10 V – 6 D)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Union Rennes – Chartres",
+              "107-73"
+            ],
+            [
+              "Prochain",
+              "Les Sables d'Olonne – Union Rennes",
+              "ven. 8 janv., 20h"
+            ],
+            [
+              "Dernier",
+              "Tarbes-Lourdes – Fougères",
+              "87-93"
+            ],
+            [
+              "Prochain",
+              "Pays de Fougères – CEP Lorient",
+              "ven. 8 janv., 20h30"
+            ]
+          ],
+          "color": "basket",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Rugby",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Vannes est 13e du Top 14 (20 pts) ; le REC est 12e de la Nationale (18 pts)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Vannes – La Rochelle",
+              "32-30"
+            ],
+            [
+              "Prochain",
+              "Clermont – Vannes",
+              "sam. 2 janv., 16h35"
+            ],
+            [
+              "Dernier",
+              "Chambéry – Rennes",
+              "34-12"
+            ],
+            [
+              "Prochain",
+              "Rennes – Vienne",
+              "sam. 9 janv., 18h"
+            ]
+          ],
+          "color": "rugby",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Volley",
+          "title": "Rennes Volley",
+          "lines": [
+            "Rennes Volley est 7e de la Ligue B masculine (16 pts, 7 V – 5 D)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Martigues – Rennes",
+              "3-1"
+            ]
+          ],
+          "color": "volley",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-fb-hors-foot",
+      "at": "2027-01-01T19:14+01:00",
+      "type": "facebook",
+      "facebook": {
+        "message": "Brest Bretagne Handball est 2e de la Ligue Butagaz Énergie, Union Rennes est 1er de la poule B de NM1, Vannes est 13e du Top 14 et Rennes Volley 7e de la Ligue B masculine.\nBrest BH joue à Strasbourg-Achenheim dimanche à 15h, et Vannes à Clermont samedi à 16h35.\nQuel club breton suivrez-vous ce week-end ?\nTout le détail sur breizh.tribuneouest.fr\n#TribuneBreizh #SportBreton",
+        "link": "https://breizh.tribuneouest.fr/",
+        "image": "all"
+      },
+      "cards": [
+        {
+          "kicker": "Les Bretons hors foot",
+          "title": "Le point de la semaine",
+          "lines": [
+            "Hand, basket, rugby, volley : où en sont-ils ?"
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Handball",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Brest BH est 2e de la Ligue Butagaz Énergie (29 pts) ; Cesson-Rennes est 15e de la StarLigue (7 pts)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Stella Saint-Maur – Brest BH",
+              "24-41"
+            ],
+            [
+              "Prochain",
+              "Strasbourg-Achenheim – Brest BH",
+              "dim. 3 janv., 15h"
+            ],
+            [
+              "Dernier",
+              "Caen – Cesson-Rennes",
+              "32-36"
+            ]
+          ],
+          "color": "hand",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Basket",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Union Rennes est 1er de la poule B de NM1 (12 V – 4 D) ; Fougères est 3e (10 V – 6 D)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Union Rennes – Chartres",
+              "107-73"
+            ],
+            [
+              "Prochain",
+              "Les Sables d'Olonne – Union Rennes",
+              "ven. 8 janv., 20h"
+            ],
+            [
+              "Dernier",
+              "Tarbes-Lourdes – Fougères",
+              "87-93"
+            ],
+            [
+              "Prochain",
+              "Pays de Fougères – CEP Lorient",
+              "ven. 8 janv., 20h30"
+            ]
+          ],
+          "color": "basket",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Rugby",
+          "title": "Les clubs bretons",
+          "lines": [
+            "Vannes est 13e du Top 14 (20 pts) ; le REC est 12e de la Nationale (18 pts)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Vannes – La Rochelle",
+              "32-30"
+            ],
+            [
+              "Prochain",
+              "Clermont – Vannes",
+              "sam. 2 janv., 16h35"
+            ],
+            [
+              "Dernier",
+              "Chambéry – Rennes",
+              "34-12"
+            ],
+            [
+              "Prochain",
+              "Rennes – Vienne",
+              "sam. 9 janv., 18h"
+            ]
+          ],
+          "color": "rugby",
+          "foot": "breizh.tribuneouest.fr"
+        },
+        {
+          "kicker": "Volley",
+          "title": "Rennes Volley",
+          "lines": [
+            "Rennes Volley est 7e de la Ligue B masculine (16 pts, 7 V – 5 D)."
+          ],
+          "rows": [
+            [
+              "Dernier",
+              "Martigues – Rennes",
+              "3-1"
+            ]
+          ],
+          "color": "volley",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
     }
   ]
 }

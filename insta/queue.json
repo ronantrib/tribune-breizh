@@ -2206,6 +2206,53 @@
       ]
     },
     {
+      "id": "2027-01-01-story-programme",
+      "at": "2027-01-01T17:43+01:00",
+      "type": "story",
+      "cards": [
+        {
+          "kicker": "Le programme du week-end",
+          "title": "Samedi 2 et dimanche 3 janvier",
+          "lines": [
+            "Les Bretons en action, avec Brest – Marseille samedi."
+          ],
+          "rows": [
+            [
+              "Sam. 2 · 16h35",
+              "Clermont – Vannes (Top 14)",
+              "Canal+"
+            ],
+            [
+              "Sam. 2 · 17h",
+              "Brest – Marseille (Ligue 1)",
+              "Ligue 1+"
+            ],
+            [
+              "Sam. 2 · 19h",
+              "Montpellier – Guingamp (Ligue 2)",
+              "beIN Sports"
+            ],
+            [
+              "Sam. 2 · 21h",
+              "Lorient – Auxerre (Ligue 1)",
+              "Ligue 1+"
+            ],
+            [
+              "Sam. 2 · 21h",
+              "Troyes – Rennes (Ligue 1)",
+              "Ligue 1+"
+            ],
+            [
+              "Dim. 3 · 15h",
+              "Strasbourg-Achenheim – Brest BH (Ligue Butagaz Énergie)"
+            ]
+          ],
+          "color": "accent",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
+    },
+    {
       "id": "2027-01-01-fb-hors-foot",
       "at": "2027-01-01T19:14+01:00",
       "type": "facebook",

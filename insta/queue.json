@@ -2376,6 +2376,44 @@
           "foot": "breizh.tribuneouest.fr"
         }
       ]
+    },
+    {
+      "id": "2027-01-02-fb-pronostic",
+      "at": "2027-01-02T09:26+01:00",
+      "type": "facebook",
+      "cards": [
+        {
+          "kicker": "Pronostic du week-end",
+          "title": "Brest – Marseille",
+          "lines": [
+            "Samedi 2 janvier · 17h · Ligue 1 · Ligue 1+"
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ],
+      "facebook": {
+        "message": "Pronostic du week-end : Brest – Marseille\nSamedi 2 janvier à 17h, en Ligue 1, sur Ligue 1+.\nQuel score pour ce match ? Dites-le en commentaire !\nLe programme complet : https://breizh.tribuneouest.fr/sport/football\n#TribuneBreizh #SportBreton",
+        "link": "https://breizh.tribuneouest.fr/sport/football",
+        "image": "first"
+      }
+    },
+    {
+      "id": "2027-01-02-pronostic",
+      "at": "2027-01-02T10:47+01:00",
+      "type": "feed",
+      "caption": "Le Stade Brestois @stadebrestois29 reçoit Marseille cet après-midi à 17h, au stade Francis-Le Blé, pour la 15e journée de Ligue 1.\nVotre score ? Dites-le en commentaire !\nTout le détail sur breizh.tribuneouest.fr (lien en bio)\n#TribuneBreizh #SportBreton #FootballBretagne #Ligue1 #StadeBrestois",
+      "cards": [
+        {
+          "kicker": "Pronostic du week-end",
+          "title": "Brest – Marseille",
+          "lines": [
+            "Samedi 2 janvier · 17h · Ligue 1 · Ligue 1+"
+          ],
+          "color": "foot",
+          "foot": "breizh.tribuneouest.fr"
+        }
+      ]
     }
   ]
 }
